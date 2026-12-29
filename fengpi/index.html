@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>疯批程度测试</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#161313; --panel:#1f1b1b; --panel2:#282121;
+    --ink:#f2ece3; --muted:#b8aa9d; --faint:#7d7166;
+    --red:#e63b2e; --red-soft:rgba(230,59,46,.14);
+    --line:rgba(242,236,227,.14);
+    --gold:#d9a441;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#efe9dd; --panel:#f8f3e9; --panel2:#fffdf7;
+      --ink:#211a17; --muted:#6d5f54; --faint:#9a8a7c;
+      --red:#d92c1e; --red-soft:rgba(217,44,30,.09);
+      --line:rgba(33,26,23,.16);
+      --gold:#a9761c;
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    min-height:100vh;
+  }
+  .wrap{max-width:580px;margin:0 auto;padding:28px 20px 56px;position:relative}
+  .serif{font-family:"Noto Serif SC","Songti SC",serif}
+  button{font-family:inherit;cursor:pointer}
+  .hidden{display:none!important}
+
+  /* ---------- cover ---------- */
+  .cover{position:relative;padding-top:18px;overflow:hidden}
+  .big-ghost{
+    position:absolute;right:-38px;top:-64px;font-size:300px;line-height:1;
+    font-family:"Noto Serif SC",serif;font-weight:900;color:var(--red);
+    opacity:.10;pointer-events:none;user-select:none;transform:rotate(6deg);
+  }
+  .stamp{
+    display:inline-block;border:2px solid var(--red);color:var(--red);
+    padding:4px 10px;font-size:13px;font-weight:700;letter-spacing:.35em;
+    transform:rotate(-3deg);border-radius:3px;margin-bottom:22px;
+  }
+  h1.title{
+    font-family:"Noto Serif SC",serif;font-weight:900;
+    font-size:clamp(52px,15vw,84px);line-height:1.08;margin:0 0 6px;letter-spacing:.02em;
+  }
+  h1.title .r{color:var(--red)}
+  .subtitle{font-size:19px;line-height:1.65;color:var(--ink);margin:16px 0 4px;font-weight:500}
+  .subtitle em{font-style:normal;color:var(--red);font-weight:700}
+  .meta{color:var(--muted);font-size:14px;margin:14px 0 28px;line-height:1.7}
+  .meta b{color:var(--ink)}
+  .start-btn{
+    display:block;width:100%;min-height:60px;border:none;border-radius:14px;
+    background:var(--red);color:#fff;font-size:19px;font-weight:700;letter-spacing:.12em;
+    box-shadow:0 10px 28px rgba(230,59,46,.32);
+  }
+  .start-btn:active{transform:scale(.985)}
+  .honest{text-align:center;color:var(--faint);font-size:13px;margin:14px 0 0}
+
+  .levels{margin-top:38px;border-top:1px solid var(--line)}
+  .levels h2{font-size:14px;letter-spacing:.3em;color:var(--muted);margin:22px 0 6px;font-weight:700}
+  .lv-row{
+    display:flex;align-items:baseline;gap:14px;padding:13px 2px;
+    border-bottom:1px dashed var(--line);
+  }
+  .lv-row .no{font-family:"Noto Serif SC",serif;font-weight:900;color:var(--red);font-size:15px;white-space:nowrap}
+  .lv-row .nm{font-weight:700;font-size:16px;white-space:nowrap}
+  .lv-row .ds{color:var(--muted);font-size:13.5px;line-height:1.5}
+  .dims-note{margin-top:26px;color:var(--muted);font-size:14px;line-height:1.8}
+  .dims-note b{color:var(--ink)}
+  .disclaimer{margin-top:34px;color:var(--faint);font-size:12.5px;line-height:1.7;text-align:center}
+
+  /* ---------- quiz ---------- */
+  .quiz-top{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+  .back-btn{
+    min-width:44px;min-height:44px;border:1px solid var(--line);background:transparent;
+    color:var(--muted);border-radius:12px;font-size:18px;flex:none;
+  }
+  .back-btn:disabled{opacity:.3}
+  .progress-track{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+  .progress-fill{height:100%;background:var(--red);border-radius:99px;transition:width .35s ease;width:0}
+  .q-count{color:var(--muted);font-size:14px;font-weight:700;white-space:nowrap}
+  .q-count b{color:var(--red);font-size:18px}
+  .q-scene{color:var(--red);font-size:13px;font-weight:700;letter-spacing:.25em;margin:30px 0 10px}
+  .q-text{
+    font-family:"Noto Serif SC",serif;font-weight:900;
+    font-size:clamp(24px,6.4vw,32px);line-height:1.45;margin:0 0 30px;
+  }
+  .opts{display:flex;flex-direction:column;gap:12px}
+  .opt{
+    display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;
+    background:var(--panel);border:1.5px solid var(--line);border-radius:16px;
+    padding:17px 18px;min-height:60px;color:var(--ink);font-size:16.5px;line-height:1.55;
+    transition:border-color .15s,background .15s,transform .1s;
+  }
+  .opt .letter{
+    flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--faint);
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:700;color:var(--muted);margin-top:1px;
+  }
+  .opt:hover{border-color:var(--red)}
+  .opt.picked{border-color:var(--red);background:var(--red-soft)}
+  .opt.picked .letter{background:var(--red);border-color:var(--red);color:#fff}
+  .opt:active{transform:scale(.99)}
+  .quiz-foot{color:var(--faint);font-size:13px;text-align:center;margin-top:26px}
+
+  /* ---------- result ---------- */
+  .result-head{text-align:center;padding-top:6px}
+  .result-kicker{color:var(--muted);font-size:13px;letter-spacing:.35em;font-weight:700}
+  .pct{
+    font-family:"Noto Serif SC",serif;font-weight:900;color:var(--red);
+    font-size:clamp(88px,26vw,128px);line-height:1.05;margin:6px 0 0;
+  }
+  .pct small{font-size:.38em}
+  .lv-title{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(30px,8.5vw,42px);margin:4px 0 2px}
+  .sub-type{color:var(--gold);font-weight:700;font-size:16px;letter-spacing:.08em}
+  .verdict{
+    font-family:"Noto Serif SC",serif;font-weight:600;
+    font-size:clamp(19px,5.4vw,23px);line-height:1.75;
+    margin:26px 6px 0;padding:22px 20px;
+    border-top:2px solid var(--red);border-bottom:1px solid var(--line);
+  }
+  .desc{color:var(--muted);font-size:15.5px;line-height:1.9;margin:22px 4px 0;text-align:left}
+  .desc b{color:var(--ink)}
+
+  .bars{margin-top:32px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 20px 14px}
+  .bars h3{margin:0 0 16px;font-size:14px;letter-spacing:.3em;color:var(--muted)}
+  .bar-row{display:grid;grid-template-columns:64px 1fr 44px;align-items:center;gap:12px;margin-bottom:15px}
+  .bar-row .bn{font-weight:700;font-size:15px}
+  .bar-track{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+  .bar-fill{height:100%;width:0;border-radius:99px;background:var(--red);transition:width .9s cubic-bezier(.2,.8,.25,1)}
+  .bar-fill.dim{background:var(--gold)}
+  .bar-row .bv{text-align:right;font-weight:700;font-size:15px;color:var(--muted)}
+  .bar-row.top .bn,.bar-row.top .bv{color:var(--red)}
+
+  .insights{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+  .insight{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px 19px}
+  .insight .ih{font-size:13px;font-weight:700;letter-spacing:.25em;color:var(--red);margin-bottom:7px}
+  .insight p{margin:0;font-size:15.5px;line-height:1.75;color:var(--ink)}
+
+  .actions{margin-top:30px;display:flex;flex-direction:column;gap:12px}
+  .btn-main{
+    min-height:58px;border:none;border-radius:14px;background:var(--red);color:#fff;
+    font-size:17px;font-weight:700;letter-spacing:.1em;box-shadow:0 10px 28px rgba(230,59,46,.30);
+  }
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .btn-ghost{
+    min-height:52px;border:1.5px solid var(--line);border-radius:14px;background:transparent;
+    color:var(--ink);font-size:15.5px;font-weight:700;
+  }
+  .btn-main:active,.btn-ghost:active{transform:scale(.985)}
+  .toast{
+    position:fixed;left:50%;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translateX(-50%) translateY(16px);background:var(--ink);color:var(--bg);
+    padding:12px 22px;border-radius:99px;font-size:14.5px;font-weight:700;
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ======= COVER ======= -->
+  <section id="cover" class="cover">
+    <div class="big-ghost" aria-hidden="true">疯</div>
+    <div class="stamp">慎入 · 真心话</div>
+    <h1 class="title">疯批<br><span class="r">程度</span>测试</h1>
+    <p class="subtitle">你不是情绪稳定，<br>你只是<em>还没被逼到那一步</em>。</p>
+    <p class="meta"><b>15 道场景题</b> · 约 3 分钟<br>测你的冲动、占有、记仇、失控与执念——<br>哪一面，先绷不住。</p>
+    <button class="start-btn" id="startBtn">开始测 · 别装了</button>
+    <p class="honest">凭第一反应选。选「应该选的」，测出来的是你的人设。</p>
+
+    <div class="levels">
+      <h2>疯批五级 · 你在哪一级</h2>
+      <div class="lv-row"><span class="no">Lv.1</span><span class="nm">清醒路人</span><span class="ds">不是没脾气，是真不在乎</span></div>
+      <div class="lv-row"><span class="no">Lv.2</span><span class="nm">闷骚微疯</span><span class="ds">表面云淡风轻，内心弹幕刷屏</span></div>
+      <div class="lv-row"><span class="no">Lv.3</span><span class="nm">暗涌疯批</span><span class="ds">平时正常，一被触发就变了个人</span></div>
+      <div class="lv-row"><span class="no">Lv.4</span><span class="nm">明牌疯批</span><span class="ds">情绪写在脸上，爱恨都不藏</span></div>
+      <div class="lv-row"><span class="no">Lv.5</span><span class="nm">疯批本批</span><span class="ds">爱得极致，恨得彻底</span></div>
+    </div>
+
+    <p class="dims-note">结果不只给等级，还会拆出你的<b>五维疯值</b>和最疯的那一面——<br>是占有欲先疯，还是记仇本先翻开。</p>
+    <p class="disclaimer">娱乐测试，不构成任何心理诊断。测完别拿结果去跟对象吵架。</p>
+  </section>
+
+  <!-- ======= QUIZ ======= -->
+  <section id="quiz" class="hidden">
+    <div class="quiz-top">
+      <button class="back-btn" id="backBtn" aria-label="上一题">←</button>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="q-count"><b id="qNow">1</b> / 15</div>
+    </div>
+    <p class="q-scene" id="qScene"></p>
+    <h2 class="q-text" id="qText"></h2>
+    <div class="opts" id="opts"></div>
+    <p class="quiz-foot">第一反应，就是答案。</p>
+  </section>
+
+  <!-- ======= RESULT ======= -->
+  <section id="result" class="hidden">
+    <div class="result-head">
+      <div class="result-kicker">你的疯批程度</div>
+      <div class="pct"><span id="pctNum">0</span><small>%</small></div>
+      <div class="lv-title" id="lvTitle"></div>
+      <div class="sub-type" id="subType"></div>
+    </div>
+    <p class="verdict" id="verdict"></p>
+    <p class="desc" id="desc"></p>
+
+    <div class="bars">
+      <h3>五维疯值</h3>
+      <div id="barList"></div>
+    </div>
+
+    <div class="insights">
+      <div class="insight"><div class="ih">你的疯点</div><p id="insCrazy"></p></div>
+      <div class="insight"><div class="ih">你的克制</div><p id="insCalm"></p></div>
+      <div class="insight"><div class="ih">给身边人的预警</div><p id="insWarn"></p></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-main" id="saveBtn">保存结果卡 · 发出去</button>
+      <div class="btn-row">
+        <button class="btn-ghost" id="copyBtn">复制判词</button>
+        <button class="btn-ghost" id="againBtn">再测一次</button>
+      </div>
+    </div>
+    <p class="disclaimer">娱乐测试，不构成任何心理诊断。<br>疯批不是病，是太认真。</p>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+<canvas id="cardCanvas" width="1080" height="1350" class="hidden"></canvas>
+
+<script>
+(function(){
+  "use strict";
+
+  var DIMS = {
+    impulse:  {name:"冲动值", type:"一点就着型", crazy:"你疯在行动力上。情绪一上头，手比脑子快：消息先发、话先说、决定先做，收拾残局是明天的事。", warn:"别在他情绪上头时跟他讲道理，先让他把那口气出完，天亮他自己会后悔。"},
+    possess:  {name:"占有欲", type:"我的就是我的型", crazy:"你疯在「我的」这两个字上。你可以大方，但你的人、你的东西、你的位置，谁碰谁知道。", warn:"给他明确的安全感，比什么都管用。让他猜，是最危险的玩法。"},
+    grudge:   {name:"记仇值", type:"秋后算账型", crazy:"你疯在记忆力上。谁让你难堪过、欠过你、背后说过你，你都记得清清楚楚，一笔不落。", warn:"别以为他忘了，他只是还没等到合适的时机。欠他的，主动还。"},
+    control:  {name:"失控值", type:"情绪过山车型", crazy:"你疯在情绪的开关上。平时稳如老狗，一旦被某句话、某个瞬间点着，整个人直接换了频道。", warn:"他爆发时别硬刚，也别说「你冷静点」——那四个字是汽油。"},
+    obsessed: {name:"执念值", type:"过不去的坎型", crazy:"你疯在放不下上。一件事没结果、一个人没答案，你能在心里盘三年，盘到自己都累了还停不下来。", warn:"别给他留悬念。说清楚、断干净，是对他最大的仁慈。"}
+  };
+  var DIM_ORDER = ["impulse","possess","grudge","control","obsessed"];
+
+  var CALM = {
+    impulse:"你很少冲动行事。做决定前会过一遍后果，这份慢，是你最稳的底盘。",
+    possess:"你不怎么查岗、不怎么圈人。给人空间这件事，你是真的做得到。",
+    grudge:"你不太记仇。过去的事大多真的过去了，不翻旧账的人，睡得都香一点。",
+    control:"你的情绪开关握在自己手里。被惹到也能先停一停，这是很多人练一辈子的本事。",
+    obsessed:"你放得下。没结果的事你会认，没答案的人你会走，不跟自己死磕。"
+  };
+
+  var QUESTIONS = [
+    {dim:"possess", scene:"场景 · 已读不回", q:"他三小时没回消息，朋友圈却更新了。你第一反应是？", opts:[
+      "没事，忙完自然会回",
+      "有点不爽，等他主动解释",
+      "开始翻他最近的点赞和评论，拼凑他跟谁在一起",
+      "截图保存，心里已经把分手小作文写好了"]},
+    {dim:"control", scene:"场景 · 吵架现场", q:"吵到一半，对方来一句：「你能不能冷静点？」", opts:[
+      "先停，冷静下来再谈",
+      "嘴上说好，心里火更大了",
+      "你越让我冷静，我越要把话说绝",
+      "笑出来，然后说出最扎他的那句话"]},
+    {dim:"obsessed", scene:"场景 · 删好友之后", q:"你删掉过一个人的联系方式吗？删完之后呢？", opts:[
+      "删了就删了，没什么感觉",
+      "偶尔会想起，但不会去找",
+      "删了又加、加了又删，循环过不止一次",
+      "表面删干净，备忘录里还留着他的号码和生日"]},
+    {dim:"possess", scene:"场景 · 异性走太近", q:"喜欢的人和某个异性走得很近，你会？", opts:[
+      "信任是基本，不多想",
+      "吃醋但不说，自己消化",
+      "旁敲侧击，试探他会不会主动报备",
+      "直接摊牌：要么保持距离，要么别选我"]},
+    {dim:"grudge", scene:"场景 · 当众难堪", q:"有人当众让你下不来台。散场之后，你？", opts:[
+      "过了就过了，不往心里去",
+      "当晚睡前会反复回想那一幕",
+      "记在心里，下次找机会原样还回去",
+      "我不报复。我等他落难的时候，亲眼看着"]},
+    {dim:"impulse", scene:"场景 · 深夜上头", q:"半夜情绪突然上头，你最常做的是？", opts:[
+      "放下手机，睡觉",
+      "写进备忘录，但不发",
+      "发了又撤回，撤回了又想发",
+      "直接发出去，天亮再收拾残局"]},
+    {dim:"obsessed", scene:"场景 · 前任的消息", q:"听说那个你放不下的人，有了新欢。你？", opts:[
+      "祝福，各自安好",
+      "心里咯噔一下，很快过去",
+      "把他新对象从头翻到尾，默默跟自己对比",
+      "我可以不要他，但他凭什么先幸福"]},
+    {dim:"control", scene:"场景 · 小事叠满", q:"排队被插队、计划被打乱、服务员态度还差。一天的小事叠满了，你？", opts:[
+      "深呼吸，不值得生气",
+      "脸色变了，但忍得住",
+      "一件小事点燃全天，开始翻所有旧账",
+      "当场爆发。事后想想，也觉得对方活该"]},
+    {dim:"grudge", scene:"场景 · 借钱不还", q:"朋友借了钱迟迟不还，朋友圈却在发旅游照。你？", opts:[
+      "提醒一次，不还就算了",
+      "以后不再借，关系默默降级",
+      "每次见面都提，直到他还为止",
+      "钱我不要了。我要他这辈子见我都心虚"]},
+    {dim:"impulse", scene:"场景 · 突然想要", q:"看到一件很贵但超喜欢的东西，或者突然想剪头发、纹身。你？", opts:[
+      "冷静三天，再决定",
+      "先放购物车，过几天再看",
+      "当晚就下单预约，理由明天再想",
+      "先做了再说。后悔，也是我自己选的"]},
+    {dim:"possess", scene:"场景 · 手机的秘密", q:"对象手机里，有你不知道的密码或小号。你？", opts:[
+      "每个人都有隐私，正常",
+      "好奇，但不会去查",
+      "会找机会看一眼，看完装作没事",
+      "我可以不看，但你不能不让我看"]},
+    {dim:"obsessed", scene:"场景 · 没有答案", q:"一段关系不明不白地结束了，对方始终没给一句解释。你？", opts:[
+      "没答案，本身就是答案",
+      "难受一阵，慢慢也就放下了",
+      "反复想，是不是自己哪里做错了",
+      "不问清楚，我这辈子都过不去这个坎"]},
+    {dim:"control", scene:"场景 · 状态最差时", q:"喝了酒、熬了大夜、累到极点的时候，你会变成什么样？", opts:[
+      "和平时没两样",
+      "话变多，情绪放大一点点",
+      "哭笑切换，拉着人说掏心窝的话",
+      "第二天看聊天记录，像在看另一个人"]},
+    {dim:"grudge", scene:"场景 · 背后的话", q:"你发现有人在背后说你坏话，还传到了你耳朵里。你？", opts:[
+      "远离就好，不解释",
+      "当面问清楚，是不是真的",
+      "表面没事，开始默默收集他的把柄",
+      "你说我一句，我让你在这个圈子里待不下去"]},
+    {dim:"impulse", scene:"最后一题 · 没人知道", q:"如果没人知道、也不用负责，你最想做的一件事是？", opts:[
+      "好好睡一觉，什么都不做",
+      "把憋了很久的话，一口气全说出来",
+      "把讨厌的人删光拉黑，换个城市重新开始",
+      "做一件平时绝不敢做、但想了很久很久的事"]}
+  ];
+
+  var LEVELS = [
+    {max:8,  lv:"Lv.1", name:"清醒路人", verdict:"「不是我没脾气，是你们不值得。」",
+     desc:"你的疯批值低得罕见。别人上头的时候你已经下头了，别人记仇的时候你已经忘了。<b>你不是忍，是真的不在乎。</b>这种清醒要么是天生的，要么是被伤透之后练出来的——如果是后者，你比谁都清楚代价。"},
+    {max:17, lv:"Lv.2", name:"闷骚微疯", verdict:"「我表面没事，心里已经演完了一整部剧。」",
+     desc:"你看着情绪稳定，其实内心戏从没停过。吃醋不说、生气不闹、难过自己消化，<b>疯都疯在心里，体面留给外面。</b>身边人觉得你好相处，只有你自己知道，那些没说出口的话攒了多少。"},
+    {max:26, lv:"Lv.3", name:"暗涌疯批", verdict:"「我平时很正常，除非你非要试试。」",
+     desc:"这是最有反差感的一级。日常的你讲道理、好说话，可一旦某个点被踩中，<b>整个人瞬间切换频道</b>，说出的话、做的事，连你自己回头看都心惊。你的疯不是常态，是开关——而开关不在你手里，在触发你的那个人手里。"},
+    {max:35, lv:"Lv.4", name:"明牌疯批", verdict:"「我爱你的时候是真的，恨你的时候也是。」",
+     desc:"你的情绪从不藏着掖着。喜欢就占有，生气就爆发，记仇就明说，<b>爱恨都摆在明面上</b>。跟你在一起的人不会猜你的心思，但要做好被你的强度包围的准备。你这种人，伤人也伤己，可谁跟你在一起，都忘不掉。"},
+    {max:45, lv:"Lv.5", name:"疯批本批", verdict:"「要么全有，要么全无。中间地带，我不住。」",
+     desc:"你就是传说中的疯批本批。<b>爱得极致，恨得彻底，执念深到能跟自己死磕到底。</b>你的人生没有「算了」两个字，只有「凭什么」。这种强度是天赋也是代价——你活得比谁都浓烈，也比谁都容易受伤。愿你遇到一个，扛得住你全部的人。"}
+  ];
+
+  var answers = new Array(QUESTIONS.length).fill(null);
+  var cur = 0, lock = false, lastResult = null;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var cover=$("cover"), quiz=$("quiz"), result=$("result");
+
+  function show(el){
+    [cover,quiz,result].forEach(function(s){ s.classList.add("hidden"); });
+    el.classList.remove("hidden");
+    window.scrollTo(0,0);
+  }
+
+  function renderQ(){
+    var item = QUESTIONS[cur];
+    $("qNow").textContent = cur+1;
+    $("progressFill").style.width = (cur/QUESTIONS.length*100)+"%";
+    $("qScene").textContent = item.scene;
+    $("qText").textContent = item.q;
+    $("backBtn").disabled = cur===0;
+    var box = $("opts");
+    box.innerHTML = "";
+    item.opts.forEach(function(text,i){
+      var b = document.createElement("button");
+      b.className = "opt" + (answers[cur]===i ? " picked" : "");
+      b.innerHTML = '<span class="letter">'+"ABCD"[i]+'</span><span></span>';
+      b.lastChild.textContent = text;
+      b.addEventListener("click", function(){
+        if(lock) return;
+        lock = true;
+        answers[cur] = i;
+        var all = box.querySelectorAll(".opt");
+        all.forEach(function(o){ o.classList.remove("picked"); });
+        b.classList.add("picked");
+        $("progressFill").style.width = ((cur+1)/QUESTIONS.length*100)+"%";
+        setTimeout(function(){
+          lock = false;
+          if(cur < QUESTIONS.length-1){ cur++; renderQ(); }
+          else finish();
+        }, 320);
+      });
+      box.appendChild(b);
+    });
+  }
+
+  $("startBtn").addEventListener("click", function(){
+    cur = 0; renderQ(); show(quiz);
+  });
+  $("backBtn").addEventListener("click", function(){
+    if(cur>0){ cur--; renderQ(); }
+  });
+  $("againBtn").addEventListener("click", function(){
+    answers = new Array(QUESTIONS.length).fill(null);
+    cur = 0; show(cover);
+  });
+
+  function finish(){
+    var dimScore = {}, total = 0;
+    DIM_ORDER.forEach(function(d){ dimScore[d]=0; });
+    QUESTIONS.forEach(function(item,i){
+      dimScore[item.dim] += answers[i];
+      total += answers[i];
+    });
+    var pct = Math.round(total/45*100);
+    var level = LEVELS.filter(function(l){ return total<=l.max; })[0];
+
+    var sorted = DIM_ORDER.slice().sort(function(a,b){ return dimScore[b]-dimScore[a]; });
+    var top = sorted[0], bottom = sorted[sorted.length-1];
+
+    lastResult = {total:total,pct:pct,level:level,dimScore:dimScore,top:top,bottom:bottom};
+
+    $("lvTitle").textContent = level.lv+" · "+level.name;
+    $("subType").textContent = "最疯的一面：" + DIMS[top].type + "（" + DIMS[top].name + " " + Math.round(dimScore[top]/9*100) + "%）";
+    $("verdict").textContent = level.verdict;
+    $("desc").innerHTML = level.desc;
+
+    var barList = $("barList");
+    barList.innerHTML = "";
+    DIM_ORDER.forEach(function(d){
+      var p = Math.round(dimScore[d]/9*100);
+      var row = document.createElement("div");
+      row.className = "bar-row" + (d===top ? " top" : "");
+      row.innerHTML = '<span class="bn">'+DIMS[d].name+'</span>'+
+        '<span class="bar-track"><span class="bar-fill'+(d===top?"":" dim")+'" data-w="'+p+'" style="display:block"></span></span>'+
+        '<span class="bv">'+p+'%</span>';
+      barList.appendChild(row);
+    });
+
+    $("insCrazy").textContent = DIMS[top].crazy;
+    $("insCalm").textContent = CALM[bottom];
+    $("insWarn").textContent = DIMS[top].warn;
+
+    show(result);
+
+    /* count-up percent + animate bars */
+    var numEl = $("pctNum"), start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var t = Math.min((ts-start)/900, 1);
+      numEl.textContent = Math.round(pct * (1-Math.pow(1-t,3)));
+      if(t<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+    setTimeout(function(){
+      barList.querySelectorAll(".bar-fill").forEach(function(f){
+        f.style.width = f.getAttribute("data-w")+"%";
+      });
+    }, 60);
+  }
+
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(function(){ t.classList.remove("show"); }, 2200);
+  }
+
+  $("copyBtn").addEventListener("click", function(){
+    if(!lastResult) return;
+    var r = lastResult;
+    var text = "我的疯批程度 "+r.pct+"%｜"+r.level.lv+" "+r.level.name+"（"+DIMS[r.top].type+"）\n"+
+               r.level.verdict+"\n你测出来几级？";
+    function done(){ toast("判词已复制，去发吧"); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ toast("复制失败，长按判词手动复制"); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ---------- share card (1080x1350 JPG) ---------- */
+  function wrapText(ctx, text, x, y, maxW, lineH){
+    var line = "", yy = y;
+    for(var i=0;i<text.length;i++){
+      var test = line + text[i];
+      if(ctx.measureText(test).width > maxW && line){
+        ctx.fillText(line, x, yy); line = text[i]; yy += lineH;
+      } else line = test;
+    }
+    if(line){ ctx.fillText(line, x, yy); yy += lineH; }
+    return yy;
+  }
+
+  $("saveBtn").addEventListener("click", function(){
+    if(!lastResult) return;
+    var r = lastResult;
+    var cv = $("cardCanvas"), ctx = cv.getContext("2d");
+    var W=1080, H=1350;
+
+    ctx.fillStyle = "#161313"; ctx.fillRect(0,0,W,H);
+    /* ghost character */
+    ctx.save();
+    ctx.translate(W-60,-40); ctx.rotate(0.1);
+    ctx.font = "900 560px 'Noto Serif SC',serif";
+    ctx.fillStyle = "rgba(230,59,46,0.13)";
+    ctx.textAlign = "right";
+    ctx.fillText("疯", 0, 480);
+    ctx.restore();
+
+    ctx.textAlign = "left";
+    /* stamp */
+    ctx.strokeStyle = "#e63b2e"; ctx.lineWidth = 4;
+    ctx.strokeRect(84, 84, 252, 62);
+    ctx.fillStyle = "#e63b2e";
+    ctx.font = "700 34px 'Noto Sans SC',sans-serif";
+    ctx.fillText("疯 批 鉴 定", 112, 128);
+
+    ctx.fillStyle = "#b8aa9d";
+    ctx.font = "500 36px 'Noto Sans SC',sans-serif";
+    ctx.fillText("我的疯批程度", 84, 248);
+
+    ctx.fillStyle = "#e63b2e";
+    ctx.font = "900 300px 'Noto Serif SC',serif";
+    ctx.fillText(r.pct+"%", 76, 520);
+
+    ctx.fillStyle = "#f2ece3";
+    ctx.font = "900 92px 'Noto Serif SC',serif";
+    ctx.fillText(r.level.lv+" · "+r.level.name, 84, 652);
+
+    ctx.fillStyle = "#d9a441";
+    ctx.font = "700 42px 'Noto Sans SC',sans-serif";
+    ctx.fillText("最疯的一面："+DIMS[r.top].type, 84, 724);
+
+    /* verdict */
+    ctx.strokeStyle = "#e63b2e"; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(84, 786); ctx.lineTo(W-84, 786); ctx.stroke();
+    ctx.fillStyle = "#f2ece3";
+    ctx.font = "600 52px 'Noto Serif SC',serif";
+    var y = wrapText(ctx, r.level.verdict, 84, 874, W-168, 78);
+
+    /* dimension bars */
+    y += 26;
+    DIM_ORDER.forEach(function(d){
+      var p = Math.round(r.dimScore[d]/9*100);
+      ctx.fillStyle = d===r.top ? "#e63b2e" : "#b8aa9d";
+      ctx.font = "700 36px 'Noto Sans SC',sans-serif";
+      ctx.fillText(DIMS[d].name, 84, y+12);
+      ctx.fillStyle = "rgba(242,236,227,0.16)";
+      ctx.beginPath(); ctx.roundRect(280, y-16, 560, 22, 11); ctx.fill();
+      ctx.fillStyle = d===r.top ? "#e63b2e" : "#d9a441";
+      if(p>0){ ctx.beginPath(); ctx.roundRect(280, y-16, Math.max(22,560*p/100), 22, 11); ctx.fill(); }
+      ctx.fillStyle = "#f2ece3";
+      ctx.font = "700 36px 'Noto Sans SC',sans-serif";
+      ctx.fillText(p+"%", 872, y+12);
+      y += 66;
+    });
+
+    ctx.fillStyle = "#7d7166";
+    ctx.font = "500 34px 'Noto Sans SC',sans-serif";
+    ctx.fillText("疯批程度测试 · 你测出来几级？", 84, H-64);
+
+    var a = document.createElement("a");
+    a.download = "疯批程度-"+r.pct+"%.jpg";
+    a.href = cv.toDataURL("image/jpeg", 0.92);
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    toast("结果卡已保存");
+  });
+})();
+</script>
+</body>
+</html>
