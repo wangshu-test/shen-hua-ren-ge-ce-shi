@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>恋爱依恋测试｜你谈恋爱，为什么总受伤？</title>
+<style>
+  :root{
+    --bg:#fff3f5; --bg2:#ffe7ec; --card:#ffffff; --card2:#fff8f9;
+    --ink:#2c1721; --muted:#8a6672; --line:#f3d3db;
+    --rose:#e63a5c; --rose2:#ff6b8a; --plum:#5c2138; --gold:#b9854d;
+    --shadow:0 18px 45px rgba(140,35,65,.14);
+    --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#1d1117;--bg2:#2a1620;--card:#2a1a22;--card2:#33202a;--ink:#f7e8ed;--muted:#c39aa7;--line:#4a2c3a;--rose:#ff6b8a;--rose2:#ff8fa8;--plum:#f2c4d2;--gold:#d9ab72;--shadow:0 18px 45px rgba(0,0,0,.4)}
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--sans);color:var(--ink);
+    background:
+      radial-gradient(560px 380px at 110% -60px, rgba(255,107,138,.28), transparent 65%),
+      radial-gradient(480px 360px at -120px 320px, rgba(185,133,77,.18), transparent 65%),
+      linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg));
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased}
+  button{font-family:inherit;cursor:pointer;min-height:44px}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 18px 64px}
+  .hidden{display:none!important}
+
+  /* ---------- intro ---------- */
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.22em;
+    color:var(--rose);border:1px solid var(--line);background:var(--card);
+    padding:7px 14px;border-radius:999px;font-weight:600}
+  .badge i{width:7px;height:7px;border-radius:50%;background:var(--rose);display:block}
+  h1{font-family:var(--serif);font-size:clamp(34px,8.5vw,54px);line-height:1.22;margin:20px 0 14px;font-weight:700}
+  h1 .hl{color:var(--rose);position:relative;white-space:nowrap}
+  h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;
+    background:rgba(255,107,138,.28);border-radius:4px;z-index:-1}
+  .lede{font-size:16.5px;line-height:1.85;color:var(--muted);margin:0 0 8px}
+  .lede b{color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+  .chip{font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--muted)}
+  .chip b{color:var(--rose)}
+  .cta{display:block;width:100%;border:0;border-radius:16px;padding:17px;font-size:17px;font-weight:700;color:#fff;
+    background:linear-gradient(135deg,var(--rose),#c21847);box-shadow:0 12px 28px rgba(230,58,92,.35);letter-spacing:.06em}
+  .cta:active{transform:scale(.985)}
+  .note{text-align:center;font-size:12.5px;color:var(--muted);margin:12px 0 0;line-height:1.7}
+
+  .section{margin-top:44px}
+  .section h2{font-family:var(--serif);font-size:23px;margin:0 0 6px}
+  .section .sub{color:var(--muted);font-size:14px;line-height:1.75;margin:0 0 16px}
+  .axes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:520px){.axes{grid-template-columns:1fr}}
+  .axis{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+  .axis .k{font-size:12px;letter-spacing:.18em;color:var(--gold);font-weight:700}
+  .axis h3{margin:8px 0 8px;font-size:17px;font-family:var(--serif)}
+  .axis p{margin:0;font-size:14px;line-height:1.8;color:var(--muted)}
+  .axis p b{color:var(--ink)}
+  .types{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:520px){.types{grid-template-columns:1fr 1fr}}
+  .type{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+  .type .dot{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:#fff;font-size:16px;margin-bottom:10px}
+  .type h3{margin:0 0 4px;font-size:16px}
+  .type .nick{font-size:12.5px;color:var(--rose);font-weight:600;margin-bottom:7px}
+  .type p{margin:0;font-size:13px;line-height:1.7;color:var(--muted)}
+  .fine{font-size:12.5px;color:var(--muted);line-height:1.8;margin-top:26px;border-top:1px dashed var(--line);padding-top:16px}
+
+  /* ---------- quiz ---------- */
+  .qtop{display:flex;align-items:center;gap:14px;margin:6px 0 8px}
+  .back{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:0 16px;font-size:13.5px;min-height:38px}
+  .back:disabled{opacity:.35}
+  .qcount{font-size:13px;color:var(--muted);letter-spacing:.08em}
+  .qcount b{color:var(--rose);font-size:16px}
+  .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 30px}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--rose2),var(--rose));transition:width .35s ease}
+  .scene{display:inline-block;font-size:12px;letter-spacing:.2em;color:var(--gold);font-weight:700;margin-bottom:12px}
+  .qtext{font-family:var(--serif);font-size:clamp(22px,5.6vw,29px);line-height:1.55;margin:0 0 26px;font-weight:700}
+  .opts{display:grid;gap:12px}
+  .opt{display:flex;gap:13px;align-items:flex-start;text-align:left;width:100%;
+    background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 17px;
+    font-size:15.5px;line-height:1.65;color:var(--ink);transition:border-color .15s,background .15s,transform .1s}
+  .opt .letter{flex:none;width:27px;height:27px;border-radius:50%;border:1.5px solid var(--line);
+    display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--muted);margin-top:1px}
+  .opt:hover{border-color:var(--rose2)}
+  .opt.picked{border-color:var(--rose);background:var(--card2)}
+  .opt.picked .letter{background:var(--rose);border-color:var(--rose);color:#fff}
+  .opt:active{transform:scale(.99)}
+  .qhint{text-align:center;color:var(--muted);font-size:12.5px;margin-top:20px}
+  .fade{animation:fade .32s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.fade{animation:none}.bar i{transition:none}html{scroll-behavior:auto}}
+
+  /* ---------- analyzing ---------- */
+  .analyzing{text-align:center;padding:90px 10px}
+  .heart{font-size:52px;color:var(--rose);animation:pulse 1s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+  @media (prefers-reduced-motion: reduce){.heart{animation:none}}
+  .analyzing h2{font-family:var(--serif);font-size:23px;margin:18px 0 8px}
+  .analyzing p{color:var(--muted);font-size:14px}
+
+  /* ---------- result card ---------- */
+  .rcard{position:relative;overflow:hidden;border-radius:26px;color:#fdf0f3;padding:30px 26px 26px;
+    background:radial-gradient(420px 300px at 115% -40px,rgba(255,107,138,.5),transparent 62%),
+               radial-gradient(340px 260px at -70px 108%,rgba(185,133,77,.35),transparent 62%),
+               linear-gradient(160deg,#3d1626,#241019 70%);
+    box-shadow:0 24px 55px rgba(60,15,35,.4)}
+  .rcard .rk{font-size:11.5px;letter-spacing:.3em;color:#f0b7c6;font-weight:700}
+  .rcard h2{font-family:var(--serif);font-size:clamp(34px,9vw,46px);margin:14px 0 2px;line-height:1.2}
+  .rcard .rnick{font-size:16px;color:#ffb9ca;font-weight:600}
+  .rcard .rverdict{font-family:var(--serif);font-size:18.5px;line-height:1.75;margin:20px 0 22px;color:#fff}
+  .rtags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  .rtag{font-size:12.5px;border:1px solid rgba(255,185,202,.45);color:#ffd7e1;border-radius:999px;padding:6px 13px}
+  .meter{margin:14px 0}
+  .meter .mrow{display:flex;justify-content:space-between;font-size:13px;color:#f0c9d4;margin-bottom:7px}
+  .meter .mrow b{color:#fff;font-size:15px}
+  .mtrack{height:9px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+  .mtrack i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffb9ca,#ff5c7f);width:0;transition:width .9s ease}
+  .mtrack.gold i{background:linear-gradient(90deg,#e8c795,#c99a5c)}
+  .rfoot{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:16px;
+    border-top:1px solid rgba(255,255,255,.16);font-size:12px;color:#d9a7b6;letter-spacing:.12em}
+  .rfoot .rare{color:#e8c795;letter-spacing:.05em}
+
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:18px 0 6px}
+  .act{border-radius:14px;padding:14px 8px;font-size:15px;font-weight:700;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+  .act.primary{background:linear-gradient(135deg,var(--rose),#c21847);border:0;color:#fff;box-shadow:0 10px 24px rgba(230,58,92,.3)}
+  .act.wide{grid-column:1/-1}
+  .toast{text-align:center;font-size:13px;color:var(--rose);min-height:20px;margin:8px 0 0;font-weight:600}
+
+  /* ---------- detail ---------- */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:16px;box-shadow:var(--shadow)}
+  .panel h3{font-family:var(--serif);font-size:19px;margin:0 0 12px}
+  .panel p{font-size:15px;line-height:1.9;color:var(--muted);margin:0 0 10px}
+  .panel p b{color:var(--ink)}
+  .panel ul{margin:0;padding:0;list-style:none}
+  .panel li{font-size:15px;line-height:1.85;color:var(--muted);padding:9px 0 9px 26px;position:relative;border-bottom:1px dashed var(--line)}
+  .panel li:last-child{border-bottom:0}
+  .panel li::before{content:"♥";position:absolute;left:2px;color:var(--rose);font-size:12px;top:13px}
+  .panel li b{color:var(--ink)}
+  .loop{display:grid;gap:0;margin-top:4px}
+  .step{display:flex;gap:13px;padding:11px 0;border-bottom:1px dashed var(--line)}
+  .step:last-child{border-bottom:0}
+  .step .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--bg2);color:var(--rose);
+    display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:2px}
+  .step div{font-size:14.5px;line-height:1.8;color:var(--muted)}
+  .step b{color:var(--ink)}
+  .versus{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:520px){.versus{grid-template-columns:1fr}}
+  .vbox{border-radius:16px;padding:16px;background:var(--card2);border:1px solid var(--line)}
+  .vbox .vk{font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--gold);margin-bottom:8px}
+  .vbox p{margin:0;font-size:15px;color:var(--ink);font-family:var(--serif);line-height:1.8}
+  .match{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:520px){.match{grid-template-columns:1fr}}
+  .mbox{border-radius:16px;padding:16px;border:1px solid var(--line)}
+  .mbox.good{background:rgba(230,58,92,.06)}
+  .mbox .mk{font-size:12.5px;font-weight:700;letter-spacing:.1em;margin-bottom:7px}
+  .mbox.good .mk{color:var(--rose)} .mbox.bad .mk{color:var(--muted)}
+  .mbox h4{margin:0 0 6px;font-size:16px}
+  .mbox p{margin:0;font-size:13.5px;line-height:1.75}
+  .quadwrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .quad{position:relative;flex:none;width:196px;height:196px;border-radius:16px;border:1px solid var(--line);
+    background:
+      linear-gradient(90deg,transparent 49.6%,var(--line) 49.6%,var(--line) 50.4%,transparent 50.4%),
+      linear-gradient(0deg,transparent 49.6%,var(--line) 49.6%,var(--line) 50.4%,transparent 50.4%),
+      var(--card2)}
+  .quad span{position:absolute;font-size:11px;color:var(--muted);padding:6px 8px}
+  .quad .tl{top:0;left:0}.quad .tr{top:0;right:0}.quad .bl{bottom:0;left:0}.quad .br{bottom:0;right:0}
+  .quad .dotp{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--rose);
+    border:3px solid var(--card);box-shadow:0 4px 14px rgba(230,58,92,.55);transform:translate(-50%,-50%)}
+  .quadtext{flex:1;min-width:210px}
+  .quadtext p{margin:0 0 8px}
+  .sharecopy{font-family:var(--serif);font-size:16.5px;line-height:1.9;color:var(--ink)!important;
+    border-left:3px solid var(--rose);padding-left:15px}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ============ INTRO ============ -->
+  <section id="screen-intro">
+    <span class="badge"><i></i>恋爱依恋测试 · ATTACHMENT</span>
+    <h1>你谈恋爱，<br>为什么<span class="hl">总受伤</span>？</h1>
+    <p class="lede">不是你不够好，也不是你「太作」或「太冷」。<br>
+    你爱一个人的方式里，藏着一套很久以前就写好的程序：<b>怕被丢下，还是怕被吞没？</b>
+    18 道恋爱情景题，测出你的依恋类型，和你反复受伤的那个循环。</p>
+    <div class="chips">
+      <span class="chip"><b>18</b> 道情景题</span>
+      <span class="chip">约 <b>3</b> 分钟</span>
+      <span class="chip"><b>4</b> 种依恋类型</span>
+      <span class="chip">附专属结果卡</span>
+    </div>
+    <button class="cta" id="btn-start">开始测试 →</button>
+    <p class="note">凭第一反应选，别选「我应该怎么做」。<br>选你深夜最真实的那个自己。</p>
+
+    <div class="section">
+      <h2>先看懂：两条轴，决定你怎么爱</h2>
+      <p class="sub">依恋理论认为，成年人的恋爱模式主要由两个维度决定。你的答案会被换算成这两个指数，落在四个象限之一。</p>
+      <div class="axes">
+        <div class="axis">
+          <div class="k">维度一 · ANXIETY</div>
+          <h3>依恋焦虑：怕被丢下</h3>
+          <p>指数越高，越需要反复确认「你还爱我吗」。已读不回会脑补、吵架怕分手、<b>越在乎越用力</b>，用力到把对方推远。</p>
+        </div>
+        <div class="axis">
+          <div class="k">维度二 · AVOIDANCE</div>
+          <h3>依恋回避：怕被吞没</h3>
+          <p>指数越高，越把亲密当压力。对方一靠近就想躲、需求说不出口、<b>用冷淡保护自己</b>，冷到对方以为你不爱。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>四种依恋类型，你是哪一种？</h2>
+      <p class="sub">没有哪一种是「坏」的——每一种，都是你曾经保护自己的方式。区别只在于，它现在还适不适合你。</p>
+      <div class="types">
+        <div class="type"><div class="dot" style="background:#3d9970">安</div><h3>安全型</h3><div class="nick">稳稳接住的人</div><p>能亲密，也能独立。受伤了会说，不用靠猜，也不用靠躲。</p></div>
+        <div class="type"><div class="dot" style="background:#e63a5c">焦</div><h3>焦虑型</h3><div class="nick">越爱越怕丢的人</div><p>爱得很满，怕得也满。最怕的不是吵架，是对方慢慢不爱了。</p></div>
+        <div class="type"><div class="dot" style="background:#5b7fa6">回</div><h3>回避型</h3><div class="nick">越近越想逃的人</div><p>不是不需要爱，是把需要藏太深。自由和距离，是他的氧气。</p></div>
+        <div class="type"><div class="dot" style="background:#7a4a8c">恐</div><h3>恐惧型</h3><div class="nick">想靠近又怕受伤的人</div><p>想要拥抱，也怕拥抱。他靠近你推开，他转身你挽留。</p></div>
+      </div>
+      <p class="fine">本测试基于依恋理论（Bowlby、Ainsworth 及成人依恋研究）的双维度模型设计，用于自我探索与娱乐，不构成心理诊断。依恋类型不是命运——它会随着关系和练习慢慢改变，这正是测它有意义的地方。</p>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="screen-quiz" class="hidden">
+    <div class="qtop">
+      <button class="back" id="btn-back">← 上一题</button>
+      <span class="qcount">第 <b id="q-num">1</b> / 18 题</span>
+    </div>
+    <div class="bar"><i id="q-bar"></i></div>
+    <div id="q-body"></div>
+    <p class="qhint">没有对错，只有像不像你 · 选最接近你真实反应的那一个</p>
+  </section>
+
+  <!-- ============ ANALYZING ============ -->
+  <section id="screen-wait" class="hidden">
+    <div class="analyzing">
+      <div class="heart">♥</div>
+      <h2>正在解读你的依恋模式…</h2>
+      <p id="wait-text">对照你的焦虑与回避指数</p>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="screen-result" class="hidden">
+    <div class="rcard" id="rcard">
+      <div class="rk">恋爱依恋测试 · 我的结果</div>
+      <h2 id="r-name"></h2>
+      <div class="rnick" id="r-nick"></div>
+      <p class="rverdict" id="r-verdict"></p>
+      <div class="rtags" id="r-tags"></div>
+      <div class="meter">
+        <div class="mrow"><span>依恋焦虑 · 怕被丢下</span><b id="r-anx-num"></b></div>
+        <div class="mtrack"><i id="r-anx-bar"></i></div>
+      </div>
+      <div class="meter">
+        <div class="mrow"><span>依恋回避 · 怕被吞没</span><b id="r-avo-num"></b></div>
+        <div class="mtrack gold"><i id="r-avo-bar"></i></div>
+      </div>
+      <div class="rfoot"><span>你谈恋爱，为什么总受伤？</span><span class="rare" id="r-rare"></span></div>
+    </div>
+
+    <div class="actions">
+      <button class="act primary" id="btn-save">保存结果卡</button>
+      <button class="act" id="btn-copy">复制判词文案</button>
+      <button class="act wide" id="btn-again">再测一次</button>
+    </div>
+    <p class="toast" id="toast" aria-live="polite"></p>
+
+    <div id="r-detail"></div>
+  </section>
+</main>
+
+<script>
+/* ================= 题库：a=焦虑分(0-3) v=回避分(0-3) ================= */
+var QUESTIONS=[
+ {scene:"场景 · 已读不回",q:"他三小时没回消息，之前明明还在聊天。你会？",opts:[
+   {t:"反复点开对话框，脑补他是不是烦我了",a:3,v:0},
+   {t:"该干嘛干嘛，他忙完自然会回",a:0,v:0},
+   {t:"正好清净，我本来也不爱一直聊天",a:0,v:3},
+   {t:"假装不在意，但决定他回了也先晾他半天",a:2,v:3}]},
+ {scene:"场景 · 吵架之后",q:"吵完架，他说「我想一个人静静」。你的第一反应是？",opts:[
+   {t:"松一口气，巴不得先别谈了",a:1,v:3},
+   {t:"不行，现在不说清楚我今晚睡不着",a:3,v:0},
+   {t:"好，约好晚点再谈，我先去做自己的事",a:0,v:0},
+   {t:"行，那以后都别谈了——转身就想拉黑",a:2,v:3}]},
+ {scene:"场景 · 被好好爱着",q:"他突然对你特别好，又是送礼又是认真表白。你心里是？",opts:[
+   {t:"开心，也自然地回应他的好",a:0,v:0},
+   {t:"有点压力，想躲几天喘口气",a:1,v:3},
+   {t:"一边感动一边想逃，怕自己还不起、怕欠他",a:3,v:3},
+   {t:"开心但不安：他是不是做错事了？这好能持续多久？",a:3,v:1}]},
+ {scene:"场景 · 最深的恐惧",q:"在恋爱里，你最怕的是什么？",opts:[
+   {t:"失去自由，被管束、被吞没",a:0,v:3},
+   {t:"他慢慢地、不声不响地不爱了",a:3,v:0},
+   {t:"没什么特别怕的，有问题就沟通",a:0,v:0},
+   {t:"既怕被抛弃，又怕被真正看穿",a:3,v:3}]},
+ {scene:"场景 · 异性朋友",q:"他提前报备，要和异性朋友单独吃饭。你会？",opts:[
+   {t:"表面说好，心里反复翻他的朋友圈找线索",a:3,v:0},
+   {t:"吃醋但不说，冷他三天让他自己猜",a:3,v:3},
+   {t:"介意就直说，不介意就彻底翻篇",a:0,v:0},
+   {t:"无所谓，我也和异性吃饭，互不干涉最好",a:1,v:2}]},
+ {scene:"场景 · 生病的时候",q:"你生病难受、整个人很脆弱的时候，你通常？",opts:[
+   {t:"自己扛着，不想显得麻烦、矫情",a:1,v:3},
+   {t:"想让他来陪，又怕他觉得我作，开口又改口",a:3,v:3},
+   {t:"希望他能秒懂来陪我，没做到就委屈到哭",a:3,v:0},
+   {t:"直接说：我难受，需要你陪我 / 帮我买药",a:0,v:0}]},
+ {scene:"场景 · 稳定之后",q:"关系稳定甜蜜了三个月，你的变化是？",opts:[
+   {t:"越来越放松，能亲密，也保留各自的生活",a:0,v:0},
+   {t:"越来越离不开他，查岗和确认也更频繁了",a:3,v:0},
+   {t:"开始挑他的毛病，隐隐怀念单身的自由",a:0,v:3},
+   {t:"忽冷忽热：他靠近我推开，他冷淡我挽留",a:3,v:3}]},
+ {scene:"场景 · 被忘记",q:"他忘了你们的纪念日。你会？",opts:[
+   {t:"大吵一架提分手，等他来哄我",a:3,v:2},
+   {t:"失望，但说清楚，补过就翻篇",a:0,v:0},
+   {t:"觉得他根本不在乎我，开始翻旧账",a:3,v:0},
+   {t:"记在心里默默扣分，慢慢抽离",a:1,v:3}]},
+ {scene:"场景 · 想他的时候",q:"你很想他，但他正在忙、回得很慢。你会？",opts:[
+   {t:"把想念压下去，告诉自己别依赖任何人",a:0,v:3},
+   {t:"连发好几条，非要他给一点回应才安心",a:3,v:0},
+   {t:"发了又撤回，怕打扰他，又怕被他忘掉",a:3,v:3},
+   {t:"发一句「想你了」，然后等他忙完",a:0,v:0}]},
+ {scene:"场景 · 谈到未来",q:"聊到同居、结婚、见家长这些未来话题，你？",opts:[
+   {t:"恨不得马上定下来，定下来才安心",a:3,v:0},
+   {t:"认真聊节奏、现实条件和彼此的想法",a:0,v:0},
+   {t:"想要承诺又怕被绑住，反复横跳",a:3,v:3},
+   {t:"一听就窒息，本能地想逃",a:0,v:3}]},
+ {scene:"场景 · 分手之后",q:"如果分手了，一周后的你大概率是？",opts:[
+   {t:"迅速投入工作或认识新人，像什么都没发生",a:0,v:3},
+   {t:"白天删得干干净净，深夜视奸他的动态哭",a:3,v:3},
+   {t:"很难过，但接受现实，慢慢把自己捡回来",a:0,v:0},
+   {t:"忍不住发小作文，想把话说清、想复合",a:3,v:0}]},
+ {scene:"场景 · 被夸被爱",q:"他认真夸你、说「我真的很爱你」的时候，你？",opts:[
+   {t:"谢谢，我也喜欢你——坦然收下",a:0,v:0},
+   {t:"心动又怀疑：他到底图我什么？",a:3,v:3},
+   {t:"开心，但需要他一遍遍证明是真的",a:3,v:0},
+   {t:"有点不自在，赶紧转移话题",a:0,v:3}]},
+ {scene:"场景 · 依赖感",q:"你发现自己越来越依赖他了。你会？",opts:[
+   {t:"警铃大作，立刻拉开距离冷静一下",a:0,v:3},
+   {t:"依赖一部分，也保留自己的世界",a:0,v:0},
+   {t:"一边依赖一边讨厌这样的自己，想推开他",a:3,v:3},
+   {t:"依赖就依赖，他必须稳稳接住我",a:3,v:0}]},
+ {scene:"场景 · 冲突口头禅",q:"吵架时，你最常说出口的那句话是？",opts:[
+   {t:"「你是不是不爱我了？」",a:3,v:0},
+   {t:"「分手吧！」——说完就后悔",a:3,v:3},
+   {t:"「随便你，我无所谓。」",a:0,v:3},
+   {t:"「我们冷静一下，把问题说清楚。」",a:0,v:0}]},
+ {scene:"场景 · 他低落时",q:"他情绪低落、半天不说话。你会？",opts:[
+   {t:"问他：你需要我陪着，还是需要一点空间？",a:0,v:0},
+   {t:"焦虑是不是我做错了什么，围着他转",a:3,v:0},
+   {t:"各待各的，别把情绪甩给我就行",a:0,v:3},
+   {t:"想安慰又怕说错，干脆也沉默，变成冷战",a:2,v:3}]},
+ {scene:"场景 · 异地一个月",q:"要异地一个月，你的状态更像？",opts:[
+   {t:"想他想到哭，又故意不回消息「惩罚」他",a:3,v:3},
+   {t:"异地挺好的，自由自在",a:0,v:3},
+   {t:"每天视频、随时报备才安心",a:3,v:0},
+   {t:"约好联系的频率，然后信任他",a:0,v:0}]},
+ {scene:"场景 · 你被谁吸引",q:"回想一下，你最容易被哪种人吸引？",opts:[
+   {t:"稳定靠谱、说到做到的人",a:0,v:0},
+   {t:"若即若离、总让你猜的人",a:3,v:1},
+   {t:"强烈又危险、拉扯感拉满的人",a:3,v:3},
+   {t:"独立不黏人、互不打扰的人",a:0,v:3}]},
+ {scene:"场景 · 他要空间",q:"他说：「我需要一点自己的空间。」你听到的是？",opts:[
+   {t:"求之不得，我也正需要空间",a:0,v:3},
+   {t:"他要离开我了",a:3,v:0},
+   {t:"嘴上答应，心里记仇，之后加倍黏或加倍冷",a:3,v:3},
+   {t:"理解，同时说清我自己的底线",a:0,v:0}]}
+];
+
+/* ================= 四种类型 · 完整解读 ================= */
+var TYPES={
+ secure:{
+  name:"安全型依恋",nick:"「稳稳接住的人」",
+  verdict:"你不是不受伤，你是受伤了，也不用靠猜、不用靠躲。",
+  tags:["能亲密也能独立","有话直说","情绪稳定","信任感强"],
+  rare:"稀有度 ★★★★☆",
+  intro:"你的焦虑和回避指数都偏低。这意味着在关系里，你既不怕被丢下，也不怕被靠近——你相信自己值得被爱，也相信对方大体靠谱。吵架对你来说是「解决问题」，不是「关系要完了」；对方需要空间时，你听到的是空间，不是抛弃。",
+  like:["<b>需求说得出口：</b>想他了就说，想被陪就说，不用绕弯子试探。","<b>冲突不升级：</b>生气归生气，很少翻旧账、提分手、冷暴力。","<b>有自己的世界：</b>恋爱是生活的一部分，不是全部，所以不窒息。"],
+  loop:[["触发","对方没回消息 / 吵架 / 需要空间。"],["解读","「他大概在忙」——你默认善意，不先脑补最坏。"],["行为","直接表达需求，给空间也给回应。"],["结果","问题被解决，信任又攒厚一层。"]],
+  triggers:"你的雷区相对少，真正会伤到你的是长期的不回应和不诚实。你不是没脾气，是你的忍耐有额度——额度用完，你走得比谁都干脆。",
+  surface:"「我们聊聊，我有点不舒服。」",inner:"「我有点不舒服，我们聊聊就好。」——你难得的是，表面和内心基本一致。",
+  good:{t:"同样安全型，或愿意沟通的人",p:"你们能把话说开，关系越处越稳。你的稳定还能慢慢「治愈」轻度焦虑或回避的伴侣。"},
+  bad:{t:"长期回避型 / 忽冷忽热的人",p:"再安全的人，被长期冷处理也会被逼成焦虑型。你的功课是识别：不是所有人都值得你的耐心。"},
+  advice:["<b>别当所有人的情绪容器：</b>你能接住别人，不代表你必须接住。","<b>你的需求也值得被优先：</b>习惯了体谅，别忘了开口要。","<b>离开消耗型关系不叫失败：</b>你的稳定，应该花在对的人身上。"],
+  share:"测了恋爱依恋，我是安全型。不是不受伤，是受伤了也不用靠猜。愿我们都能稳稳地爱，也被稳稳地接住。"
+ },
+ anxious:{
+  name:"焦虑型依恋",nick:"「越爱越怕丢的人」",
+  verdict:"你不是作，你是太怕被丢下，所以先把自己折腾到筋疲力尽。",
+  tags:["爱得很满","需要确认","敏感细腻","怕被抛弃"],
+  rare:"稀有度 ★★★☆☆",
+  intro:"你的依恋焦虑指数偏高、回避偏低。你不是不独立——没恋爱时你什么都能扛；可一旦爱上一个人，你的情绪开关就交到了对方手里。他回消息的速度、语气里的一个标点，都能决定你今天是晴天还是暴雨。",
+  like:["<b>爱得热烈投入：</b>记得所有纪念日，愿意为关系付出很多很多。","<b>雷达极其灵敏：</b>他情绪有一点变化，你第一个察觉——可惜常解读成「他不爱我了」。","<b>越不安越用力：</b>追问、查岗、发小作文、提分手等哄……你只是想要一个确定的答案。"],
+  loop:[["触发","他回慢了、冷淡了、说想静静。"],["解读","「他是不是烦我了 / 要离开我了？」"],["行为","追问、试探、闹情绪，想立刻得到确认。"],["结果","他感到压力开始后退——你最怕的事，好像真的发生了。"]],
+  triggers:"已读不回、忽冷忽热、和异性走得近、吵架后沉默。这些对你不是小事，是警报。你真正怕的从来不是这件事本身，而是「我是不是又要被丢下了」。",
+  surface:"「你是不是不爱我了？你说话啊！」",inner:"「我好怕失去你，你能不能抱抱我，告诉我你还在。」",
+  good:{t:"安全型 · 稳定回应的人",p:"他回消息稳定、吵架不消失、说到做到。被这样稳稳接住久了，你的警报会慢慢调低音量。"},
+  bad:{t:"回避型 · 越追越逃的人",p:"经典的「追—逃」组合：你越追他越躲，他越躲你越慌。不是谁的错，是两个人的程序正好互相触发。"},
+  advice:["<b>先安抚，再沟通：</b>情绪上头时等 20 分钟，把「你是不是不爱我」换成「我有点不安，需要你陪我一下」。","<b>把确认的来源分散：</b>朋友、工作、爱好——别让一个人决定你的全部天气。","<b>选人比改变人重要：</b>你需要的不是更懂事，是一个回应稳定的人。"],
+  share:"测了恋爱依恋，我是焦虑型。判词说：我不是作，是太怕被丢下。原来我每次闹，都是在喊「你还在吗」。"
+ },
+ avoidant:{
+  name:"回避型依恋",nick:"「越近越想逃的人」",
+  verdict:"你不是不需要爱，你是把需要藏得太深，深到自己都信了。",
+  tags:["独立清醒","需要空间","情绪内敛","怕被吞没"],
+  rare:"稀有度 ★★★☆☆",
+  intro:"你的依恋回避指数偏高、焦虑偏低。亲密对你来说像一件太紧的衣服：刚穿上是暖的，穿久了就喘不过气。对方越靠近、越需要你，你越想退回自己的壳里——不是不爱，是你的系统把「被需要」识别成了危险。",
+  like:["<b>独立到令人心疼：</b>生病自己扛，难过自己消化，开口求助比登天难。","<b>越稳定越想逃：</b>关系一进入平淡期，你就开始挑毛病、怀念自由。","<b>用冷淡自保：</b>吵架时沉默、转移话题、「随便你」——你不是无所谓，你是过载了。"],
+  loop:[["触发","他黏你、查岗、谈未来、情绪很满。"],["解读","「我要被吞没了 / 我给不了他想要的。」"],["行为","后退、冷淡、忙起来、拉开距离。"],["结果","他更不安、追得更紧——你更想逃，自由好像只能靠分手。"]],
+  triggers:"被追问行踪、被要求立刻表态、对方哭着要承诺、生活被全面入侵。你怕的不是这个人，是失去自己——那种「我再也回不去」的感觉。",
+  surface:"「随便你，我无所谓。」",inner:"「我有点喘不过气，给我一点时间，我不是要离开你。」",
+  good:{t:"安全型 · 不追不逼的人",p:"他有自己的生活，不拿你的空间当抛弃。被这样尊重久了，你会发现靠近也没那么可怕。"},
+  bad:{t:"焦虑型 · 越逃越追的人",p:"「追—逃」组合的另一半：他的不安在你眼里是压力，你的后退在他眼里是抛弃。两个人都很累。"},
+  advice:["<b>把「逃跑」翻译成语言：</b>想躲的时候说一句「我需要两小时，晚点找你」，比消失好一万倍。","<b>练习小剂量依赖：</b>生病时让他买一次药，难过时说一次「陪我待会儿」。","<b>分清「不爱」和「过载」：</b>想逃的时候先问自己：我是不要他，还是只是需要喘气？"],
+  share:"测了恋爱依恋，我是回避型。判词说：我不是不需要爱，是把需要藏太深。原来我每次推开，都是在自保。"
+ },
+ fearful:{
+  name:"恐惧型依恋",nick:"「想靠近又怕受伤的人」",
+  verdict:"你想要的是拥抱，你怕的也是拥抱——因为每次靠近，都像要交出软肋。",
+  tags:["拉扯感拉满","忽冷忽热","渴望又恐惧","最容易内耗"],
+  rare:"稀有度 ★★★★★",
+  intro:"你的焦虑和回避指数都偏高——这是四种类型里最辛苦的一种。你内心同时住着两个声音：一个喊着「别丢下我」，一个喊着「别靠近我」。所以你在关系里反复横跳：他冷淡你挽留，他靠近你推开，连你自己都搞不懂自己想要什么。",
+  like:["<b>爱得强烈又矛盾：</b>上头时全情投入，害怕时亲手把关系推向悬崖。","<b>试探是你的语言：</b>提分手、冷暴力、故意不回——你想确认的其实是「这样你还会留下来吗」。","<b>最容易被危险的人吸引：</b>拉扯感对你来说太熟悉，熟悉到误以为那是心动。"],
+  loop:[["触发","他对你太好，或他突然冷淡。"],["解读","「他迟早会走」或「我会被他吞没」。"],["行为","推开、试探、提分手；他真要走，又拼命挽留。"],["结果","关系在拉扯中消耗，你更确信：爱果然会伤人。"]],
+  triggers:"忽冷忽热、被看穿脆弱、关系进入真正的亲密阶段。你怕的不是某个人，而是「把软肋交出去之后被捅一刀」的那种感觉——你大概率真的经历过。",
+  surface:"「分手吧，我们不合适。」",inner:"「别走。证明给我看，这次你不会走。」",
+  good:{t:"安全型 · 极其稳定耐心的人",p:"他不被你的推开吓跑，也不趁你的脆弱拿捏你。长期稳定的回应，是你慢慢卸下盔甲的唯一方式。"},
+  bad:{t:"同样恐惧型 / 忽冷忽热的人",p:"两个拉扯的人在一起，是双倍的内耗和互相触发。你们都不是坏人，只是都带着伤在打仗。"},
+  advice:["<b>先识别，再行动：</b>想推开或想挽留时，先停 10 分钟，问自己「我现在怕的是什么」。","<b>把试探换成直说：</b>「我有点怕，你能不能陪我一下」比提分手有效得多，也体面得多。","<b>你值得被好好爱：</b>过去的经历写了这套程序，但它不是判决书——它可以被新的经验慢慢改写。"],
+  share:"测了恋爱依恋，我是恐惧型。想要拥抱，也怕拥抱。原来我推开的每一次，都是在说「别走」。"
+ }
+};
+
+/* ================= 流程 ================= */
+var answers=new Array(QUESTIONS.length).fill(-1);
+var cur=0, result=null;
+function $(id){return document.getElementById(id)}
+function show(id){
+  ["screen-intro","screen-quiz","screen-wait","screen-result"].forEach(function(s){
+    $(s).classList.toggle("hidden",s!==id);
+  });
+  window.scrollTo({top:0,behavior:"instant"});
+}
+$("btn-start").addEventListener("click",function(){cur=0;show("screen-quiz");renderQ();});
+$("btn-back").addEventListener("click",function(){if(cur>0){cur--;renderQ();}});
+$("btn-again").addEventListener("click",function(){
+  answers=new Array(QUESTIONS.length).fill(-1);cur=0;show("screen-intro");
+});
+
+function renderQ(){
+  var q=QUESTIONS[cur];
+  $("q-num").textContent=cur+1;
+  $("q-bar").style.width=(cur/QUESTIONS.length*100)+"%";
+  $("btn-back").disabled=cur===0;
+  var letters=["A","B","C","D"];
+  var html='<div class="fade"><span class="scene">'+q.scene+'</span>'+
+    '<p class="qtext">'+q.q+'</p><div class="opts">';
+  q.opts.forEach(function(o,i){
+    html+='<button class="opt'+(answers[cur]===i?" picked":"")+'" data-i="'+i+'">'+
+      '<span class="letter">'+letters[i]+'</span><span>'+o.t+'</span></button>';
+  });
+  html+='</div></div>';
+  $("q-body").innerHTML=html;
+  Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(btn){
+    btn.addEventListener("click",function(){
+      answers[cur]=parseInt(btn.getAttribute("data-i"),10);
+      Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){b.classList.remove("picked")});
+      btn.classList.add("picked");
+      $("q-bar").style.width=((cur+1)/QUESTIONS.length*100)+"%";
+      setTimeout(function(){
+        if(cur<QUESTIONS.length-1){cur++;renderQ();}
+        else{finish();}
+      },260);
+    });
+  });
+}
+
+function levelText(v){
+  if(v<25)return"很低"; if(v<45)return"偏低"; if(v<60)return"中等偏高";
+  if(v<80)return"偏高"; return"很高";
+}
+function finish(){
+  show("screen-wait");
+  var msgs=["对照你的焦虑与回避指数","定位你在依恋坐标里的位置","生成你的专属判词…"],mi=0;
+  var timer=setInterval(function(){mi=(mi+1)%msgs.length;$("wait-text").textContent=msgs[mi];},550);
+  var sa=0,sv=0;
+  answers.forEach(function(ai,qi){var o=QUESTIONS[qi].opts[ai];sa+=o.a;sv+=o.v;});
+  var anx=Math.round(sa/(QUESTIONS.length*3)*100);
+  var avo=Math.round(sv/(QUESTIONS.length*3)*100);
+  var key=(anx>=50&&avo>=50)?"fearful":(anx>=50)?"anxious":(avo>=50)?"avoidant":"secure";
+  result={key:key,anx:anx,avo:avo};
+  setTimeout(function(){clearInterval(timer);renderResult();show("screen-result");},1500);
+}
+
+function tendencyText(){
+  var a=result.anx,v=result.avo,k=result.key;
+  if(k==="secure"){
+    if(a>=35&&a>v)return"不过你的焦虑指数已经接近临界线，带有明显的<b>焦虑倾向</b>：遇到忽冷忽热的人，你的稳定会被一点点磨掉。";
+    if(v>=35&&v>a)return"不过你的回避指数已经接近临界线，带有明显的<b>回避倾向</b>：关系太黏的时候，你也会想躲。";
+    return"而且你的两个指数都压得很低，是相当纯粹的安全型——这种稳定，是很多人练很多年都想达到的状态。";
+  }
+  if(k==="anxious"&&v>=35)return"同时你的回避指数也不低，带有<b>恐惧型倾向</b>：你偶尔也会用冷淡和推开来自保，亲密到一定程度反而害怕。";
+  if(k==="avoidant"&&a>=35)return"同时你的焦虑指数也不低，带有<b>恐惧型倾向</b>：你嘴上说无所谓，心里其实很怕对方真的走。";
+  if(k==="fearful")return"两个指数同时拉高，说明你的拉扯不是「作」，是两套自保程序在打架——这也是为什么你谈恋爱总觉得特别累。";
+  return"你的模式比较纯粹，知道自己的开关在哪，就已经赢了一半。";
+}
+
+function renderResult(){
+  var t=TYPES[result.key];
+  $("r-name").textContent=t.name;
+  $("r-nick").textContent=t.nick;
+  $("r-verdict").textContent=t.verdict;
+  $("r-tags").innerHTML=t.tags.map(function(x){return'<span class="rtag">'+x+'</span>'}).join("");
+  $("r-anx-num").textContent=result.anx+" / 100";
+  $("r-avo-num").textContent=result.avo+" / 100";
+  $("r-rare").textContent=t.rare;
+  requestAnimationFrame(function(){
+    setTimeout(function(){
+      $("r-anx-bar").style.width=result.anx+"%";
+      $("r-avo-bar").style.width=result.avo+"%";
+    },80);
+  });
+
+  var like=t.like.map(function(x){return"<li>"+x+"</li>"}).join("");
+  var loop=t.loop.map(function(s,i){
+    return'<div class="step"><span class="n">'+(i+1)+'</span><div><b>'+s[0]+'：</b>'+s[1]+'</div></div>';
+  }).join("");
+  var advice=t.advice.map(function(x){return"<li>"+x+"</li>"}).join("");
+
+  $("r-detail").innerHTML=
+   '<div class="panel"><h3>你的依恋坐标</h3><div class="quadwrap">'+
+     '<div class="quad"><span class="tl">焦虑型</span><span class="tr">恐惧型</span>'+
+     '<span class="bl">安全型</span><span class="br">回避型</span>'+
+     '<span class="dotp" style="left:'+Math.min(94,Math.max(6,result.avo))+'%;top:'+Math.min(94,Math.max(6,100-result.anx))+'%"></span></div>'+
+     '<div class="quadtext"><p>横轴是<b>回避</b>（越右越怕亲密），纵轴是<b>焦虑</b>（越上越怕被丢下）。红点就是你。</p>'+
+     '<p>你的焦虑指数 <b>'+result.anx+'</b>（'+levelText(result.anx)+'），回避指数 <b>'+result.avo+'</b>（'+levelText(result.avo)+'）。'+tendencyText()+'</p></div>'+
+   '</div></div>'+
+
+   '<div class="panel"><h3>你在恋爱里的样子</h3><p>'+t.intro+'</p><ul>'+like+'</ul></div>'+
+
+   '<div class="panel"><h3>你反复受伤的那个循环</h3><div class="loop">'+loop+'</div>'+
+   '<p style="margin-top:14px"><b>你的雷区：</b>'+t.triggers+'</p></div>'+
+
+   '<div class="panel"><h3>你说出口的 vs 你真正想说的</h3><div class="versus">'+
+     '<div class="vbox"><div class="vk">你说出口的</div><p>'+t.surface+'</p></div>'+
+     '<div class="vbox"><div class="vk">你真正想说的</div><p>'+t.inner+'</p></div>'+
+   '</div></div>'+
+
+   '<div class="panel"><h3>你和谁最合拍，又和谁最折磨</h3><div class="match">'+
+     '<div class="mbox good"><div class="mk">♥ 最适合你的</div><h4>'+t.good.t+'</h4><p>'+t.good.p+'</p></div>'+
+     '<div class="mbox bad"><div class="mk">✕ 最容易互相折磨的</div><h4>'+t.bad.t+'</h4><p>'+t.bad.p+'</p></div>'+
+   '</div></div>'+
+
+   '<div class="panel"><h3>给你的三句自救建议</h3><ul>'+advice+'</ul></div>'+
+
+   '<div class="panel"><h3>发出去的那句话</h3><p class="sharecopy">'+t.share+'</p>'+
+   '<p>把结果卡保存下来，配上这句话，就是一条现成的笔记。看看评论区有多少人和你一样。</p></div>';
+}
+
+/* ================= 保存结果卡（Canvas 绘制 900×1200） ================= */
+function wrapText(ctx,text,x,y,maxW,lineH){
+  var chars=text.split(""),line="",yy=y;
+  for(var i=0;i<chars.length;i++){
+    var test=line+chars[i];
+    if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,yy);line=chars[i];yy+=lineH;}
+    else line=test;
+  }
+  if(line)ctx.fillText(line,x,yy);
+  return yy+lineH;
+}
+$("btn-save").addEventListener("click",function(){
+  if(!result)return;
+  var t=TYPES[result.key];
+  var c=document.createElement("canvas");c.width=900;c.height=1200;
+  var x=c.getContext("2d");
+  var g=x.createLinearGradient(0,0,900,1200);
+  g.addColorStop(0,"#3d1626");g.addColorStop(1,"#1f0d16");
+  x.fillStyle=g;x.fillRect(0,0,900,1200);
+  var rg=x.createRadialGradient(880,40,40,880,40,520);
+  rg.addColorStop(0,"rgba(255,107,138,.55)");rg.addColorStop(1,"rgba(255,107,138,0)");
+  x.fillStyle=rg;x.fillRect(0,0,900,1200);
+  var rg2=x.createRadialGradient(30,1180,40,30,1180,460);
+  rg2.addColorStop(0,"rgba(201,154,92,.4)");rg2.addColorStop(1,"rgba(201,154,92,0)");
+  x.fillStyle=rg2;x.fillRect(0,0,900,1200);
+
+  x.fillStyle="#f0b7c6";x.font="600 26px sans-serif";
+  x.fillText("恋 爱 依 恋 测 试 · 我 的 结 果",70,105);
+  x.fillStyle="#ffffff";x.font="700 92px 'Songti SC','SimSun',serif";
+  x.fillText(t.name,66,225);
+  x.fillStyle="#ffb9ca";x.font="600 36px sans-serif";
+  x.fillText(t.nick,70,282);
+  x.fillStyle="#fff";x.font="44px 'Songti SC','SimSun',serif";
+  var y=wrapText(x,t.verdict,70,372,760,66);
+
+  y+=26;x.font="27px sans-serif";
+  var tx=70;
+  t.tags.forEach(function(tag){
+    var w=x.measureText(tag).width+44;
+    if(tx+w>830){tx=70;y+=62;}
+    x.strokeStyle="rgba(255,185,202,.55)";x.lineWidth=2;
+    x.beginPath();
+    if(x.roundRect)x.roundRect(tx,y-36,w,50,25);else x.rect(tx,y-36,w,50);
+    x.stroke();
+    x.fillStyle="#ffd7e1";x.fillText(tag,tx+22,y);
+    tx+=w+16;
+  });
+  y+=86;
+  function meter(label,val,color){
+    x.fillStyle="#f0c9d4";x.font="28px sans-serif";x.fillText(label,70,y);
+    x.fillStyle="#fff";x.font="700 32px sans-serif";
+    var s=val+" / 100";x.fillText(s,830-x.measureText(s).width,y);
+    y+=22;
+    x.fillStyle="rgba(255,255,255,.16)";
+    x.beginPath();if(x.roundRect)x.roundRect(70,y,760,18,9);else x.rect(70,y,760,18);x.fill();
+    x.fillStyle=color;
+    x.beginPath();if(x.roundRect)x.roundRect(70,y,Math.max(18,760*val/100),18,9);else x.rect(70,y,760*val/100,18);x.fill();
+    y+=78;
+  }
+  meter("依恋焦虑 · 怕被丢下",result.anx,"#ff5c7f");
+  meter("依恋回避 · 怕被吞没",result.avo,"#c99a5c");
+
+  x.strokeStyle="rgba(255,255,255,.2)";x.lineWidth=1.5;
+  x.beginPath();x.moveTo(70,1088);x.lineTo(830,1088);x.stroke();
+  x.fillStyle="#d9a7b6";x.font="26px sans-serif";
+  x.fillText("你谈恋爱，为什么总受伤？",70,1140);
+  x.fillStyle="#e8c795";
+  x.fillText(t.rare,830-x.measureText(t.rare).width,1140);
+
+  var a=document.createElement("a");
+  a.download="恋爱依恋测试-"+t.name+".png";
+  a.href=c.toDataURL("image/png");
+  document.body.appendChild(a);a.click();a.remove();
+  toast("结果卡已保存，去发笔记吧 ♥");
+});
+
+/* ================= 复制文案 ================= */
+function toast(msg){
+  $("toast").textContent=msg;
+  setTimeout(function(){$("toast").textContent="";},2600);
+}
+$("btn-copy").addEventListener("click",function(){
+  if(!result)return;
+  var t=TYPES[result.key];
+  var text=t.share+"\n（焦虑指数 "+result.anx+" · 回避指数 "+result.avo+"）你是哪一种？";
+  function done(){toast("判词文案已复制 ♥");}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback();});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;
+    ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(e){toast("复制失败，长按判词手动复制吧");}
+    ta.remove();
+  }
+});
+</script>
+</body>
+</html>
