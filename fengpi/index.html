@@ -239,13 +239,14 @@
         <button class="btn-ghost" id="copyBtn">复制判词</button>
         <button class="btn-ghost" id="againBtn">再测一次</button>
       </div>
+      <p class="honest">结果卡带二维码，朋友扫码就能直达测试</p>
     </div>
     <p class="disclaimer">娱乐测试，不构成任何心理诊断。<br>疯批不是病，是太认真。</p>
   </section>
 </div>
 
 <div class="toast" id="toast"></div>
-<canvas id="cardCanvas" width="1080" height="1350" class="hidden"></canvas>
+<canvas id="cardCanvas" width="1080" height="1440" class="hidden"></canvas>
 
 <script>
 (function(){
@@ -507,79 +508,105 @@
     return yy;
   }
 
-  $("saveBtn").addEventListener("click", function(){
-    if(!lastResult) return;
+  /* QR code -> https://wangshu-test.github.io/shen-hua-ren-ge-ce-shi/fengpi/ */
+  var qrImg = new Image();
+  qrImg.src = "data:image/png;base64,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";
+
+  function drawCard(){
     var r = lastResult;
     var cv = $("cardCanvas"), ctx = cv.getContext("2d");
-    var W=1080, H=1350;
+    var W=1080, H=1440;
 
     ctx.fillStyle = "#161313"; ctx.fillRect(0,0,W,H);
     /* ghost character */
     ctx.save();
     ctx.translate(W-60,-40); ctx.rotate(0.1);
-    ctx.font = "900 560px 'Noto Serif SC',serif";
+    ctx.font = "900 520px 'Noto Serif SC',serif";
     ctx.fillStyle = "rgba(230,59,46,0.13)";
     ctx.textAlign = "right";
-    ctx.fillText("疯", 0, 480);
+    ctx.fillText("疯", 0, 440);
     ctx.restore();
 
     ctx.textAlign = "left";
     /* stamp */
     ctx.strokeStyle = "#e63b2e"; ctx.lineWidth = 4;
-    ctx.strokeRect(84, 84, 252, 62);
+    ctx.strokeRect(84, 68, 252, 60);
     ctx.fillStyle = "#e63b2e";
     ctx.font = "700 34px 'Noto Sans SC',sans-serif";
-    ctx.fillText("疯 批 鉴 定", 112, 128);
+    ctx.fillText("疯 批 鉴 定", 112, 110);
 
     ctx.fillStyle = "#b8aa9d";
     ctx.font = "500 36px 'Noto Sans SC',sans-serif";
-    ctx.fillText("我的疯批程度", 84, 248);
+    ctx.fillText("我的疯批程度", 84, 216);
 
     ctx.fillStyle = "#e63b2e";
-    ctx.font = "900 300px 'Noto Serif SC',serif";
-    ctx.fillText(r.pct+"%", 76, 520);
+    ctx.font = "900 248px 'Noto Serif SC',serif";
+    ctx.fillText(r.pct+"%", 78, 448);
 
     ctx.fillStyle = "#f2ece3";
-    ctx.font = "900 92px 'Noto Serif SC',serif";
-    ctx.fillText(r.level.lv+" · "+r.level.name, 84, 652);
+    ctx.font = "900 86px 'Noto Serif SC',serif";
+    ctx.fillText(r.level.lv+" · "+r.level.name, 84, 562);
 
     ctx.fillStyle = "#d9a441";
     ctx.font = "700 42px 'Noto Sans SC',sans-serif";
-    ctx.fillText("最疯的一面："+DIMS[r.top].type, 84, 724);
+    ctx.fillText("最疯的一面："+DIMS[r.top].type, 84, 630);
 
     /* verdict */
     ctx.strokeStyle = "#e63b2e"; ctx.lineWidth = 5;
-    ctx.beginPath(); ctx.moveTo(84, 786); ctx.lineTo(W-84, 786); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(84, 682); ctx.lineTo(W-84, 682); ctx.stroke();
     ctx.fillStyle = "#f2ece3";
-    ctx.font = "600 52px 'Noto Serif SC',serif";
-    var y = wrapText(ctx, r.level.verdict, 84, 874, W-168, 78);
+    ctx.font = "600 50px 'Noto Serif SC',serif";
+    wrapText(ctx, r.level.verdict, 84, 760, W-168, 70);
 
-    /* dimension bars */
-    y += 26;
+    /* dimension bars (fixed slot, verdict gets two lines) */
+    var y = 946;
     DIM_ORDER.forEach(function(d){
       var p = Math.round(r.dimScore[d]/9*100);
       ctx.fillStyle = d===r.top ? "#e63b2e" : "#b8aa9d";
       ctx.font = "700 36px 'Noto Sans SC',sans-serif";
       ctx.fillText(DIMS[d].name, 84, y+12);
       ctx.fillStyle = "rgba(242,236,227,0.16)";
-      ctx.beginPath(); ctx.roundRect(280, y-16, 560, 22, 11); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(280, y-15, 530, 21, 10); ctx.fill();
       ctx.fillStyle = d===r.top ? "#e63b2e" : "#d9a441";
-      if(p>0){ ctx.beginPath(); ctx.roundRect(280, y-16, Math.max(22,560*p/100), 22, 11); ctx.fill(); }
+      if(p>0){ ctx.beginPath(); ctx.roundRect(280, y-15, Math.max(21,530*p/100), 21, 10); ctx.fill(); }
       ctx.fillStyle = "#f2ece3";
       ctx.font = "700 36px 'Noto Sans SC',sans-serif";
-      ctx.fillText(p+"%", 872, y+12);
-      y += 66;
+      ctx.fillText(p+"%", 842, y+12);
+      y += 56;
     });
 
-    ctx.fillStyle = "#7d7166";
+    /* footer: signature left, QR plate right */
+    ctx.strokeStyle = "rgba(242,236,227,0.16)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(84, 1248); ctx.lineTo(W-84, 1248); ctx.stroke();
+
+    ctx.fillStyle = "#f2ece3";
+    ctx.font = "900 44px 'Noto Serif SC',serif";
+    ctx.fillText("疯批程度测试", 84, 1332);
+    ctx.fillStyle = "#b8aa9d";
     ctx.font = "500 34px 'Noto Sans SC',sans-serif";
-    ctx.fillText("疯批程度测试 · 你测出来几级？", 84, H-64);
+    ctx.fillText("扫码直达 · 测测你几级", 84, 1392);
+
+    var qrSize = 158, qrX = W-84-qrSize, qrY = 1258;
+    ctx.fillStyle = "#f2ece3";
+    ctx.beginPath(); ctx.roundRect(qrX, qrY, qrSize, qrSize, 16); ctx.fill();
+    if(qrImg.complete && qrImg.naturalWidth){
+      ctx.drawImage(qrImg, qrX+7, qrY+7, qrSize-14, qrSize-14);
+    }
 
     var a = document.createElement("a");
     a.download = "疯批程度-"+r.pct+"%.jpg";
     a.href = cv.toDataURL("image/jpeg", 0.92);
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     toast("结果卡已保存");
+  }
+
+  $("saveBtn").addEventListener("click", function(){
+    if(!lastResult) return;
+    if(qrImg.complete){ drawCard(); }
+    else {
+      qrImg.onload = drawCard;
+      qrImg.onerror = drawCard;
+    }
   });
 })();
 </script>
