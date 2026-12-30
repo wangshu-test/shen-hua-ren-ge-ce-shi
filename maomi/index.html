@@ -10,7 +10,7 @@
   :root{
     --floor1:#f0c184; --floor2:#e7ad6f; --floor-seam:#d99a58;
     --ink:#5b3a26; --ink-soft:#8a6248;
-    --panel:rgba(255,250,242,.88); --panel-line:rgba(146,96,55,.22);
+    --panel:rgba(255,250,242,.95); --panel-line:rgba(146,96,55,.22);
     --mat:#f6aebf; --mat-deep:#ef93ab; --cell-a:#fff3f0; --cell-b:#ffe2e7;
     --accent:#e86a8a; --accent-deep:#d14e73; --mint:#7fcfa8; --sun:rgba(255,244,196,.55);
     --shadow:rgba(107,61,28,.28);
@@ -20,7 +20,7 @@
     :root{
       --floor1:#6d4a30; --floor2:#5d3d28; --floor-seam:#4c301e;
       --ink:#ffe9d6; --ink-soft:#e3bfa3;
-      --panel:rgba(62,40,28,.9); --panel-line:rgba(255,205,160,.25);
+      --panel:rgba(62,40,28,.95); --panel-line:rgba(255,205,160,.25);
       --mat:#b96a82; --mat-deep:#a55770; --cell-a:#f7e3da; --cell-b:#efcfd2;
       --accent:#ff8fab; --accent-deep:#ff7096; --sun:rgba(255,214,150,.16);
       --shadow:rgba(0,0,0,.45);
@@ -44,7 +44,9 @@
   .wrap{position:relative; z-index:1; max-width:1060px; margin:0 auto; padding:14px 14px 8px}
 
   /* ---------- header ---------- */
-  header{display:flex; flex-direction:column; gap:10px}
+  header{display:flex; flex-direction:column; gap:10px; background:var(--panel);
+    border:1.5px solid var(--panel-line); border-radius:22px; padding:12px 16px 13px;
+    box-shadow:0 10px 24px var(--shadow); backdrop-filter:blur(6px)}
   .title-row{display:flex; align-items:center; gap:10px}
   .title-row h1{font-size:21px; margin:0; letter-spacing:.04em; font-weight:800}
   .title-row .sub{font-size:13px; color:var(--ink-soft)}
@@ -134,7 +136,7 @@
   @keyframes celebrate{from{transform:translateY(0) scale(1,1)}to{transform:translateY(-7px) scale(.97,1.05)}}
   @media (max-width:600px){
     .wrap{padding:10px 12px 4px}
-    header{gap:8px}
+    header{gap:8px; padding:9px 12px 10px; border-radius:18px}
     .title-row h1{font-size:19px}
     .title-row .sub{display:none}
     .level-pills{flex-wrap:nowrap; gap:5px}
@@ -169,7 +171,8 @@
   .ctl svg{width:20px;height:20px;flex:none}
   .ctl:active{transform:scale(.95)}
   .ctl.primary{background:var(--accent); border-color:var(--accent-deep); color:#fff}
-  .ctl:disabled{opacity:.45; cursor:default}
+  .ctl{backdrop-filter:blur(6px)}
+  .ctl:disabled{opacity:.72; cursor:default}
   .selected-info{text-align:center; font-size:13px; color:var(--ink); font-weight:700; margin:0 auto 8px;
     background:var(--panel); border:1.5px solid var(--panel-line); border-radius:999px;
     padding:5px 14px; width:fit-content; max-width:92vw; pointer-events:auto;
@@ -203,10 +206,386 @@
   .confetti{position:fixed; inset:0; z-index:65; pointer-events:none; overflow:hidden}
   .confetti span{position:absolute; top:-40px; animation:fall linear forwards}
   @keyframes fall{to{transform:translateY(112vh) rotate(560deg); opacity:.15}}
+
+  /* ---------- room scene / per-level ambience ---------- */
+  body{--wall:#f3ddba;--wall2:#e9cba2;--floor:#d99f66;--floor2:#c98d54;
+    --sky1:#aedcf2;--sky2:#fff3cf;--beam:#fff0b8;--beam-o:.5;--lamp:#ffd98a;--lamp-o:.14;
+    --stars-o:0;--sun-o:1;--moon-o:0;--string-o:.3;--curtain:#e88ca0;--rug:#e2a3b4;--sofa:#b7c4a8}
+  body[data-scene="1"]{--wall:#f0cf9f;--wall2:#e2b47e;--floor:#cf9257;--floor2:#ba7c42;
+    --sky1:#f2a56b;--sky2:#ffe6b0;--beam:#ffd98a;--beam-o:.58;--lamp-o:.22;--string-o:.45;
+    --curtain:#d97e6a;--rug:#dda08a;--sofa:#c2b08a}
+  body[data-scene="2"]{--wall:#e7ecd6;--wall2:#d3dcba;--floor:#d9ab72;--floor2:#c7975c;
+    --sky1:#bfe6f2;--sky2:#fff9de;--beam:#fff6c8;--beam-o:.4;--lamp-o:.06;--string-o:.18;
+    --curtain:#93b48a;--rug:#b9c9a3;--sofa:#a8bfae}
+  body[data-scene="3"]{--wall:#eebd9d;--wall2:#dda07c;--floor:#c98a56;--floor2:#b27640;
+    --sky1:#e97a5e;--sky2:#ffd9a8;--beam:#ffb37a;--beam-o:.52;--lamp-o:.35;--string-o:.6;
+    --curtain:#c96a72;--rug:#d99a8e;--sofa:#b08a7a}
+  body[data-scene="4"]{--wall:#a87f5e;--wall2:#8f6a4c;--floor:#96683e;--floor2:#7e5630;
+    --sky1:#4d5d8a;--sky2:#c98a6a;--beam:#ffcf96;--beam-o:.14;--lamp-o:.9;--stars-o:.35;
+    --sun-o:0;--moon-o:.55;--string-o:.9;--curtain:#8a5a5e;--rug:#a87a72;--sofa:#7d7a5e;
+    --ink:#fff0dd;--ink-soft:#f0d3ae;--panel:rgba(74,50,34,.95);--panel-line:rgba(255,205,160,.3)}
+  body[data-scene="5"]{--wall:#6f6a86;--wall2:#5b5672;--floor:#6e5138;--floor2:#5a4028;
+    --sky1:#1e2a4a;--sky2:#3d4a73;--beam:#bcd2ff;--beam-o:.2;--lamp:#ffc98a;--lamp-o:.55;
+    --stars-o:1;--sun-o:0;--moon-o:1;--string-o:1;--curtain:#5e5a7d;--rug:#7d7494;--sofa:#5e6a72;
+    --ink:#f2ecff;--ink-soft:#cfc4e8;--panel:rgba(48,42,66,.95);--panel-line:rgba(205,190,255,.3)}
+  .scene{position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none;
+    opacity:.9; filter:saturate(.88); transition:opacity .6s}
+  @media (max-width:600px){.scene{width:182vw; left:-41vw; right:auto}}
+  @media (prefers-color-scheme: dark){.scene{filter:brightness(.62) saturate(.82)}}
+  .scene .wall{fill:var(--wall)} .scene .wall2{fill:var(--wall2)}
+  .scene .floor{fill:var(--floor)} .scene .floor2{fill:var(--floor2)}
+  .scene .sky-a{stop-color:var(--sky1)} .scene .sky-b{stop-color:var(--sky2)}
+  .scene .beam{fill:var(--beam); opacity:var(--beam-o)}
+  .scene .lamp-glow{opacity:var(--lamp-o)} .scene .lamp-stop{stop-color:var(--lamp)}
+  .scene .stars{opacity:var(--stars-o)} .scene .sun-disc{opacity:var(--sun-o)}
+  .scene .moon-disc{opacity:var(--moon-o)} .scene .string-lights{opacity:var(--string-o)}
+  .scene .curtain{fill:var(--curtain)} .scene .rug{fill:var(--rug)} .scene .sofa{fill:var(--sofa)}
+  .sunbeam{opacity:.55}
 </style>
 </head>
 <body>
 <div class="sunbeam" aria-hidden="true"></div>
+<svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sc-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop class="sky-a" offset="0"/><stop class="sky-b" offset="1"/>
+    </linearGradient>
+    <radialGradient id="sc-lamp" cx=".5" cy=".5" r=".5">
+      <stop class="lamp-stop" offset="0" stop-opacity=".85"/>
+      <stop class="lamp-stop" offset=".55" stop-opacity=".32"/>
+      <stop class="lamp-stop" offset="1" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sc-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <pattern id="sc-dots" width="46" height="46" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="2.4" fill="#ffffff" opacity=".16"/>
+      <circle cx="31" cy="31" r="2.4" fill="#ffffff" opacity=".11"/>
+    </pattern>
+    <path id="sc-leaf" d="M0 0 Q16 -26 4 -52 Q-14 -28 0 0Z"/>
+  </defs>
+
+  <!-- wall + floor -->
+  <rect class="wall" width="1440" height="628"/>
+  <rect width="1440" height="628" fill="url(#sc-dots)"/>
+  <rect class="wall2" y="596" width="1440" height="32"/>
+  <rect class="floor" y="628" width="1440" height="272"/>
+  <g stroke="#00000022" stroke-width="3">
+    <path d="M0 676 H1440 M0 732 H1440 M0 800 H1440 M0 866 H1440"/>
+    <path d="M180 628 L60 900 M470 628 L420 900 M760 628 L780 900 M1050 628 L1140 900 M1300 628 L1440 850"/>
+  </g>
+  <rect y="620" width="1440" height="10" fill="#00000018"/>
+
+  <!-- rug under the mat -->
+  <g opacity=".72">
+    <ellipse class="rug" cx="600" cy="758" rx="440" ry="104"/>
+    <ellipse cx="600" cy="748" rx="452" ry="118" fill="none" stroke="#ffffff55" stroke-width="4" stroke-dasharray="3 14"/>
+    <ellipse cx="600" cy="748" rx="384" ry="92" fill="none" stroke="#ffffff40" stroke-width="10"/>
+    <ellipse cx="600" cy="748" rx="300" ry="66" fill="#ffffff14"/>
+    <g fill="#ffffff38">
+      <circle cx="330" cy="730" r="7"/><circle cx="450" cy="786" r="7"/><circle cx="600" cy="716" r="7"/>
+      <circle cx="750" cy="786" r="7"/><circle cx="870" cy="730" r="7"/><circle cx="600" cy="800" r="7"/>
+    </g>
+  </g>
+
+  <!-- window with sky, sun/moon, curtains -->
+  <g>
+    <rect x="86" y="58" width="318" height="404" rx="18" fill="#00000020"/>
+    <rect x="78" y="48" width="318" height="404" rx="18" fill="#8a6248"/>
+    <rect x="94" y="64" width="286" height="372" rx="10" fill="url(#sc-sky)"/>
+    <g class="stars" fill="#fff">
+      <circle cx="140" cy="110" r="3"/><circle cx="210" cy="88" r="2.4"/><circle cx="300" cy="130" r="3"/>
+      <circle cx="350" cy="92" r="2.2"/><circle cx="250" cy="170" r="2.4"/><circle cx="160" cy="200" r="2"/>
+      <circle cx="330" cy="210" r="2.6"/><circle cx="120" cy="160" r="2"/>
+    </g>
+    <circle class="sun-disc" cx="310" cy="138" r="40" fill="#fff0b0"/>
+    <circle class="sun-disc" cx="310" cy="138" r="58" fill="#fff0b0" opacity=".35"/>
+    <g class="moon-disc">
+      <circle cx="312" cy="130" r="34" fill="#f4ecd2"/>
+      <circle cx="298" cy="120" r="30" fill="#2c3a5e" opacity=".28"/>
+      <circle cx="326" cy="142" r="6" fill="#ddd2ae"/><circle cx="306" cy="112" r="4.4" fill="#ddd2ae"/>
+    </g>
+    <g fill="#ffffff" opacity=".75">
+      <ellipse cx="170" cy="150" rx="52" ry="17"/><ellipse cx="205" cy="138" rx="38" ry="15"/>
+      <ellipse cx="300" cy="235" rx="46" ry="14"/><ellipse cx="150" cy="285" rx="40" ry="12"/>
+    </g>
+    <path d="M94 436 Q180 356 260 402 Q330 366 380 404 L380 436 Z" fill="#7d9b6a" opacity=".8"/>
+    <path d="M94 436 Q200 386 380 428 L380 436 Z" fill="#5f7f52" opacity=".85"/>
+    <g stroke="#8a6248" stroke-width="12">
+      <path d="M237 64 V436 M94 250 H380"/>
+    </g>
+    <rect x="94" y="64" width="286" height="372" rx="10" fill="none" stroke="#75513a" stroke-width="6"/>
+    <!-- curtains -->
+    <path class="curtain" d="M70 40 h64 q-14 120 -4 210 q8 96 -10 196 q-30 14 -52 0 q14-210 2-406Z" opacity=".92"/>
+    <path class="curtain" d="M404 40 h-64 q14 120 4 210 q-8 96 10 196 q30 14 52 0 q-14-210 -2-406Z" opacity=".92"/>
+    <g stroke="#00000026" stroke-width="5" fill="none">
+      <path d="M92 52 q-6 200 2 384 M114 52 q-10 200 -2 384 M382 52 q6 200 -2 384 M360 52 q10 200 2 384"/>
+    </g>
+    <rect x="58" y="30" width="358" height="12" rx="6" fill="#75513a"/>
+    <circle cx="52" cy="36" r="11" fill="#a97a4c"/><circle cx="422" cy="36" r="11" fill="#a97a4c"/>
+    <!-- sill, plant, sleeping cat silhouette -->
+    <rect x="66" y="452" width="342" height="18" rx="8" fill="#9a7050"/>
+    <g transform="translate(150 452)">
+      <path d="M-24 0 h48 l-7 -34 h-34Z" fill="#c96a52"/>
+      <g fill="#5f8f52">
+        <use href="#sc-leaf" transform="rotate(-38) scale(.8)"/>
+        <use href="#sc-leaf" transform="rotate(-12)"/>
+        <use href="#sc-leaf" transform="rotate(16) scale(.9)"/>
+        <use href="#sc-leaf" transform="rotate(42) scale(.7)"/>
+      </g>
+    </g>
+    <g transform="translate(292 452)" fill="#4a3a34" opacity=".88">
+      <ellipse cx="0" cy="-13" rx="46" ry="17"/>
+      <circle cx="-38" cy="-24" r="16"/>
+      <path d="M-50 -34 l-3 -13 12 7 M-30 -38 l4 -12 9 10Z"/>
+      <path d="M42 -10 q30 2 34 -16" stroke="#4a3a34" stroke-width="9" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- light beam + dust -->
+  <polygon class="beam" points="120,430 380,430 860,820 330,860" filter="url(#sc-soft)"/>
+  <polygon class="beam" points="180,120 380,180 700,700 300,640" filter="url(#sc-soft)" opacity=".6"/>
+  <g fill="#fff8dd" opacity=".55">
+    <circle cx="420" cy="500" r="3.4"/><circle cx="520" cy="570" r="2.6"/><circle cx="470" cy="640" r="3"/>
+    <circle cx="610" cy="660" r="2.4"/><circle cx="380" cy="580" r="2.2"/><circle cx="660" cy="740" r="3"/>
+  </g>
+
+  <!-- wall art -->
+  <g>
+    <rect x="452" y="104" width="132" height="164" rx="8" fill="#75513a"/>
+    <rect x="464" y="116" width="108" height="140" fill="#f7ead2"/>
+    <circle cx="518" cy="176" r="34" fill="#e8a54a"/>
+    <path d="M492 232 q26 -34 52 0 q-26 12 -52 0Z" fill="#5b4636"/>
+    <path d="M500 148 l-4 -18 16 10 M536 148 l4 -18 -16 10Z" fill="#e8a54a"/>
+    <circle cx="506" cy="172" r="4" fill="#43332a"/><circle cx="530" cy="172" r="4" fill="#43332a"/>
+    <path d="M512 188 q6 5 12 0" stroke="#43332a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <rect x="606" y="128" width="150" height="104" rx="8" fill="#75513a"/>
+    <rect x="618" y="140" width="126" height="80" fill="#cfe4ee"/>
+    <circle cx="712" cy="166" r="16" fill="#f6c453"/>
+    <path d="M618 220 L668 172 L706 206 L728 186 L744 220Z" fill="#7d9b6a"/>
+    <rect x="640" y="262" width="92" height="92" rx="8" fill="#8a6248"/>
+    <rect x="650" y="272" width="72" height="72" fill="#f7ead2"/>
+    <g fill="#d98a9a">
+      <ellipse cx="686" cy="318" rx="17" ry="13"/>
+      <ellipse cx="664" cy="300" rx="7" ry="10" transform="rotate(-18 664 300)"/>
+      <ellipse cx="680" cy="292" rx="7.4" ry="11"/><ellipse cx="696" cy="292" rx="7.4" ry="11"/>
+      <ellipse cx="708" cy="300" rx="7" ry="10" transform="rotate(18 708 300)"/>
+    </g>
+  </g>
+
+  <!-- wall shelf with jars, books, plant -->
+  <g>
+    <rect x="770" y="286" width="196" height="12" rx="5" fill="#8a6248"/>
+    <path d="M790 298 l14 22 M946 298 l-14 22" stroke="#75513a" stroke-width="7"/>
+    <rect x="788" y="238" width="20" height="48" fill="#b5543e"/><rect x="810" y="230" width="17" height="56" fill="#5d7d8a"/>
+    <rect x="829" y="244" width="15" height="42" fill="#d9a441"/>
+    <path d="M862 286 v-34 q0-12 12-12 h6 q12 0 12 12 v34Z" fill="#a8c4b8"/>
+    <rect x="874" y="228" width="12" height="14" fill="#8a6248"/>
+    <g transform="translate(934 286)">
+      <path d="M-19 0 h38 l-5 -27 h-28Z" fill="#7d8fb0"/>
+      <g fill="#5f8f52">
+        <use href="#sc-leaf" transform="rotate(-30) scale(.62)"/>
+        <use href="#sc-leaf" transform="scale(.78)"/>
+        <use href="#sc-leaf" transform="rotate(30) scale(.6)"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- clock -->
+  <g transform="translate(872 168)">
+    <circle r="47" fill="#8a6248"/><circle r="39" fill="#fdf6e8"/>
+    <g stroke="#8a6248" stroke-width="3.4" stroke-linecap="round">
+      <path d="M0 -32 V-25 M32 0 H25 M0 32 V25 M-32 0 H-25"/>
+    </g>
+    <path d="M0 0 L0 -24 M0 0 L17 9" stroke="#5b3a26" stroke-width="5" stroke-linecap="round"/>
+    <circle r="4.6" fill="#c23a5e"/>
+  </g>
+
+  <!-- string lights -->
+  <g class="string-lights">
+    <path d="M420 26 Q720 118 1030 30" stroke="#6b4a34" stroke-width="3.4" fill="none"/>
+    <g fill="#ffd98a">
+      <circle cx="500" cy="52" r="8"/><circle cx="590" cy="72" r="8"/><circle cx="685" cy="82" r="8"/>
+      <circle cx="780" cy="80" r="8"/><circle cx="870" cy="66" r="8"/><circle cx="955" cy="46" r="8"/>
+    </g>
+    <g fill="#ffd98a" opacity=".35">
+      <circle cx="500" cy="52" r="17"/><circle cx="685" cy="82" r="17"/><circle cx="870" cy="66" r="17"/>
+    </g>
+  </g>
+
+  <!-- pendant lamp -->
+  <g>
+    <circle class="lamp-glow" cx="1064" cy="196" r="190" fill="url(#sc-lamp)"/>
+    <path d="M1064 0 V118" stroke="#6b4a34" stroke-width="5"/>
+    <path d="M1018 176 L1046 116 h36 l28 60 q-46 16 -92 0Z" fill="#c96a52"/>
+    <ellipse cx="1064" cy="178" rx="30" ry="9" fill="#ffd98a"/>
+  </g>
+
+  <!-- bookshelf -->
+  <g>
+    <rect x="1146" y="96" width="248" height="486" rx="12" fill="#7c5638"/>
+    <rect x="1162" y="112" width="216" height="454" fill="#8f6a46"/>
+    <g>
+      <rect x="1176" y="150" width="24" height="82" fill="#b5543e"/><rect x="1203" y="140" width="20" height="92" fill="#5d7d8a"/>
+      <rect x="1226" y="156" width="26" height="76" fill="#d9a441"/><rect x="1255" y="146" width="19" height="86" fill="#7d9b6a"/>
+      <rect x="1284" y="196" width="66" height="15" fill="#a85a72"/><rect x="1290" y="179" width="54" height="15" fill="#5d7d8a"/>
+      <path d="M1336 232 q-16 -44 8 -62 q24 18 8 62Z" fill="#a8c4b8"/>
+      <rect x="1162" y="232" width="216" height="12" fill="#7c5638"/>
+      <rect x="1180" y="268" width="21" height="80" fill="#7d8fb0"/><rect x="1204" y="258" width="25" height="90" fill="#c96a52"/>
+      <rect x="1232" y="274" width="18" height="74" fill="#e0c084"/>
+      <g transform="translate(1312 348)">
+        <path d="M-26 0 h52 l-8 -38 h-36Z" fill="#b5543e"/>
+        <g fill="#5f8f52">
+          <use href="#sc-leaf" transform="rotate(-34) scale(.85)"/>
+          <use href="#sc-leaf" transform="rotate(-6) scale(1.05)"/>
+          <use href="#sc-leaf" transform="rotate(28) scale(.8)"/>
+        </g>
+      </g>
+      <rect x="1162" y="348" width="216" height="12" fill="#7c5638"/>
+      <rect x="1178" y="386" width="70" height="16" fill="#5d7d8a"/><rect x="1184" y="368" width="58" height="16" fill="#d9a441"/>
+      <rect x="1266" y="378" width="22" height="86" fill="#a85a72"/><rect x="1291" y="388" width="19" height="76" fill="#7d9b6a"/>
+      <rect x="1313" y="382" width="24" height="82" fill="#b5543e"/>
+      <circle cx="1352" cy="424" r="24" fill="#e8dcc2"/><path d="M1338 410 q14 12 28 0 M1338 438 q14-12 28 0" stroke="#b09a72" stroke-width="4" fill="none"/>
+      <rect x="1162" y="464" width="216" height="12" fill="#7c5638"/>
+      <rect x="1182" y="500" width="84" height="52" rx="7" fill="#a97a4c"/>
+      <path d="M1182 518 h84 M1224 500 v52" stroke="#8a6248" stroke-width="5"/>
+      <rect x="1286" y="492" width="20" height="60" fill="#5d7d8a"/><rect x="1309" y="484" width="23" height="68" fill="#d9a441"/>
+      <rect x="1335" y="498" width="18" height="54" fill="#b5543e"/>
+    </g>
+  </g>
+
+  <!-- guitar leaning by the shelf -->
+  <g transform="translate(168 716) rotate(-11) scale(.82)">
+    <rect x="-7" y="-238" width="15" height="150" rx="6" fill="#6e4a2e"/>
+    <rect x="-11" y="-272" width="23" height="42" rx="8" fill="#54371f"/>
+    <g stroke="#d9c8a8" stroke-width="1.8"><path d="M-3 -262 V-96 M2 -262 V-96 M7 -262 V-96"/></g>
+    <path d="M0 -118 q44 -6 46 34 q26 10 22 46 q-5 52 -68 52 q-63 0 -68 -52 q-4 -36 22 -46 q2 -40 46 -34Z" fill="#c98a4e"/>
+    <path d="M0 -118 q44 -6 46 34 q26 10 22 46 q-5 52 -68 52 q-63 0 -68 -52 q-4 -36 22 -46 q2 -40 46 -34Z" fill="none" stroke="#9a6530" stroke-width="5"/>
+    <circle cx="0" cy="-46" r="21" fill="#43301c"/>
+    <circle cx="0" cy="-46" r="26" fill="none" stroke="#8a5a2e" stroke-width="4"/>
+    <rect x="-24" y="-8" width="48" height="10" rx="4" fill="#54371f"/>
+    <ellipse cx="-26" cy="-84" rx="20" ry="30" fill="#ffffff" opacity=".2"/>
+  </g>
+
+  <!-- cat tree -->
+  <g>
+    <ellipse cx="986" cy="724" rx="86" ry="16" fill="#00000020"/>
+    <rect x="918" y="700" width="136" height="22" rx="10" fill="#a97a4c"/>
+    <rect x="972" y="486" width="30" height="218" fill="#c9a876"/>
+    <g stroke="#a9834f" stroke-width="4"><path d="M972 516 h30 M972 548 h30 M972 580 h30 M972 612 h30 M972 644 h30 M972 676 h30"/></g>
+    <rect x="908" y="586" width="118" height="96" rx="14" fill="#b98d5e"/>
+    <circle cx="967" cy="636" r="31" fill="#5d4230"/>
+    <circle cx="967" cy="636" r="31" fill="none" stroke="#96703f" stroke-width="7"/>
+    <ellipse cx="986" cy="478" rx="92" ry="24" fill="#d9b48c"/>
+    <ellipse cx="986" cy="470" rx="92" ry="24" fill="#e8cba2"/>
+    <ellipse cx="986" cy="466" rx="62" ry="15" fill="#c9a876"/>
+    <path d="M1052 486 q4 44 -8 66" stroke="#8a6248" stroke-width="4" fill="none"/>
+    <circle cx="1042" cy="562" r="14" fill="#e86a8a"/>
+    <path d="M1032 554 q10 8 20 0 M1032 568 q10-8 20 0" stroke="#c23a5e" stroke-width="3.4" fill="none"/>
+    <g transform="translate(940 462)" fill="#6b5138" opacity=".9">
+      <ellipse cx="0" cy="0" rx="34" ry="12"/><circle cx="-28" cy="-8" r="12"/>
+      <path d="M-37 -16 l-2 -10 9 5 M-22 -18 l3 -9 7 8Z"/>
+    </g>
+  </g>
+
+  <!-- big floor plant -->
+  <g transform="translate(306 724) scale(.88)">
+    <ellipse cx="0" cy="14" rx="62" ry="13" fill="#00000020"/>
+    <path d="M-44 12 h88 l-13 -78 h-62Z" fill="#b5543e"/>
+    <rect x="-48" y="-72" width="96" height="16" rx="7" fill="#c96a52"/>
+    <g fill="#4f7f46">
+      <use href="#sc-leaf" transform="translate(-16 -66) rotate(-52) scale(2.1)"/>
+      <use href="#sc-leaf" transform="translate(-6 -70) rotate(-24) scale(2.6)"/>
+      <use href="#sc-leaf" transform="translate(4 -72) rotate(2) scale(2.9)"/>
+      <use href="#sc-leaf" transform="translate(14 -70) rotate(28) scale(2.4)"/>
+      <use href="#sc-leaf" transform="translate(20 -64) rotate(54) scale(1.9)"/>
+    </g>
+    <g fill="#6a9a58" opacity=".85">
+      <use href="#sc-leaf" transform="translate(-12 -68) rotate(-36) scale(1.8)"/>
+      <use href="#sc-leaf" transform="translate(10 -70) rotate(16) scale(2)"/>
+    </g>
+  </g>
+
+  <!-- hanging plant -->
+  <g transform="translate(792 0)">
+    <path d="M0 0 V64 M-30 96 L0 64 L30 96" stroke="#8a6248" stroke-width="4" fill="none"/>
+    <path d="M-36 96 h72 l-11 42 h-50Z" fill="#7d8fb0"/>
+    <g fill="#5f8f52">
+      <use href="#sc-leaf" transform="translate(-24 98) rotate(148) scale(.9)"/>
+      <use href="#sc-leaf" transform="translate(-8 100) rotate(172) scale(1.1)"/>
+      <use href="#sc-leaf" transform="translate(10 100) rotate(196) scale(1)"/>
+      <use href="#sc-leaf" transform="translate(26 98) rotate(216) scale(.85)"/>
+      <use href="#sc-leaf" transform="translate(0 96) rotate(-14) scale(.8)"/>
+    </g>
+  </g>
+
+  <!-- sofa edge, bottom left -->
+  <g>
+    <ellipse cx="150" cy="884" rx="260" ry="26" fill="#00000022"/>
+    <rect class="sofa" x="-70" y="672" width="420" height="190" rx="46"/>
+    <rect x="-70" y="672" width="420" height="190" rx="46" fill="#00000010"/>
+    <rect class="sofa" x="238" y="716" width="128" height="168" rx="42"/>
+    <rect x="-38" y="706" width="150" height="104" rx="30" fill="#ffffff22"/>
+    <rect x="122" y="706" width="150" height="104" rx="30" fill="#ffffff18"/>
+    <g transform="translate(96 756) rotate(-9)">
+      <rect x="-52" y="-52" width="104" height="104" rx="26" fill="#e8a7b8"/>
+      <path d="M-52 -18 h104 M-52 16 h104" stroke="#d98a9a" stroke-width="9"/>
+    </g>
+    <path d="M252 724 q54 30 44 160 l-58 0 q-8 -96 14 -160Z" fill="#d98a5e"/>
+    <path d="M258 760 q34 14 38 44 M252 812 q34 12 40 40" stroke="#b96a42" stroke-width="7" fill="none"/>
+  </g>
+  <!-- armchair edge, bottom right -->
+  <g>
+    <ellipse cx="1330" cy="884" rx="220" ry="24" fill="#00000022"/>
+    <rect class="sofa" x="1176" y="700" width="340" height="176" rx="46"/>
+    <rect x="1176" y="700" width="340" height="176" rx="46" fill="#00000014"/>
+    <rect class="sofa" x="1140" y="742" width="118" height="150" rx="40"/>
+    <g transform="translate(1336 782) rotate(8)">
+      <rect x="-48" y="-48" width="96" height="96" rx="24" fill="#a8c4b8"/>
+      <circle r="17" fill="#7fa393"/>
+    </g>
+  </g>
+
+  <!-- scattered toys + yarn basket -->
+  <g>
+    <g transform="translate(318 838)">
+      <circle r="27" fill="#e86a8a"/>
+      <path d="M-25-9q25-14 50 0M-27 7q27-12 54 1M-13-24q-8 24 1 48M12-25q-11 25 0 50" stroke="#c23a5e" stroke-width="4.4" fill="none"/>
+      <path d="M24 16 q44 8 62 -14 q14 -17 34 -8" stroke="#c23a5e" stroke-width="4.4" fill="none" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(902 848) rotate(-8)">
+      <ellipse cx="0" cy="0" rx="30" ry="17" fill="#9aa4ae"/>
+      <circle cx="-24" cy="-9" r="11" fill="#9aa4ae"/>
+      <circle cx="-28" cy="-18" r="7" fill="#c9a8ae"/><circle cx="-16" cy="-19" r="7" fill="#c9a8ae"/>
+      <circle cx="-30" cy="-8" r="2.6" fill="#33475c"/>
+      <path d="M28 2 q34 4 44 -14" stroke="#c98a94" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(724 862) rotate(16)">
+      <path d="M0 0 L118 -34" stroke="#8a6248" stroke-width="6" stroke-linecap="round"/>
+      <path d="M118 -34 q30 -22 44 -6 q-16 20 -44 6 M118 -34 q12 -32 34 -30 q2 26 -34 30 M118 -34 q34 -6 40 14 q-24 12 -40 -14" fill="#a8c4b8"/>
+    </g>
+    <circle cx="520" cy="856" r="15" fill="#7fcfa8"/>
+    <path d="M507 848 q13 9 26 0 M507 864 q13-9 26 0" stroke="#57a87e" stroke-width="3.6" fill="none"/>
+    <g transform="translate(1046 826)">
+      <ellipse cx="0" cy="42" rx="62" ry="12" fill="#00000020"/>
+      <path d="M-56 -6 h112 l-14 52 h-84Z" fill="#a97a4c"/>
+      <g stroke="#8a6248" stroke-width="5"><path d="M-52 12 h104 M-47 30 h94 M-30 -4 l6 48 M0 -4 v50 M30 -4 l-6 48"/></g>
+      <circle cx="-26" cy="-16" r="24" fill="#8fc7e8"/>
+      <path d="M-48-24q22-12 44 0M-50-8q24-10 48 1" stroke="#5d97bd" stroke-width="4" fill="none"/>
+      <circle cx="24" cy="-20" r="21" fill="#f2c14e"/>
+      <path d="M5-28q19-10 38 0M4-13q20-9 40 1" stroke="#c9932e" stroke-width="4" fill="none"/>
+    </g>
+    <!-- scratching post -->
+    <g transform="translate(1120 760)">
+      <ellipse cx="0" cy="66" rx="46" ry="11" fill="#00000020"/>
+      <rect x="-42" y="52" width="84" height="16" rx="8" fill="#a97a4c"/>
+      <rect x="-17" y="-58" width="34" height="114" rx="10" fill="#c9a876"/>
+      <g stroke="#a9834f" stroke-width="4"><path d="M-17 -34 h34 M-17 -10 h34 M-17 14 h34 M-17 38 h34"/></g>
+      <circle cx="30" cy="-44" r="11" fill="#e86a8a"/>
+    </g>
+  </g>
+</svg>
+
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-paw" viewBox="0 0 100 100">
@@ -331,18 +710,33 @@ var SHAPES = {
   V5:      [[0,0],[0,1],[0,2],[1,2],[2,2]],
   plus5:   [[1,0],[0,1],[1,1],[2,1],[1,2]]
 };
-/* breed: base, dark(outline), light(belly/paws), stripe, patchA, patchB, eye */
+/* breed: realistic coat palette — hi/base/shadow fur tones, pattern, iris, nose, paw pads */
 var BREEDS = {
-  black:  {base:"#45414e", dark:"#2c2933", light:"#6a6577", stripe:null,      patchA:null,      patchB:null,      eye:"#ffd98a"},
-  tabby:  {base:"#a8a29a", dark:"#6f6a61", light:"#d8d2c6", stripe:"#7d7668", patchA:null,      patchB:null,      eye:"#3c3833"},
-  orange: {base:"#f5a54a", dark:"#c97a26", light:"#ffd9a3", stripe:"#e08a2e", patchA:null,      patchB:null,      eye:"#5b3a1a"},
-  calico: {base:"#fdf6ec", dark:"#b09a80", light:"#ffffff", stripe:null,      patchA:"#f5a54a", patchB:"#45414e", eye:"#4a3a2c"},
-  white:  {base:"#fdfaf4", dark:"#c4b49c", light:"#ffffff", stripe:null,      patchA:null,      patchB:null,      eye:"#5a7a9c"},
-  cream:  {base:"#f3d9ae", dark:"#c49a5e", light:"#fdeed3", stripe:"#e0b978", patchA:null,      patchB:null,      eye:"#6b4a26"},
-  brown:  {base:"#a9764f", dark:"#7c5133", light:"#d9b48c", stripe:"#8a5f3a", patchA:null,      patchB:null,      eye:"#3e2a18"},
-  grey:   {base:"#93a5b5", dark:"#64798c", light:"#c9d6e0", stripe:"#758da1", patchA:null,      patchB:null,      eye:"#2f4356"},
-  tortie: {base:"#5c4a3d", dark:"#3e2f26", light:"#8a715c", stripe:null,      patchA:"#e08a2e", patchB:"#f3d9ae", eye:"#ffd98a"},
-  milktea:{base:"#e5b98f", dark:"#b98a5c", light:"#f7e3c8", stripe:"#d1a06c", patchA:null,      patchB:null,      eye:"#6b4a26"}
+  black:  {base:"#3b3642", hi:"#6f6579", shadow:"#17141d", dark:"#100e14", light:"#5d5468", stripe:"#262030", patchA:null, patchB:null, eye:"#eda93e", eye2:"#7c4a10", nose:"#2b2126", pad:"#50363f", ear:"#8a5a66", whisker:"rgba(255,255,255,.8)"},
+  tabby:  {base:"#a08a6c", hi:"#cdb894", shadow:"#5f4e38", dark:"#463826", light:"#e6d8bd", stripe:"#4e3d29", patchA:null, patchB:null, eye:"#86b34e", eye2:"#3d5c1e", nose:"#9c5a52", pad:"#7c4a44", ear:"#d99a94", whisker:"rgba(255,250,238,.9)"},
+  orange: {base:"#e8933c", hi:"#f8c078", shadow:"#a95d1c", dark:"#7e4212", light:"#ffe6c0", stripe:"#b45f16", patchA:null, patchB:null, eye:"#d98a26", eye2:"#7c4a10", nose:"#d97a6a", pad:"#e59a8a", ear:"#f2b09a", whisker:"rgba(255,250,238,.92)"},
+  calico: {base:"#f6eedd", hi:"#fffaf0", shadow:"#c9b294", dark:"#6b5138", light:"#fffdf7", stripe:null, patchA:"#dd8432", patchB:"#38323c", eye:"#86b34e", eye2:"#3d5c1e", eyeAlt:"#d99a2b", nose:"#d97a7e", pad:"#e59a9a", ear:"#f0b4ac", whisker:"rgba(120,92,66,.75)"},
+  white:  {base:"#f4eee1", hi:"#ffffff", shadow:"#c6b8a2", dark:"#8a7a63", light:"#ffffff", stripe:null, patchA:"#e9dab9", patchB:null, eye:"#5b8fc4", eye2:"#274a6e", nose:"#dd8a92", pad:"#eda9ae", ear:"#f2b8bc", whisker:"rgba(150,130,105,.7)"},
+  cow:    {base:"#f6f1e6", hi:"#ffffff", shadow:"#c4b49c", dark:"#3a3540", light:"#ffffff", stripe:null, patchA:"#33303a", patchB:"#4a4552", eye:"#7fae4c", eye2:"#3d5c1e", nose:"#d97a86", pad:"#e59aa2", ear:"#f0b0b4", whisker:"rgba(120,105,88,.75)"},
+  cream:  {base:"#ecd2a4", hi:"#f9e8c6", shadow:"#bd9257", dark:"#8a6535", light:"#fdf0d4", stripe:"#c69a5c", patchA:null, patchB:null, eye:"#c98a3a", eye2:"#6e4a16", nose:"#cf8570", pad:"#e0a08c", ear:"#eeb49c", whisker:"rgba(255,250,238,.9)"},
+  brown:  {base:"#9a6b42", hi:"#c19364", shadow:"#5d3d22", dark:"#422a16", light:"#dcbc92", stripe:"#5f3d20", patchA:null, patchB:null, eye:"#d9a03a", eye2:"#6e4a16", nose:"#8a4f42", pad:"#6e4038", ear:"#c98a7a", whisker:"rgba(255,244,226,.88)"},
+  grey:   {base:"#8fa0ae", hi:"#bccbd6", shadow:"#55687a", dark:"#3c4c5c", light:"#d3dee6", stripe:"#54687a", patchA:null, patchB:null, eye:"#c98a3a", eye2:"#6e4a16", nose:"#7c5a62", pad:"#8a6268", ear:"#c99aa2", whisker:"rgba(255,255,255,.85)"},
+  tortie: {base:"#4e3b30", hi:"#7a5c48", shadow:"#2a1e16", dark:"#1e140e", light:"#96755a", stripe:null, patchA:"#d97e2e", patchB:"#e8c898", eye:"#eda93e", eye2:"#7c4a10", nose:"#3a2622", pad:"#54363a", ear:"#9c6a5e", whisker:"rgba(255,244,226,.85)"},
+  milktea:{base:"#dfb285", hi:"#f4d6ae", shadow:"#a97a4c", dark:"#7c552e", light:"#f9e8cc", stripe:"#bd8c54", patchA:null, patchB:null, eye:"#b57e34", eye2:"#5f3f14", nose:"#c47a62", pad:"#d99a82", ear:"#eaae96", whisker:"rgba(255,250,238,.9)"}
+};
+/* each breed's voice: base pitch, waveform, raspiness, brightness */
+var VOICES = {
+  black:  {f:315, wave:"sawtooth", rasp:.35, bright:.7},
+  tabby:  {f:430, wave:"sawtooth", rasp:.65, bright:.85},
+  orange: {f:880, wave:"sine",     rasp:.05, bright:1.5},
+  calico: {f:725, wave:"triangle", rasp:.08, bright:1.35},
+  white:  {f:640, wave:"sine",     rasp:.04, bright:1.15},
+  cow:    {f:555, wave:"triangle", rasp:.18, bright:1.0},
+  cream:  {f:705, wave:"sine",     rasp:.06, bright:1.25},
+  brown:  {f:465, wave:"sawtooth", rasp:.4,  bright:.8},
+  grey:   {f:520, wave:"triangle", rasp:.22, bright:.95},
+  tortie: {f:610, wave:"sawtooth", rasp:.5,  bright:1.1},
+  milktea:{f:665, wave:"triangle", rasp:.1,  bright:1.2}
 };
 /* piece spec: [shape, breed, name, accessory, face]  face: sleepy|open|happy|wink */
 var LEVELS = [
@@ -365,7 +759,7 @@ var LEVELS = [
     ["square","grey","蓝灰团子","yarn","sleepy"],
     ["S4","orange","扭扭小橘","none","happy"],
     ["L4","calico","抱鱼三花","fish","wink"],
-    ["domino","white","奶白团子","bow","open"],
+    ["domino","cow","奶牛团子","bow","open"],
     ["domino","brown","小棕条","none","sleepy"]
   ]},
   {name:"猫猫大集合", sub:"七只猫，一张垫子，谁也别想落单", cols:5, rows:5, pieces:[
@@ -399,6 +793,8 @@ var LEVELS = [
     ["mono","cream","小奶豆","none","wink"]
   ]}
 ];
+
+var SCENES = ["午后阳光","傍晚金光","清晨微光","落日余晖","夜灯时分","月夜呼噜"];
 
 /* ================= state ================= */
 var levelIdx = 0, pieces = [], selectedId = null;
@@ -451,17 +847,82 @@ function seededRand(seed){
   return function(){ s = s * 16807 % 2147483647; return (s - 1) / 2147483646; };
 }
 
-/* ================= cat SVG ================= */
+/* ================= cat SVG (realistic fur rendering) ================= */
+function _f(n){ return Math.round(n * 10) / 10; }
+function _blob(cx, cy, r, rnd, squash){
+  var pts = [], n = 9, i, a, rr;
+  for (i = 0; i < n; i++){
+    a = i / n * Math.PI * 2;
+    rr = r * (0.72 + rnd() * 0.5);
+    pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * (squash || 0.82)]);
+  }
+  var d = "M" + _f((pts[0][0] + pts[n-1][0]) / 2) + " " + _f((pts[0][1] + pts[n-1][1]) / 2);
+  for (i = 0; i < n; i++){
+    var p = pts[i], q = pts[(i + 1) % n];
+    d += " Q" + _f(p[0]) + " " + _f(p[1]) + " " + _f((p[0] + q[0]) / 2) + " " + _f((p[1] + q[1]) / 2);
+  }
+  return d + " Z";
+}
+function _outline(cells){
+  var set = {}, edges = [], map = {};
+  cells.forEach(function(c){ set[c[0] + "," + c[1]] = true; });
+  cells.forEach(function(c){
+    var x = c[0], y = c[1];
+    if (!set[x + "," + (y - 1)]) edges.push([[x, y], [x + 1, y]]);
+    if (!set[(x + 1) + "," + y]) edges.push([[x + 1, y], [x + 1, y + 1]]);
+    if (!set[x + "," + (y + 1)]) edges.push([[x + 1, y + 1], [x, y + 1]]);
+    if (!set[(x - 1) + "," + y]) edges.push([[x, y + 1], [x, y]]);
+  });
+  edges.forEach(function(e){
+    var k = e[0][0] + "," + e[0][1];
+    (map[k] = map[k] || []).push(e);
+  });
+  var loop = [], cur = edges[0][0], guard = 0;
+  while (guard++ < 200){
+    loop.push(cur);
+    var opts = map[cur[0] + "," + cur[1]] || [];
+    if (!opts.length) break;
+    var e = opts.shift();
+    cur = e[1];
+    if (cur[0] === loop[0][0] && cur[1] === loop[0][1]) break;
+  }
+  return loop;
+}
+function _bodyPath(cells){
+  var v = _outline(cells), i;
+  var raw = v.map(function(p){ return [p[0] * 100, p[1] * 100]; });
+  var pts = [];
+  for (i = 0; i < raw.length; i++){
+    var a = raw[i], b = raw[(i + 1) % raw.length];
+    pts.push(a);
+    var dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+    if (len > 60){ /* belly bulge along straight edges */
+      pts.push([(a[0] + b[0]) / 2 + dy / len * 9, (a[1] + b[1]) / 2 - dx / len * 9]);
+    }
+  }
+  var n = pts.length;
+  function mid(a, b){ return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }
+  var d = "";
+  for (i = 0; i < n; i++){
+    var prev = pts[(i - 1 + n) % n], cur = pts[i], next = pts[(i + 1) % n];
+    var m1 = mid(prev, cur), m2 = mid(cur, next);
+    var d1 = [cur[0] - prev[0], cur[1] - prev[1]];
+    var d2 = [next[0] - cur[0], next[1] - cur[1]];
+    var cross = d1[0] * d2[1] - d1[1] * d2[0];
+    var avg = [(m1[0] + m2[0]) / 2, (m1[1] + m2[1]) / 2];
+    var k = cross > 0 ? 0.3 : -0.18; /* bulge out at convex corners, keep notches */
+    var ctrl = [cur[0] + (cur[0] - avg[0]) * k, cur[1] + (cur[1] - avg[1]) * k];
+    if (i === 0) d += "M" + _f(m1[0]) + " " + _f(m1[1]);
+    d += " Q" + _f(ctrl[0]) + " " + _f(ctrl[1]) + " " + _f(m2[0]) + " " + _f(m2[1]);
+  }
+  return { d: d + " Z", verts: pts };
+}
+
 function catSVG(p){
   var cells = pieceCells(p), bb = bbox(cells), B = BREEDS[p.breed];
   var rnd = seededRand(p.id * 7919 + levelIdx * 131 + 17);
-  var clipId = "clip" + p.id + "_" + (++renderSeq);
-  var cellSet = {};
-  cells.forEach(function(c){ cellSet[c[0]+","+c[1]] = true; });
-  /* head = the cell that was first in base shape, tail = last */
-  var head = rotateCells([SHAPES[p.shape][0]], 0)[0];
-  var allRot = rotateCells(SHAPES[p.shape], p.rot);
-  /* recompute head/tail by rotating single points with same normalization */
+  var uid = "c" + p.id + "_" + (++renderSeq);
+  var head, tail;
   (function(){
     function rotPt(pt, rot){
       var q = [pt[0], pt[1]];
@@ -469,136 +930,363 @@ function catSVG(p){
       return q;
     }
     var raw = SHAPES[p.shape].map(function(c){ return rotPt(c, p.rot); });
-    var mx = Math.min.apply(null, raw.map(function(q){return q[0];}));
-    var my = Math.min.apply(null, raw.map(function(q){return q[1];}));
-    head = [raw[0][0]-mx, raw[0][1]-my];
-    var t = raw[raw.length-1];
-    catSVG._tail = [t[0]-mx, t[1]-my];
+    var mx = Math.min.apply(null, raw.map(function(q){ return q[0]; }));
+    var my = Math.min.apply(null, raw.map(function(q){ return q[1]; }));
+    head = [raw[0][0] - mx, raw[0][1] - my];
+    var t = raw[raw.length - 1];
+    tail = [t[0] - mx, t[1] - my];
   })();
-  var tail = catSVG._tail;
-  var hx = head[0]*100, hy = head[1]*100;
+  var hx = head[0] * 100, hy = head[1] * 100;
+  var hcx = hx + 50, hcy = hy + 52;
+  var body = _bodyPath(cells);
+  var isDark = (p.breed === "black" || p.breed === "tortie");
   var s = "";
-  s += '<svg viewBox="0 0 ' + bb.w*100 + ' ' + bb.h*100 + '" aria-hidden="true">';
-  s += '<defs><clipPath id="' + clipId + '">';
+  s += '<svg viewBox="0 0 ' + bb.w * 100 + ' ' + bb.h * 100 + '" aria-hidden="true">';
+  s += '<defs>' +
+    '<linearGradient id="' + uid + 'g" x1="0" y1="0" x2="0.65" y2="1">' +
+      '<stop offset="0" stop-color="' + B.hi + '"/><stop offset=".42" stop-color="' + B.base +
+      '"/><stop offset="1" stop-color="' + B.shadow + '"/></linearGradient>' +
+    '<radialGradient id="' + uid + 'hg" cx=".38" cy=".3" r=".95">' +
+      '<stop offset="0" stop-color="' + B.hi + '"/><stop offset=".55" stop-color="' + B.base +
+      '"/><stop offset="1" stop-color="' + B.shadow + '"/></radialGradient>' +
+    '<radialGradient id="' + uid + 'e1" cx=".4" cy=".35" r=".8">' +
+      '<stop offset="0" stop-color="' + B.eye + '"/><stop offset=".7" stop-color="' + B.eye +
+      '"/><stop offset="1" stop-color="' + B.eye2 + '"/></radialGradient>' +
+    (B.eyeAlt ? '<radialGradient id="' + uid + 'e2" cx=".4" cy=".35" r=".8">' +
+      '<stop offset="0" stop-color="' + B.eyeAlt + '"/><stop offset="1" stop-color="' + B.eye2 + '"/></radialGradient>' : '') +
+    '<radialGradient id="' + uid + 'bell" cx=".35" cy=".3" r=".9">' +
+      '<stop offset="0" stop-color="#ffe9a8"/><stop offset=".6" stop-color="#f2c14e"/><stop offset="1" stop-color="#b57e1e"/></radialGradient>' +
+    '<clipPath id="' + uid + 'clip"><path d="' + body.d + '"/></clipPath>' +
+    '<clipPath id="' + uid + 'head"><path d="' + headPath(hx, hy) + '"/></clipPath>' +
+    '</defs>';
+
+  function headPath(x, y){
+    return "M" + (x+50) + " " + (y+13) +
+      " C" + (x+67) + " " + (y+13) + " " + (x+81) + " " + (y+24) + " " + (x+87) + " " + (y+38) +
+      " C" + (x+93) + " " + (y+47) + " " + (x+93) + " " + (y+57) + " " + (x+88) + " " + (y+65) +
+      " L" + (x+95) + " " + (y+70) + " L" + (x+87) + " " + (y+74) +
+      " C" + (x+84) + " " + (y+84) + " " + (x+72) + " " + (y+91) + " " + (x+59) + " " + (y+93) +
+      " C" + (x+53) + " " + (y+94) + " " + (x+47) + " " + (y+94) + " " + (x+41) + " " + (y+93) +
+      " C" + (x+28) + " " + (y+91) + " " + (x+16) + " " + (y+84) + " " + (x+13) + " " + (y+74) +
+      " L" + (x+5) + " " + (y+70) + " L" + (x+12) + " " + (y+65) +
+      " C" + (x+7) + " " + (y+57) + " " + (x+7) + " " + (y+47) + " " + (x+13) + " " + (y+38) +
+      " C" + (x+19) + " " + (y+24) + " " + (x+33) + " " + (y+13) + " " + (x+50) + " " + (y+13) + " Z";
+  }
+  function furStrokes(cx0, cy0, w, h, count, cols, op, lenMul){
+    var out = "", i;
+    for (i = 0; i < count; i++){
+      var x = cx0 + rnd() * w, y = cy0 + rnd() * h;
+      var ang = Math.atan2(y - hcy + 26, x - hcx) + (rnd() - .5) * .9;
+      var len = (9 + rnd() * 13) * (lenMul || 1);
+      var x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len + len * .35;
+      var mx2 = x + Math.cos(ang) * len * .5, my2 = y + Math.sin(ang) * len * .5;
+      out += '<path d="M' + _f(x) + ' ' + _f(y) + ' Q' + _f(mx2) + ' ' + _f(my2) + ' ' + _f(x2) + ' ' + _f(y2) +
+        '" stroke="' + cols[Math.floor(rnd() * cols.length)] + '" stroke-width="' + _f(1.5 + rnd() * 1.5) +
+        '" fill="none" stroke-linecap="round" opacity="' + _f(op * (0.6 + rnd() * 0.7)) + '"/>';
+    }
+    return out;
+  }
+
+  /* ---- fluffy edge tufts (behind body) ---- */
+  var tufts = "", vi;
+  for (vi = 0; vi < body.verts.length; vi++){
+    var a = body.verts[vi], b = body.verts[(vi + 1) % body.verts.length];
+    var dx = b[0] - a[0], dy = b[1] - a[1], segLen = Math.hypot(dx, dy);
+    if (segLen < 1) continue;
+    var nx = dy / segLen, ny = -dx / segLen; /* outward */
+    var stepsN = Math.round(segLen / 19);
+    for (var ti = 0; ti < stepsN; ti++){
+      var tt = (ti + .5) / stepsN;
+      var px = a[0] + dx * tt, py = a[1] + dy * tt;
+      var tl = 3.5 + rnd() * 4.5, sway = (rnd() - .5) * 6;
+      tufts += '<path d="M' + _f(px - nx * 3) + ' ' + _f(py - ny * 3) +
+        ' Q' + _f(px + nx * tl * .6 + sway * .4) + ' ' + _f(py + ny * tl * .6) +
+        ' ' + _f(px + nx * tl + sway) + ' ' + _f(py + ny * tl + 2) +
+        '" stroke="' + (rnd() > .45 ? B.shadow : B.base) + '" stroke-width="' + _f(1.5 + rnd() * 1.1) +
+        '" fill="none" stroke-linecap="round" opacity=".45"/>';
+    }
+  }
+  s += tufts;
+
+  /* ---- body base ---- */
+  s += '<path d="' + body.d + '" fill="url(#' + uid + 'g)"/>';
+  s += '<g clip-path="url(#' + uid + 'clip)">';
+
+  /* volume: per-cell highlight + belly shadow */
   cells.forEach(function(c){
-    s += '<rect x="' + (c[0]*100+1) + '" y="' + (c[1]*100+1) + '" width="98" height="98" rx="34"/>';
+    s += '<ellipse cx="' + (c[0]*100+38) + '" cy="' + (c[1]*100+30) + '" rx="46" ry="30" fill="' + B.hi + '" opacity=".34"/>';
+    s += '<ellipse cx="' + (c[0]*100+56) + '" cy="' + (c[1]*100+88) + '" rx="52" ry="26" fill="' + B.shadow + '" opacity=".3"/>';
   });
-  s += '</clipPath></defs>';
-  /* body */
-  cells.forEach(function(c){
-    s += '<rect x="' + (c[0]*100+1) + '" y="' + (c[1]*100+1) + '" width="98" height="98" rx="34" fill="' + B.base +
-         '" stroke="' + B.dark + '" stroke-opacity=".28" stroke-width="3.5"/>';
-  });
-  s += '<g clip-path="url(#' + clipId + ')">';
-  /* belly light on non-head cells */
+  /* sprawled belly patch */
   cells.forEach(function(c){
     if (c[0] === head[0] && c[1] === head[1]) return;
-    s += '<ellipse cx="' + (c[0]*100+50) + '" cy="' + (c[1]*100+62) + '" rx="30" ry="22" fill="' + B.light + '" opacity=".55"/>';
+    s += '<path d="' + _blob(c[0]*100+52, c[1]*100+66, 30, rnd, .62) + '" fill="' + B.light + '" opacity=".5"/>';
   });
-  /* calico / tortie patches */
+
+  /* coat pattern */
   if (B.patchA){
-    /* small patch on top of head, away from the face */
-    s += '<circle cx="' + (hx+16) + '" cy="' + (hy+12) + '" r="17" fill="' + B.patchA + '" opacity=".9"/>';
     cells.forEach(function(c, i){
-      if (c[0] === head[0] && c[1] === head[1]) return;
-      var col = i % 2 === 0 ? B.patchA : B.patchB;
-      var px = c[0]*100 + 22 + rnd()*56, py = c[1]*100 + 20 + rnd()*56;
-      s += '<circle cx="' + px.toFixed(0) + '" cy="' + py.toFixed(0) + '" r="' + (20+rnd()*16).toFixed(0) +
-           '" fill="' + col + '" opacity=".9"/>';
-      if (rnd() > .45){
-        s += '<circle cx="' + (c[0]*100+18+rnd()*64).toFixed(0) + '" cy="' + (c[1]*100+18+rnd()*64).toFixed(0) +
-             '" r="' + (12+rnd()*12).toFixed(0) + '" fill="' + (i%2===0?B.patchB:B.patchA) + '" opacity=".85"/>';
+      var nPatch = (c[0] === head[0] && c[1] === head[1]) ? 0 : 2;
+      for (var k = 0; k < nPatch; k++){
+        var col = (i + k) % 2 === 0 ? B.patchA : (B.patchB || B.patchA);
+        s += '<path d="' + _blob(c[0]*100 + 24 + rnd()*54, c[1]*100 + 22 + rnd()*54, 24 + rnd()*17, rnd) +
+             '" fill="' + col + '" opacity="' + (p.breed === "white" ? ".55" : ".96") + '"/>';
       }
     });
   }
-  /* stripes */
   if (B.stripe){
     cells.forEach(function(c){
       if (c[0] === head[0] && c[1] === head[1]) return;
-      for (var k = 0; k < 3; k++){
-        var sx = c[0]*100 + 24 + k*26, sy = c[1]*100 + 16 + rnd()*10;
-        s += '<path d="M' + sx + ' ' + sy + ' q4 16 0 30" stroke="' + B.stripe +
-             '" stroke-width="7" fill="none" stroke-linecap="round" opacity=".65"/>';
+      for (var k = 0; k < 4; k++){
+        var sx = c[0]*100 + 16 + k*24 + rnd()*8, sy = c[1]*100 + 4 + rnd()*10;
+        var bend = (rnd() - .5) * 22, sl = 42 + rnd()*28;
+        s += '<path d="M' + _f(sx) + ' ' + _f(sy) + ' Q' + _f(sx + bend) + ' ' + _f(sy + sl*.55) + ' ' +
+             _f(sx + bend*.5) + ' ' + _f(sy + sl) + '" stroke="' + B.stripe + '" stroke-width="' + _f(5.5 + rnd()*3.5) +
+             '" fill="none" stroke-linecap="round" opacity="' + (isDark ? ".42" : ".34") + '"/>';
       }
     });
-    /* forehead stripes */
-    for (var k2 = -1; k2 <= 1; k2++){
-      s += '<path d="M' + (hx+50+k2*15) + ' ' + (hy+14) + ' q2 9 0 17" stroke="' + B.stripe +
-           '" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>';
-    }
   }
-  /* tail curl on tail cell (skip if same as head and mono handled below) */
-  if (!(tail[0] === head[0] && tail[1] === head[1])){
-    var tx = tail[0]*100, ty = tail[1]*100;
-    s += '<path d="M' + (tx+18) + ' ' + (ty+82) + ' q-8-34 22-44 q26-9 34 10" stroke="' + B.base +
-         '" stroke-width="17" fill="none" stroke-linecap="round"/>';
-    s += '<path d="M' + (tx+18) + ' ' + (ty+82) + ' q-8-34 22-44 q26-9 34 10" stroke="' + B.dark +
-         '" stroke-width="17" fill="none" stroke-linecap="round" opacity=".18" stroke-dasharray="0 26 12 60"/>';
-  }
+
+  /* haunch / shoulder shading curves */
+  cells.forEach(function(c){
+    if (c[0] === head[0] && c[1] === head[1]) return;
+    s += '<path d="M' + (c[0]*100+14) + ' ' + (c[1]*100+84) + ' Q' + (c[0]*100+10) + ' ' + (c[1]*100+34) + ' ' +
+         (c[0]*100+44) + ' ' + (c[1]*100+14) + '" stroke="' + B.shadow + '" stroke-width="9" fill="none" ' +
+         'stroke-linecap="round" opacity=".22"/>';
+  });
+
+  /* layered fur texture */
+  cells.forEach(function(c){
+    s += furStrokes(c[0]*100+4, c[1]*100+4, 92, 92, 52,
+      [B.hi, B.shadow, B.dark, B.light], isDark ? .26 : .19, 1);
+  });
+  cells.forEach(function(c){
+    s += furStrokes(c[0]*100+8, c[1]*100+8, 84, 84, 14, [B.hi, B.light], .22, 1.35);
+  });
+
+  /* edge shading + top rim light */
+  s += '<path d="' + body.d + '" fill="none" stroke="' + B.shadow + '" stroke-width="15" opacity=".3"/>';
+  s += '<path d="' + body.d + '" fill="none" stroke="' + B.hi + '" stroke-width="6" opacity=".4" transform="translate(-3 -5)"/>';
   s += '</g>';
-  /* ears */
-  function ear(ex, flip){
-    var pts = flip
-      ? (ex+34)+","+(hy+30)+" "+(ex+8)+","+(hy+2)+" "+(ex-16)+","+(hy+24)
-      : (ex-34)+","+(hy+30)+" "+(ex-8)+","+(hy+2)+" "+(ex+16)+","+(hy+24);
-    var inner = flip
-      ? (ex+24)+","+(hy+26)+" "+(ex+9)+","+(hy+11)+" "+(ex-6)+","+(hy+23)
-      : (ex-24)+","+(hy+26)+" "+(ex-9)+","+(hy+11)+" "+(ex+6)+","+(hy+23);
-    return '<polygon points="' + pts + '" fill="' + B.base + '" stroke="' + B.dark + '" stroke-opacity=".35" stroke-width="3" stroke-linejoin="round"/>' +
-           '<polygon points="' + inner + '" fill="#f6a8bb"/>';
+  s += '<path d="' + body.d + '" fill="none" stroke="' + B.dark + '" stroke-width="2.4" opacity=".38"/>';
+
+  /* ---- tail: thick fluffy curl on the tail cell ---- */
+  var tx = tail[0]*100, ty = tail[1]*100;
+  var tailD = "M" + (tx+16) + " " + (ty+88) + " Q" + (tx+2) + " " + (ty+44) + " " + (tx+30) + " " + (ty+26) +
+              " Q" + (tx+56) + " " + (ty+10) + " " + (tx+76) + " " + (ty+26);
+  if (tail[0] === head[0] && tail[1] === head[1]){
+    tailD = "M" + (hx+8) + " " + (hy+82) + " Q" + (hx+16) + " " + (hy+102) + " " + (hx+50) + " " + (hy+100) +
+            " Q" + (hx+84) + " " + (hy+102) + " " + (hx+92) + " " + (hy+82);
   }
-  s += ear(hx+26, false) + ear(hx+74, true);
-  /* blush */
-  s += '<ellipse cx="' + (hx+22) + '" cy="' + (hy+64) + '" rx="10" ry="6.5" fill="#f49bb4" opacity=".75"/>';
-  s += '<ellipse cx="' + (hx+78) + '" cy="' + (hy+64) + '" rx="10" ry="6.5" fill="#f49bb4" opacity=".75"/>';
-  /* eyes */
-  var eyeCol = (p.breed === "black" || p.breed === "tortie") ? B.eye : "#43332a";
-  function eye(ex, style){
-    if (style === "sleepy") return '<path d="M' + (ex-9) + ' ' + (hy+50) + ' q9 8 18 0" stroke="' + eyeCol + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
-    if (style === "happy")  return '<path d="M' + (ex-9) + ' ' + (hy+54) + ' q9-11 18 0" stroke="' + eyeCol + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
-    return '<circle cx="' + ex + '" cy="' + (hy+50) + '" r="6" fill="' + eyeCol + '"/><circle cx="' + (ex+2) + '" cy="' + (hy+47) + '" r="2.1" fill="#fff"/>';
+  s += '<path d="' + tailD + '" stroke="' + B.shadow + '" stroke-width="29" fill="none" stroke-linecap="round" opacity=".45" transform="translate(2 4)"/>';
+  s += '<path d="' + tailD + '" stroke="' + B.base + '" stroke-width="25" fill="none" stroke-linecap="round"/>';
+  s += '<path d="' + tailD + '" stroke="' + B.hi + '" stroke-width="9" fill="none" stroke-linecap="round" opacity=".55" transform="translate(-3 -5)"/>';
+  if (B.stripe){
+    s += '<path d="' + tailD + '" stroke="' + B.stripe + '" stroke-width="25" fill="none" stroke-linecap="round" opacity=".55" stroke-dasharray="7 21"/>';
   }
-  if (p.face === "wink"){ s += eye(hx+34, "open") + eye(hx+66, "sleepy"); }
-  else { s += eye(hx+34, p.face) + eye(hx+66, p.face); }
-  /* nose + mouth */
-  s += '<path d="M' + (hx+44) + ' ' + (hy+60) + ' h12 l-6 7 z" fill="#e87a95"/>';
-  s += '<path d="M' + (hx+50) + ' ' + (hy+67) + ' q-3 7-11 5 M' + (hx+50) + ' ' + (hy+67) + ' q3 7 11 5" stroke="' + eyeCol +
-       '" stroke-width="3.6" fill="none" stroke-linecap="round"/>';
-  /* whiskers */
-  var wCol = (p.breed === "black" || p.breed === "tortie") ? "rgba(255,255,255,.65)" : "rgba(90,64,44,.5)";
-  s += '<g stroke="' + wCol + '" stroke-width="3" stroke-linecap="round">' +
-       '<path d="M' + (hx+16) + ' ' + (hy+58) + ' l-15-3"/><path d="M' + (hx+16) + ' ' + (hy+66) + ' l-14 4"/>' +
-       '<path d="M' + (hx+84) + ' ' + (hy+58) + ' l15-3"/><path d="M' + (hx+84) + ' ' + (hy+66) + ' l14 4"/></g>';
-  /* accessory */
-  if (p.accessory === "fish"){
-    s += '<g transform="translate(' + (hx+50) + ' ' + (hy+88) + ')">' +
-         '<path d="M-26 0 Q-8-13 12-7 Q26-3 26 0 Q26 3 12 7 Q-8 13 -26 0z" fill="#8fc7e8"/>' +
-         '<path d="M-24 0 L-36-10 Q-30 0 -36 10z" fill="#6aa8d8"/>' +
-         '<circle cx="16" cy="-2" r="3" fill="#33475c"/></g>';
-  } else if (p.accessory === "yarn"){
-    s += '<g transform="translate(' + (hx+50) + ' ' + (hy+86) + ')">' +
-         '<circle r="15" fill="#f28bab"/>' +
-         '<path d="M-14-5q14-8 28 0M-15 4q15-7 30 1M-7-13q-4 13 1 26M6-14q-6 14 0 28" stroke="#d14e73" stroke-width="3" fill="none" stroke-linecap="round"/></g>';
-  } else if (p.accessory === "bell"){
-    s += '<path d="M' + (hx+28) + ' ' + (hy+76) + ' q22 13 44 0" stroke="#d14e73" stroke-width="7" fill="none" stroke-linecap="round"/>' +
-         '<circle cx="' + (hx+50) + '" cy="' + (hy+88) + '" r="9" fill="#f6c453" stroke="#d99a26" stroke-width="2.5"/>' +
-         '<circle cx="' + (hx+50) + '" cy="' + (hy+91) + '" r="2.6" fill="#a8731a"/>';
+  if (B.patchA){
+    s += '<path d="' + tailD + '" stroke="' + B.patchA + '" stroke-width="25" fill="none" stroke-linecap="round" opacity=".85" stroke-dasharray="0 62 30 200"/>';
+  }
+  s += furStrokes(tx+8, ty+14, 80, 76, 18, [B.hi, B.shadow], .3, .9);
+
+  /* hind paw with toe beans on tail cell */
+  if (!(tail[0] === head[0] && tail[1] === head[1])){
+    s += pawSVG(tx+72, ty+80, -18, B.patchB && p.breed !== "white" ? B.patchB : B.light, B);
+  }
+
+  /* neck shadow under head */
+  s += '<ellipse cx="' + hcx + '" cy="' + (hy+92) + '" rx="40" ry="13" fill="' + B.shadow + '" opacity=".4"/>';
+
+  /* ---- ears with inner fur ---- */
+  function ear(side){ /* side -1 left, 1 right */
+    var bx = hcx + side*27;
+    var tipX = hcx + side*37, tipY = hy - 3;
+    var out = '<path d="M' + (bx - side*17) + ' ' + (hy+40) +
+      ' C' + (bx + side*2) + ' ' + (hy+22) + ' ' + (tipX - side*3) + ' ' + (hy+9) + ' ' + tipX + ' ' + tipY +
+      ' C' + (bx + side*15) + ' ' + (hy+14) + ' ' + (bx + side*19) + ' ' + (hy+28) + ' ' + (bx + side*17) + ' ' + (hy+42) +
+      ' C' + (bx + side*6) + ' ' + (hy+36) + ' ' + (bx - side*8) + ' ' + (hy+37) + ' ' + (bx - side*17) + ' ' + (hy+40) + ' Z" ' +
+      'fill="' + B.base + '" stroke="' + B.dark + '" stroke-opacity=".4" stroke-width="2.2" stroke-linejoin="round"/>';
+    /* ear tip tuft */
+    out += '<path d="M' + tipX + ' ' + tipY + ' q' + (side*3) + ' -7 ' + (side*8) + ' -9" stroke="' + B.shadow +
+      '" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+    /* inner ear */
+    out += '<path d="M' + (bx - side*8) + ' ' + (hy+36) +
+      ' C' + (bx + side*3) + ' ' + (hy+23) + ' ' + (tipX - side*4) + ' ' + (hy+13) + ' ' + (tipX - side*2) + ' ' + (hy+10) +
+      ' C' + (bx + side*11) + ' ' + (hy+19) + ' ' + (bx + side*12) + ' ' + (hy+29) + ' ' + (bx + side*10) + ' ' + (hy+37) +
+      ' C' + (bx + side*3) + ' ' + (hy+33) + ' ' + (bx - side*4) + ' ' + (hy+34) + ' ' + (bx - side*8) + ' ' + (hy+36) + ' Z" ' +
+      'fill="' + B.ear + '"/>';
+    /* inner ear fur */
+    for (var i = 0; i < 7; i++){
+      var fx = bx + side*(rnd()*12 - 5), fy = hy + 34 - rnd()*6;
+      out += '<path d="M' + _f(fx) + ' ' + _f(fy) + ' q' + _f(side*(rnd()*4-2)) + ' ' + _f(-7-rnd()*7) + ' ' +
+        _f(side*(2+rnd()*4)) + ' ' + _f(-12-rnd()*8) + '" stroke="' + (rnd() > .5 ? B.light : "#fff") +
+        '" stroke-width="1.9" fill="none" stroke-linecap="round" opacity=".85"/>';
+    }
+    return out;
+  }
+  s += ear(-1) + ear(1);
+
+  /* ---- head ---- */
+  s += '<path d="' + headPath(hx, hy) + '" fill="url(#' + uid + 'hg)"/>';
+  s += '<g clip-path="url(#' + uid + 'head)">';
+  if (B.patchA && p.breed !== "white"){
+    s += '<path d="' + _blob(hx+24, hy+24, 30, rnd) + '" fill="' + B.patchA + '" opacity=".96"/>';
+    s += '<path d="' + _blob(hx+80, hy+34, 24, rnd) + '" fill="' + (B.patchB || B.patchA) + '" opacity=".96"/>';
+  }
+  if (B.stripe){
+    for (var fk = -2; fk <= 2; fk++){
+      var fsx = hcx + fk*13;
+      s += '<path d="M' + fsx + ' ' + (hy+13) + ' Q' + (fsx + fk*2) + ' ' + (hy+26) + ' ' + (fsx + fk*3) + ' ' + (hy+36) +
+        '" stroke="' + B.stripe + '" stroke-width="' + (fk === 0 ? 6.5 : 5.5) + '" fill="none" stroke-linecap="round" opacity=".6"/>';
+    }
+    /* cheek stripes */
+    [-1, 1].forEach(function(sd){
+      for (var ck = 0; ck < 2; ck++){
+        s += '<path d="M' + (hcx + sd*40) + ' ' + (hy+56+ck*11) + ' q' + (-sd*15) + ' ' + (2+ck*2) + ' ' + (-sd*24) + ' ' + (ck*3) +
+          '" stroke="' + B.stripe + '" stroke-width="5" fill="none" stroke-linecap="round" opacity=".45"/>';
+      }
+    });
+  }
+  /* forehead + cheek fur */
+  s += furStrokes(hx+12, hy+14, 76, 74, 30, [B.hi, B.shadow, B.light], isDark ? .24 : .17, .8);
+  /* muzzle + chin */
+  s += '<ellipse cx="' + (hx+38) + '" cy="' + (hy+72) + '" rx="16" ry="12" fill="' + B.light + '" opacity=".92"/>';
+  s += '<ellipse cx="' + (hx+62) + '" cy="' + (hy+72) + '" rx="16" ry="12" fill="' + B.light + '" opacity=".92"/>';
+  s += '<ellipse cx="' + hcx + '" cy="' + (hy+86) + '" rx="11" ry="7" fill="' + B.light + '" opacity=".9"/>';
+  s += furStrokes(hx+24, hy+60, 52, 30, 12, [B.light, B.hi], .35, .55);
+  /* head edge shading */
+  s += '<path d="' + headPath(hx, hy) + '" fill="none" stroke="' + B.shadow + '" stroke-width="9" opacity=".28" transform="translate(2 4)"/>';
+  s += '</g>';
+  s += '<path d="' + headPath(hx, hy) + '" fill="none" stroke="' + B.dark + '" stroke-width="2.2" opacity=".35"/>';
+
+  /* ---- eyes: almond, iris, slit pupil, highlights ---- */
+  function eye(ex, style, gradId){
+    var ey = hy + 50, out = "";
+    if (style === "sleepy" || style === "happy"){
+      var dip = style === "sleepy" ? 7 : -8;
+      out += '<path d="M' + (ex-11) + ' ' + (ey-4) + ' Q' + ex + ' ' + (ey-10) + ' ' + (ex+11) + ' ' + (ey-4) +
+        '" stroke="' + B.shadow + '" stroke-width="3" fill="none" stroke-linecap="round" opacity=".35"/>';
+      out += '<path d="M' + (ex-11) + ' ' + ey + ' Q' + ex + ' ' + (ey+dip*1.7) + ' ' + (ex+11) + ' ' + ey +
+        '" stroke="' + B.dark + '" stroke-width="4.4" fill="none" stroke-linecap="round"/>';
+      for (var li = -1; li <= 1; li++){
+        var lx = ex + li*8, ly = ey + dip*.8;
+        out += '<path d="M' + lx + ' ' + _f(ly) + ' l' + (li*2) + ' ' + (style === "sleepy" ? 5 : -4) +
+          '" stroke="' + B.dark + '" stroke-width="2.4" stroke-linecap="round"/>';
+      }
+      return out;
+    }
+    var almond = "M" + (ex-12) + " " + ey + " Q" + ex + " " + (ey-11) + " " + (ex+12) + " " + ey +
+                 " Q" + ex + " " + (ey+9) + " " + (ex-12) + " " + ey + " Z";
+    out += '<clipPath id="' + uid + gradId + 'c"><path d="' + almond + '"/></clipPath>';
+    out += '<path d="' + almond + '" fill="#fff8ee"/>';
+    out += '<g clip-path="url(#' + uid + gradId + 'c)">' +
+      '<circle cx="' + ex + '" cy="' + ey + '" r="9.5" fill="url(#' + uid + gradId + ')"/>' +
+      '<ellipse cx="' + ex + '" cy="' + ey + '" rx="' + (p.breed === "orange" ? 3.6 : 2.4) + '" ry="7.6" fill="#17110c"/>' +
+      '<circle cx="' + (ex-3) + '" cy="' + (ey-4) + '" r="2.6" fill="#fff"/>' +
+      '<circle cx="' + (ex+3.4) + '" cy="' + (ey+3.6) + '" r="1.4" fill="#fff" opacity=".85"/>' +
+      '<path d="M' + (ex-12) + ' ' + (ey-3) + ' Q' + ex + ' ' + (ey-13) + ' ' + (ex+12) + ' ' + (ey-3) +
+      ' L' + (ex+12) + ' ' + (ey-12) + ' L' + (ex-12) + ' ' + (ey-12) + ' Z" fill="' + B.shadow + '" opacity=".35"/></g>';
+    out += '<path d="M' + (ex-12) + ' ' + ey + ' Q' + ex + ' ' + (ey-11.5) + ' ' + (ex+12) + ' ' + ey +
+      '" stroke="' + B.dark + '" stroke-width="3.6" fill="none" stroke-linecap="round"/>';
+    out += '<path d="M' + (ex-10) + ' ' + (ey+3.4) + ' Q' + ex + ' ' + (ey+9.4) + ' ' + (ex+10) + ' ' + (ey+3.4) +
+      '" stroke="' + B.dark + '" stroke-width="1.9" fill="none" stroke-linecap="round" opacity=".55"/>';
+    return out;
+  }
+  if (p.face === "wink"){ s += eye(hx+33, "open", "e1") + eye(hx+67, "sleepy", "e1"); }
+  else if (p.face === "open"){ s += eye(hx+33, "open", "e1") + eye(hx+67, "open", B.eyeAlt ? "e2" : "e1"); }
+  else { s += eye(hx+33, p.face, "e1") + eye(hx+67, p.face, "e1"); }
+
+  /* ---- nose leather + mouth ---- */
+  s += '<path d="M' + (hcx-8) + ' ' + (hy+63) + ' Q' + hcx + ' ' + (hy+59.5) + ' ' + (hcx+8) + ' ' + (hy+63) +
+    ' Q' + (hcx+7) + ' ' + (hy+70) + ' ' + hcx + ' ' + (hy+72.5) +
+    ' Q' + (hcx-7) + ' ' + (hy+70) + ' ' + (hcx-8) + ' ' + (hy+63) + ' Z" fill="' + B.nose + '"/>';
+  s += '<ellipse cx="' + (hcx-3.6) + '" cy="' + (hy+66.4) + '" rx="2" ry="1.5" fill="#000" opacity=".35"/>';
+  s += '<ellipse cx="' + (hcx+3.6) + '" cy="' + (hy+66.4) + '" rx="2" ry="1.5" fill="#000" opacity=".35"/>';
+  s += '<ellipse cx="' + (hcx-2.6) + '" cy="' + (hy+62.6) + '" rx="3" ry="1.6" fill="#fff" opacity=".45"/>';
+  s += '<path d="M' + hcx + ' ' + (hy+72.5) + ' v3.4 M' + hcx + ' ' + (hy+75.9) +
+    ' q-3.4 5.4-11 3.6 M' + hcx + ' ' + (hy+75.9) + ' q3.4 5.4 11 3.6" stroke="' + B.dark +
+    '" stroke-width="2.7" fill="none" stroke-linecap="round" opacity=".8"/>';
+
+  /* ---- whiskers ---- */
+  function whiskers(sd){
+    var out = "", rows = [[-4, -13], [0, -3], [4, 7], [8, 16]];
+    rows.forEach(function(r, i){
+      var sx = hcx + sd*15, sy = hy + 68 + r[0];
+      var ex2 = hcx + sd*(47 + i*3), ey2 = sy + r[1];
+      out += '<path d="M' + sx + ' ' + (sy+1.4) + ' Q' + (hcx + sd*36) + ' ' + (sy + r[1]*.4 + 2.4) + ' ' + ex2 + ' ' + (ey2+2) +
+        '" stroke="rgba(60,40,26,.22)" stroke-width="1.9" fill="none" stroke-linecap="round"/>';
+      out += '<path d="M' + sx + ' ' + sy + ' Q' + (hcx + sd*36) + ' ' + (sy + r[1]*.4) + ' ' + ex2 + ' ' + ey2 +
+        '" stroke="' + B.whisker + '" stroke-width="1.55" fill="none" stroke-linecap="round"/>';
+      out += '<circle cx="' + sx + '" cy="' + sy + '" r="1.3" fill="' + B.dark + '" opacity=".4"/>';
+    });
+    /* brow whiskers */
+    for (var i = 0; i < 2; i++){
+      var bx2 = hcx + sd*17, by2 = hy + 37 - i*3;
+      out += '<path d="M' + bx2 + ' ' + by2 + ' Q' + (hcx + sd*34) + ' ' + (by2-13) + ' ' + (hcx + sd*47) + ' ' + (by2-17-i*4) +
+        '" stroke="' + B.whisker + '" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".8"/>';
+    }
+    return out;
+  }
+  s += whiskers(-1) + whiskers(1);
+
+  /* ---- accessory ---- */
+  if (p.accessory === "bell"){
+    s += '<path d="M' + (hx+25) + ' ' + (hy+82) + ' Q' + hcx + ' ' + (hy+97) + ' ' + (hx+75) + ' ' + (hy+82) +
+      '" stroke="#c23a5e" stroke-width="8" fill="none" stroke-linecap="round"/>';
+    s += '<path d="M' + (hx+25) + ' ' + (hy+80) + ' Q' + hcx + ' ' + (hy+95) + ' ' + (hx+75) + ' ' + (hy+80) +
+      '" stroke="#e86a8a" stroke-width="3.4" fill="none" stroke-linecap="round"/>';
+    s += '<circle cx="' + hcx + '" cy="' + (hy+94) + '" r="9.5" fill="url(#' + uid + 'bell)" stroke="#9c6a16" stroke-width="1.8"/>';
+    s += '<path d="M' + (hcx-8.6) + ' ' + (hy+96.5) + ' h17.2" stroke="#9c6a16" stroke-width="2.2"/>';
+    s += '<circle cx="' + hcx + '" cy="' + (hy+99) + '" r="2.7" fill="#7c5210"/>';
   } else if (p.accessory === "bow"){
-    s += '<g transform="translate(' + (hx+78) + ' ' + (hy+16) + ')">' +
-         '<path d="M0 0 L-17-10 Q-20 0 -17 10zM0 0 L17-10 Q20 0 17 10z" fill="#f28bab" stroke="#d14e73" stroke-width="2.5" stroke-linejoin="round"/>' +
-         '<circle r="5.5" fill="#d14e73"/></g>';
+    s += '<g transform="translate(' + (hx+79) + ' ' + (hy+15) + ') rotate(14)">' +
+      '<path d="M0 0 L-19-11 Q-24 0 -19 11 Z" fill="#e86a8a"/><path d="M0 0 L19-11 Q24 0 19 11 Z" fill="#f28bab"/>' +
+      '<path d="M-17-8 Q-9-2 -2 0 M17-8 Q9-2 2 0" stroke="#c23a5e" stroke-width="2.2" fill="none"/>' +
+      '<path d="M-4 6 L-8 17 L-1 14 L3 18 L4 7 Z" fill="#e86a8a"/>' +
+      '<circle r="6" fill="#d14e73"/><ellipse cx="-2" cy="-2" rx="2.6" ry="1.8" fill="#fff" opacity=".5"/></g>';
   }
-  /* paws */
-  function paw(px){
-    return '<ellipse cx="' + px + '" cy="' + (hy+92) + '" rx="14" ry="9.5" fill="' + B.light +
-           '" stroke="' + B.dark + '" stroke-opacity=".3" stroke-width="3"/>' +
-           '<path d="M' + (px-5) + ' ' + (hy+87) + ' v7M' + (px+5) + ' ' + (hy+87) + ' v7" stroke="' + B.dark +
-           '" stroke-opacity=".35" stroke-width="2.6" stroke-linecap="round"/>';
+
+  /* ---- front paws with toe beans ---- */
+  function pawSVG(px, py, rot, fill, BB){
+    var out = '<g transform="translate(' + px + ' ' + py + ') rotate(' + rot + ')">';
+    out += '<ellipse cx="0" cy="2.6" rx="14.5" ry="10" fill="' + BB.shadow + '" opacity=".4"/>';
+    out += '<ellipse cx="0" cy="0" rx="14.5" ry="10" fill="' + fill + '" stroke="' + BB.dark + '" stroke-opacity=".35" stroke-width="2.2"/>';
+    out += '<ellipse cx="-5" cy="-4.6" rx="8" ry="4.4" fill="#fff" opacity=".32"/>';
+    /* toe beans */
+    out += '<ellipse cx="0" cy="3.4" rx="6.4" ry="4.8" fill="' + BB.pad + '"/>';
+    [[-9.4,-2.6],[-3.2,-5.6],[3.2,-5.6],[9.4,-2.6]].forEach(function(t){
+      out += '<ellipse cx="' + t[0] + '" cy="' + t[1] + '" rx="3.1" ry="3.9" fill="' + BB.pad + '"/>';
+    });
+    out += '<path d="M-6.4 -8.6 v4.4 M0 -10 v4.6 M6.4 -8.6 v4.4" stroke="' + BB.dark +
+      '" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>';
+    return out + '</g>';
   }
-  s += paw(hx+27) + paw(hx+73);
+  var pawFillL = (p.breed === "calico" || p.breed === "cow") ? B.patchA : B.light;
+  var pawFillR = (p.breed === "calico") ? B.patchB : B.light;
+  if (p.accessory === "fish"){
+    s += pawSVG(hx+22, hy+94, -14, pawFillL, B) + pawSVG(hx+78, hy+94, 14, pawFillR, B);
+    s += '<g transform="translate(' + hcx + ' ' + (hy+93) + ') rotate(-6)">' +
+      '<path d="M-27 0 Q-9-14 13-8 Q27-4 28 0 Q27 4 13 8 Q-9 14 -27 0 Z" fill="#7fb6d9"/>' +
+      '<path d="M-25 0 L-38-11 Q-32 0 -38 11 Z" fill="#5d97bd"/>' +
+      '<path d="M-4-9 Q2 0 -4 9 M7-8 Q13 0 7 8" stroke="#5d97bd" stroke-width="2.6" fill="none"/>' +
+      '<path d="M-14-6 q5 6 0 12 M-20-4 q4 4 0 8" stroke="#a8d2ea" stroke-width="2.2" fill="none"/>' +
+      '<circle cx="18" cy="-2.4" r="3.2" fill="#24384a"/><circle cx="19" cy="-3.4" r="1.1" fill="#fff"/>' +
+      '<ellipse cx="2" cy="-5" rx="15" ry="4" fill="#fff" opacity=".35"/></g>';
+  } else if (p.accessory === "yarn"){
+    s += pawSVG(hx+22, hy+94, -14, pawFillL, B) + pawSVG(hx+78, hy+94, 14, pawFillR, B);
+    s += '<g transform="translate(' + hcx + ' ' + (hy+92) + ')">' +
+      '<circle r="16" fill="#e86a8a"/>' +
+      '<path d="M-15-6q15-9 30 0M-16 4q16-8 32 1M-8-14q-5 14 1 28M7-15q-7 15 0 30M-14 10q14-6 28-1" stroke="#c23a5e" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+      '<path d="M-12-10q12-7 24-1M-15 0q15-7 30 0" stroke="#f6a8bb" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+      '<path d="M14 10 q16 3 13 14" stroke="#c23a5e" stroke-width="3" fill="none" stroke-linecap="round"/></g>';
+  } else {
+    s += pawSVG(hx+28, hy+95, -10, pawFillL, B) + pawSVG(hx+72, hy+95, 10, pawFillR, B);
+  }
+
   s += '</svg>';
   return s;
 }
+
 
 /* ================= sound ================= */
 function ensureAudio(){
@@ -622,12 +1310,128 @@ function tone(f1, f2, dur, type, vol, delay){
   o.connect(g); g.connect(ctx.destination);
   o.start(t); o.stop(t + dur + 0.05);
 }
-function sndPlace(){ tone(210, 95, .16, "sine", .16); tone(660, 880, .12, "triangle", .05, .03); }
-function sndPickup(){ tone(420, 620, .1, "triangle", .06); }
-function sndRotate(){ tone(540, 760, .09, "triangle", .07); }
+var _noiseBuf = null;
+function noiseSource(ctx){
+  if (!_noiseBuf){
+    _noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 1, ctx.sampleRate);
+    var d = _noiseBuf.getChannelData(0);
+    for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  var src = ctx.createBufferSource();
+  src.buffer = _noiseBuf; src.loop = true;
+  return src;
+}
+/* One synthesized meow in the breed's own voice.
+   kind: touch (short greeting) | happy (placed well) | wrong (grumble) | chirp (turn) */
+function meowVoice(p, kind, delay){
+  var ctx = ensureAudio(); if (!ctx || !p) return;
+  var v = VOICES[p.breed] || VOICES.calico;
+  var t = ctx.currentTime + (delay || 0);
+  var P = {
+    touch: {dur:.3,  f0:.82, f1:1.28, f2:.94, vol:.1,  rasp:1},
+    happy: {dur:.52, f0:.88, f1:1.48, f2:1.08, vol:.13, rasp:.7},
+    wrong: {dur:.24, f0:1.12, f1:.78, f2:.58, vol:.11, rasp:2.2},
+    chirp: {dur:.17, f0:1.05, f1:1.55, f2:1.3, vol:.07, rasp:.6}
+  }[kind] || {};
+  var dur = P.dur || .3;
+  var osc = ctx.createOscillator(); osc.type = v.wave;
+  osc.frequency.setValueAtTime(v.f * P.f0, t);
+  osc.frequency.exponentialRampToValueAtTime(v.f * P.f1, t + dur * .42);
+  osc.frequency.exponentialRampToValueAtTime(v.f * P.f2, t + dur);
+  var sub = ctx.createOscillator(); sub.type = "sine";
+  sub.frequency.setValueAtTime(v.f * P.f0 * .5, t);
+  sub.frequency.exponentialRampToValueAtTime(v.f * P.f1 * .5, t + dur * .42);
+  sub.frequency.exponentialRampToValueAtTime(v.f * P.f2 * .5, t + dur);
+  var subG = ctx.createGain(); subG.gain.value = .35;
+  /* throat vibrato */
+  var lfo = ctx.createOscillator(); lfo.frequency.value = 26;
+  var lfoG = ctx.createGain(); lfoG.gain.value = v.f * .018;
+  lfo.connect(lfoG); lfoG.connect(osc.frequency);
+  /* vowel-ish formants that open up mid-meow */
+  var f1 = ctx.createBiquadFilter(); f1.type = "bandpass"; f1.Q.value = 1.6;
+  f1.frequency.setValueAtTime(620 * v.bright, t);
+  f1.frequency.exponentialRampToValueAtTime(1150 * v.bright, t + dur * .45);
+  f1.frequency.exponentialRampToValueAtTime(760 * v.bright, t + dur);
+  var f2 = ctx.createBiquadFilter(); f2.type = "bandpass"; f2.Q.value = 3;
+  f2.frequency.setValueAtTime(1900 * v.bright, t);
+  f2.frequency.exponentialRampToValueAtTime(2600 * v.bright, t + dur * .45);
+  f2.frequency.exponentialRampToValueAtTime(1700 * v.bright, t + dur);
+  var f2G = ctx.createGain(); f2G.gain.value = .4;
+  var g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(P.vol, t + dur * .22);
+  g.gain.setValueAtTime(P.vol, t + dur * .62);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  osc.connect(f1); sub.connect(subG); subG.connect(f1);
+  osc.connect(f2); f2.connect(f2G); f2G.connect(g);
+  f1.connect(g); g.connect(ctx.destination);
+  osc.start(t); sub.start(t); lfo.start(t);
+  osc.stop(t + dur + .05); sub.stop(t + dur + .05); lfo.stop(t + dur + .05);
+  /* raspy breath for tabbies, black cats, torties */
+  var raspAmt = v.rasp * P.rasp;
+  if (raspAmt > .12){
+    var ns = noiseSource(ctx);
+    var nf = ctx.createBiquadFilter(); nf.type = "bandpass";
+    nf.frequency.value = 1400 * v.bright; nf.Q.value = .8;
+    var ng = ctx.createGain();
+    ng.gain.setValueAtTime(0.0001, t);
+    ng.gain.exponentialRampToValueAtTime(Math.min(.05, raspAmt * .035), t + dur * .3);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    ns.connect(nf); nf.connect(ng); ng.connect(ctx.destination);
+    ns.start(t); ns.stop(t + dur + .05);
+  }
+}
+function purr(p, delay){
+  var ctx = ensureAudio(); if (!ctx || !p) return;
+  var v = VOICES[p.breed] || VOICES.calico;
+  var t = ctx.currentTime + (delay || 0), dur = .85;
+  var osc = ctx.createOscillator(); osc.type = "sine";
+  osc.frequency.value = 38 + v.f / 14; /* bigger/deeper cats purr lower */
+  var g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(.055, t + .12);
+  g.gain.setValueAtTime(.055, t + dur - .2);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  var lfo = ctx.createOscillator(); lfo.frequency.value = 24;
+  var lfoG = ctx.createGain(); lfoG.gain.value = .04;
+  lfo.connect(lfoG); lfoG.connect(g.gain);
+  var lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 320;
+  osc.connect(lp); lp.connect(g); g.connect(ctx.destination);
+  osc.start(t); lfo.start(t);
+  osc.stop(t + dur + .05); lfo.stop(t + dur + .05);
+}
+function hiss(p){
+  var ctx = ensureAudio(); if (!ctx) return;
+  var t = ctx.currentTime, dur = .3;
+  var ns = noiseSource(ctx);
+  var hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 3400;
+  var bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 6200; bp.Q.value = .6;
+  var g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(.045, t + .05);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  ns.connect(hp); hp.connect(bp); bp.connect(g); g.connect(ctx.destination);
+  ns.start(t); ns.stop(t + dur + .05);
+}
+var _lastTouch = {};
+function sndTouch(p){
+  var now = Date.now();
+  if (_lastTouch[p.id] && now - _lastTouch[p.id] < 220) return;
+  _lastTouch[p.id] = now;
+  meowVoice(p, "touch");
+}
+function sndPlace(p){ meowVoice(p, "happy"); purr(p, .3); }
+function sndWrong(p){ meowVoice(p, "wrong"); hiss(p); }
+function sndPickup(p){ if (p) meowVoice(p, "chirp"); }
+function sndRotate(p){ if (p) meowVoice(p, "chirp"); else tone(540, 760, .09, "triangle", .07); }
 function sndBad(){ tone(190, 150, .16, "sine", .09); }
-function sndMeow(){ tone(720, 980, .14, "sine", .07); tone(980, 640, .2, "sine", .07, .13); }
-function sndWin(){ [523,659,784,1047].forEach(function(f,i){ tone(f, f, .28, "triangle", .11, i*.13); }); sndMeow(); }
+function sndMeow(){ meowVoice({breed:"calico"}, "touch"); }
+function sndWin(){
+  [523,659,784,1047].forEach(function(f,i){ tone(f, f, .28, "triangle", .08, i*.13); });
+  pieces.slice(0, 4).forEach(function(p, i){ meowVoice(p, "happy", .35 + i * .22); });
+  if (pieces[0]) purr(pieces[0], 1.1);
+}
+
 
 /* ================= layout / render ================= */
 function computeCell(){
@@ -759,7 +1563,8 @@ function loadLevel(idx){
   startedAt = Date.now();
   var lv = LEVELS[idx];
   $("levelTitle").textContent = "第 " + (idx + 1) + " 关 · " + lv.name;
-  $("levelSub").textContent = lv.sub;
+  document.body.dataset.scene = idx;
+  $("levelSub").textContent = SCENES[idx] + " · " + lv.sub;
   $("modalBack").classList.remove("show");
   $("confetti").innerHTML = "";
   var rnd = seededRand(1234 + idx * 977);
@@ -810,7 +1615,7 @@ function rotatePiece(p, quiet){
     }
     if (!found){
       p.el.classList.remove("wiggle"); void p.el.offsetWidth; p.el.classList.add("wiggle");
-      sndBad(); toast("「" + p.name + "」在这里转不开身，先挪个位置");
+      sndWrong(p); toast("「" + p.name + "」在这里转不开身，先挪个位置");
       return false;
     }
     p.rot = newRot; p.placed = found;
@@ -820,7 +1625,7 @@ function rotatePiece(p, quiet){
   steps++;
   renderAll();
   p.el.classList.remove("turn"); void p.el.offsetWidth; p.el.classList.add("turn");
-  if (!quiet) sndRotate();
+  if (!quiet) sndRotate(p);
   checkWin();
   return true;
 }
@@ -858,6 +1663,7 @@ function attachPieceEvents(p){
     e.preventDefault();
     ensureAudio();
     selectPiece(p);
+    sndTouch(p);
     var rect = p.el.getBoundingClientRect();
     var scale = p.placed ? 1 : trayScale;
     drag = {
@@ -875,7 +1681,6 @@ function attachPieceEvents(p){
     if (!drag.active){
       if (Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) < 7) return;
       drag.active = true;
-      sndPickup();
       var sz = pieceSize(p, 1);
       p.el.classList.add("dragging"); p.el.classList.remove("placed");
       p.el.style.position = "fixed";
@@ -896,7 +1701,7 @@ function attachPieceEvents(p){
     var d = drag; drag = null;
     ghostLayer.innerHTML = "";
     if (!d.active){
-      if (!cancelled) rotatePiece(p);
+      if (!cancelled) rotatePiece(p, true);
       return;
     }
     var r = gridRect();
@@ -908,8 +1713,7 @@ function attachPieceEvents(p){
       steps++;
       renderAll();
       p.el.classList.remove("squash"); void p.el.offsetWidth; p.el.classList.add("squash");
-      sndPlace();
-      if (Math.random() < 0.3) setTimeout(sndMeow, 140);
+      sndPlace(p);
       checkWin();
     } else if (!cancelled && !overBoard){
       var wasPlaced = !!d.originPlaced;
@@ -917,11 +1721,11 @@ function attachPieceEvents(p){
       if (wasPlaced) steps++;
       renderAll();
       p.el.classList.remove("squash"); void p.el.offsetWidth; p.el.classList.add("squash");
-      if (wasPlaced){ sndPickup(); toast("把「" + p.name + "」抱回垫子边啦"); }
+      if (wasPlaced){ sndPickup(p); toast("把「" + p.name + "」抱回垫子边啦"); }
     } else {
       p.placed = d.originPlaced;
       renderAll();
-      if (!cancelled && overBoard){ sndBad(); toast("这里挤不下，换个位置试试"); }
+      if (!cancelled && overBoard){ sndWrong(p); toast("这里挤不下，换个位置试试"); }
     }
   }
   window.addEventListener("pointerup", function(e){ finish(e, false); });
@@ -1053,10 +1857,11 @@ function giveHint(){
       blocker.el.classList.remove("hint-pulse"); void blocker.el.offsetWidth;
       blocker.el.classList.add("hint-pulse");
       toast("「" + blocker.name + "」挡住啦，先把它抱出来挪一挪");
+      sndWrong(blocker);
     } else {
       toast("垫子上的猫有点挤不开，试试重摆本关");
+      sndBad();
     }
-    sndBad();
   }
 }
 
