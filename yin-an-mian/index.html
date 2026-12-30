@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>你的阴暗面测试 · 月亮背面藏着什么</title>
+<meta name="description" content="15道情景题，测出你藏得最深的那一面：嫉妒、控制、逃避、记仇、虚荣还是冷漠。" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0b16; --panel:#17132a; --panel2:#1e1938;
+    --ink:#ece7f7; --muted:#a79dc4; --faint:#6f6591;
+    --violet:#8b7cf0; --violet-soft:rgba(139,124,240,.14);
+    --moon:#d9d2f5; --line:rgba(236,231,247,.14);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(560px 380px at 88% -60px, rgba(139,124,240,.28), transparent 65%),
+      radial-gradient(700px 520px at -10% 105%, rgba(70,52,140,.35), transparent 65%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),24px);
+  }
+  .wrap{max-width:580px;margin:0 auto;padding:28px 20px 56px;position:relative}
+  .serif{font-family:"Noto Serif SC","Songti SC",serif}
+  button{font-family:inherit;cursor:pointer}
+  .hidden{display:none!important}
+
+  .cover{position:relative;padding-top:26px;overflow:hidden}
+  .moon{
+    position:absolute;right:-6px;top:6px;width:118px;height:118px;border-radius:50%;
+    background:radial-gradient(circle at 38% 38%, #f4f0ff, #c9bff2 55%, #8b7cf0 100%);
+    box-shadow:0 0 70px rgba(178,164,255,.55);
+    opacity:.92;pointer-events:none;
+  }
+  .moon::after{
+    content:"";position:absolute;left:34px;top:-4px;width:104px;height:104px;border-radius:50%;
+    background:var(--bg);opacity:.88;
+  }
+  .stamp{
+    display:inline-block;border:1.5px solid var(--violet);color:var(--moon);
+    padding:4px 12px;font-size:13px;font-weight:700;letter-spacing:.35em;
+    border-radius:999px;margin-bottom:24px;background:var(--violet-soft);
+  }
+  h1.title{
+    font-family:"Noto Serif SC",serif;font-weight:900;
+    font-size:clamp(50px,14.5vw,80px);line-height:1.12;margin:0 0 6px;letter-spacing:.02em;
+  }
+  h1.title .v{color:var(--violet)}
+  .subtitle{font-size:18px;line-height:1.7;margin:18px 0 4px;font-weight:500;max-width:22em}
+  .subtitle em{font-style:normal;color:var(--moon);font-weight:700}
+  .meta{color:var(--muted);font-size:14px;margin:14px 0 28px;line-height:1.8}
+  .meta b{color:var(--ink)}
+  .dims{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px}
+  .dims span{
+    font-size:13px;color:var(--muted);border:1px solid var(--line);
+    padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.03);
+  }
+  .start-btn{
+    display:block;width:100%;min-height:60px;border:none;border-radius:14px;
+    background:linear-gradient(135deg,#9a8bf5,#6d58d8);color:#fff;
+    font-size:19px;font-weight:700;letter-spacing:.14em;
+    box-shadow:0 12px 30px rgba(109,88,216,.4);
+  }
+  .start-btn:active{transform:scale(.985)}
+  .honest{text-align:center;color:var(--faint);font-size:13px;margin-top:16px;line-height:1.7}
+
+  .progress-row{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 10px}
+  .progress-row .n{font-family:"Noto Serif SC",serif;font-weight:900;font-size:26px}
+  .progress-row .n small{color:var(--faint);font-size:15px;font-weight:600}
+  .progress-row .hint{color:var(--faint);font-size:13px}
+  .bar{height:5px;border-radius:99px;background:rgba(236,231,247,.12);overflow:hidden;margin-bottom:30px}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#6d58d8,#b3a6ff);transition:width .35s ease}
+  .q-text{font-family:"Noto Serif SC",serif;font-weight:600;font-size:23px;line-height:1.65;margin:0 0 24px}
+  .opt{
+    display:block;width:100%;text-align:left;margin:0 0 12px;padding:16px 18px;
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    color:var(--ink);font-size:16px;line-height:1.6;transition:border-color .15s,background .15s,transform .1s;
+  }
+  .opt:active{transform:scale(.99)}
+  .opt:hover{border-color:var(--violet);background:var(--panel2)}
+  .opt .k{color:var(--violet);font-weight:700;margin-right:10px;font-family:"Noto Serif SC",serif}
+  .back-btn{background:none;border:none;color:var(--faint);font-size:14px;padding:8px 2px;margin-top:6px}
+
+  .result-head{text-align:center;padding-top:14px}
+  .result-kicker{color:var(--muted);letter-spacing:.4em;font-size:13px;margin-bottom:14px}
+  .result-name{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(40px,11vw,58px);line-height:1.2;margin:0}
+  .result-tag{color:var(--moon);font-size:16px;margin:12px 0 0}
+  .conc{margin:30px auto 6px;max-width:420px}
+  .conc .num{font-family:"Noto Serif SC",serif;font-weight:900;font-size:64px;line-height:1;color:var(--violet)}
+  .conc .num small{font-size:26px}
+  .conc .lab{color:var(--muted);font-size:14px;margin-top:6px;letter-spacing:.2em}
+  .conc .lvl{margin-top:10px;font-size:15px;color:var(--ink)}
+  .conc .lvl b{color:var(--moon)}
+  .card{
+    margin:28px 0 0;background:linear-gradient(165deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:20px;padding:28px 24px;text-align:left;
+    box-shadow:0 24px 50px rgba(0,0,0,.45);
+  }
+  .card .verdict{font-family:"Noto Serif SC",serif;font-weight:900;font-size:27px;line-height:1.55;margin:0 0 16px}
+  .card .verdict .v{color:var(--violet)}
+  .card p{color:#d8d1ee;font-size:15.5px;line-height:1.9;margin:0 0 14px}
+  .card p:last-child{margin-bottom:0}
+  .card .sec{color:var(--moon);font-weight:700}
+  .dim-rows{margin:26px 0 0;text-align:left}
+  .dim-row{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:14px}
+  .dim-row .dn{width:44px;color:var(--muted);flex:none}
+  .dim-row .track{flex:1;height:8px;border-radius:99px;background:rgba(236,231,247,.1);overflow:hidden}
+  .dim-row .track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#5a48c4,#a99aff)}
+  .dim-row.top .dn{color:var(--moon);font-weight:700}
+  .dim-row .dv{width:38px;text-align:right;color:var(--faint);flex:none;font-variant-numeric:tabular-nums}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+  .act-btn{
+    min-height:54px;border-radius:14px;font-size:16px;font-weight:700;letter-spacing:.06em;
+    border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  }
+  .act-btn.primary{background:linear-gradient(135deg,#9a8bf5,#6d58d8);border:none;color:#fff}
+  .act-btn:active{transform:scale(.98)}
+  .again{display:block;width:100%;margin-top:14px;background:none;border:none;color:var(--muted);font-size:15px;padding:10px}
+  .toast{
+    position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(16px);
+    background:#241d45;color:var(--ink);border:1px solid var(--line);
+    padding:11px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;
+    transition:opacity .25s,transform .25s;z-index:9;white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .foot{text-align:center;color:var(--faint);font-size:12.5px;margin-top:36px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- cover -->
+  <section id="cover" class="cover">
+    <div class="moon"></div>
+    <div class="stamp">深夜自测</div>
+    <h1 class="title">你的<br><span class="v">阴暗面</span>测试</h1>
+    <p class="subtitle">每个人都有月亮的背面。<br>你藏得最深的那一面，<em>到底是什么形状？</em></p>
+    <p class="meta"><b>15 道情景题</b> · 凭第一反应选，别选「应该选的」<br>测出你的阴暗浓度，和最深的那一种</p>
+    <div class="dims">
+      <span>嫉妒</span><span>控制</span><span>逃避</span><span>记仇</span><span>虚荣</span><span>冷漠</span><span>＋隐藏款</span>
+    </div>
+    <button class="start-btn" id="startBtn">开始测我的阴暗面</button>
+    <p class="honest">结果可能有点扎心，但扎心的往往最准。</p>
+  </section>
+
+  <!-- quiz -->
+  <section id="quiz" class="hidden">
+    <div class="progress-row">
+      <div class="n"><span id="qNow">1</span><small> / 15</small></div>
+      <div class="hint">选最像你真实反应的那个</div>
+    </div>
+    <div class="bar"><i id="barFill"></i></div>
+    <p class="q-text" id="qText"></p>
+    <div id="opts"></div>
+    <button class="back-btn hidden" id="backBtn">← 上一题</button>
+  </section>
+
+  <!-- result -->
+  <section id="result" class="hidden">
+    <div class="result-head">
+      <div class="result-kicker">你 的 阴 暗 面 是</div>
+      <h2 class="result-name" id="rName"></h2>
+      <p class="result-tag" id="rTag"></p>
+      <div class="conc">
+        <div class="num"><span id="rConc">0</span><small>%</small></div>
+        <div class="lab">阴 暗 浓 度</div>
+        <div class="lvl" id="rLevel"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="verdict" id="rVerdict"></p>
+      <p id="rBody"></p>
+      <p><span class="sec">它保护你的方式：</span><span id="rGuard"></span></p>
+      <p><span class="sec">最容易失控的时刻：</span><span id="rTrigger"></span></p>
+    </div>
+
+    <div class="dim-rows" id="dimRows"></div>
+
+    <div class="actions">
+      <button class="act-btn primary" id="saveBtn">保存结果卡</button>
+      <button class="act-btn" id="copyBtn">复制判词</button>
+    </div>
+    <button class="again" id="againBtn">再测一次</button>
+    <p class="foot">阴暗面不是缺点，是没被你承认的那部分自己。<br>看见它，它就没那么能控制你了。</p>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+<canvas id="cardCanvas" width="900" height="1200" class="hidden"></canvas>
+
+<script>
+// dims: envy 嫉妒 / control 控制 / avoid 逃避 / grudge 记仇 / vanity 虚荣 / cold 冷漠
+// each option: [text, dim, intensity 0-3]
+const QUESTIONS = [
+  { q:"朋友发来一张照片：她升职了，工资翻倍。你打完「恭喜」之后，心里最真实的下一句是？", opts:[
+    ["她凭什么……我明明也不差","envy",3],
+    ["先问问她怎么谈的，我也得抓紧","vanity",2],
+    ["有点累，不想聊这个了","avoid",2],
+    ["真好啊，就是不知道能撑多久","grudge",2],
+  ]},
+  { q:"对象说今晚要和朋友聚餐，手机可能没电。你表面说「去吧」，然后你会？", opts:[
+    ["隔一会儿就看一眼他的定位和在线状态","control",3],
+    ["无所谓，我也有自己的事","cold",1],
+    ["脑子里已经演完他出轨的全过程","envy",3],
+    ["不回消息也不主动找，等他先低头","grudge",2],
+  ]},
+  { q:"深夜刷到一个过得比你好很多的人的主页，你通常会？", opts:[
+    ["一条条翻完，越翻越睡不着","envy",3],
+    ["截图存下来，告诉自己以后也要这样","vanity",2],
+    ["划走，眼不见为净","avoid",2],
+    ["心里默默挑她照片里的毛病","grudge",2],
+  ]},
+  { q:"有人当众开你的玩笑，全场都笑了。你当时笑着，心里其实？", opts:[
+    ["记住了，这个场子迟早找回来","grudge",3],
+    ["想立刻消失，再也不来这种局","avoid",3],
+    ["下次我要比他更耀眼，让他闭嘴","vanity",2],
+    ["没什么感觉，这种人我根本不在乎","cold",2],
+  ]},
+  { q:"你发了一条精心修过的朋友圈，一小时只有两个赞。你会？", opts:[
+    ["删掉，假装没发过","vanity",3],
+    ["反复点开看谁还没赞，是不是对我有意见","envy",2],
+    ["以后再也不发了，没意思","avoid",2],
+    ["无所谓，本来就是发给自己看的","cold",1],
+  ]},
+  { q:"闺蜜谈了个条件很好的男朋友，天天在群里秀。你最受不了的是？", opts:[
+    ["她凭什么这么好命","envy",3],
+    ["她秀的样子，好像在证明她比我强","vanity",3],
+    ["我慢慢就不在群里说话了","avoid",2],
+    ["等她分手那天，我倒要看看","grudge",3],
+  ]},
+  { q:"工作里你有个好想法，被同事抢先说了，还被夸了。你会？", opts:[
+    ["表面祝贺，心里给他记上一笔","grudge",3],
+    ["以后我的想法谁都别想知道","control",2],
+    ["算了，反正我也不想出这个头","avoid",2],
+    ["下次我要说得比他响亮十倍","vanity",2],
+  ]},
+  { q:"对象和异性同事走得有点近，你还没证据。你倾向于？", opts:[
+    ["查聊天记录、查行程，必须搞清楚","control",3],
+    ["不动声色地疏远他，看他急不急","cold",3],
+    ["直接摊牌，让他二选一","control",2],
+    ["假装没事，但每天都在内耗","envy",2],
+  ]},
+  { q:"一群朋友约饭没叫你，你事后才知道。你的第一反应？", opts:[
+    ["原来我在他们心里就这位置，记住了","grudge",3],
+    ["以后这种局我也不去了","avoid",3],
+    ["是不是我不够有趣、不够重要","vanity",2],
+    ["挺好，省钱了","cold",1],
+  ]},
+  { q:"你帮了别人一个大忙，对方连句谢谢都说得很敷衍。你会？", opts:[
+    ["以后他再求我，门都没有","grudge",2],
+    ["表面没事，心里已经把他划出名单","cold",3],
+    ["忍不住想：是不是我太好说话了","control",2],
+    ["下次帮之前先想想值不值得被看见","vanity",2],
+  ]},
+  { q:"前任过得风生水起，还发了和新欢的合照。你点开照片时？", opts:[
+    ["放大看新欢的脸，找不如我的地方","envy",3],
+    ["想让他知道，我现在过得比他好","vanity",3],
+    ["直接拉黑，眼不见心不烦","avoid",2],
+    ["呵，当初对我的那些，我都记得","grudge",2],
+  ]},
+  { q:"你很在乎的人回消息越来越慢、越来越短。你会？", opts:[
+    ["追问到底怎么了，必须有个说法","control",3],
+    ["我也慢下来，比谁先忍不住","cold",3],
+    ["是不是他有别人了，开始查蛛丝马迹","envy",3],
+    ["不问了，默默把期待收回来","avoid",2],
+  ]},
+  { q:"家里人拿你和「别人家的孩子」比较，你最想回的一句是？", opts:[
+    ["那你们去当他的爸妈啊","grudge",2],
+    ["等我混出头，你们就闭嘴了","vanity",3],
+    ["什么都不说，回房间关门","avoid",3],
+    ["随你们说，我不在乎了","cold",2],
+  ]},
+  { q:"你发现自己好像并不为朋友的成功开心，甚至有点失落。你怎么处理这种感觉？", opts:[
+    ["承认吧，我就是嫉妒了","envy",2],
+    ["离她远一点，少看少难受","avoid",2],
+    ["我得比她更成功，这口气才能顺","vanity",3],
+    ["把这份别扭藏好，表面还要更热情","control",2],
+  ]},
+  { q:"如果有一天你可以「不用再装了」，你最想先放下的是？", opts:[
+    ["不用再假装大度，我就是小气记仇","grudge",3],
+    ["不用再假装不在乎，我就是想赢","vanity",3],
+    ["不用再假装亲近，我其实谁都不想理","cold",3],
+    ["不用再假装信任，我就是想把一切攥在手里","control",3],
+  ]},
+];
+
+const DIMS = [
+  ["envy","嫉妒"],["control","控制"],["avoid","逃避"],
+  ["grudge","记仇"],["vanity","虚荣"],["cold","冷漠"],
+];
+
+const RESULTS = {
+  envy:{
+    name:"月亮背面的酸", tag:"嫉妒型阴暗面 · 见不得别人好，是因为太想自己好",
+    verdict:"你不是坏，<span class='v'>你是太想赢了</span>，又不好意思说。",
+    body:"别人的好消息到你这里，总是先酸一下才轮到祝福。你会反复比较、翻人主页、放大照片找毛病——不是你心眼小，是你对自己的不甘心没地方放。嫉妒对你来说从来不是终点，它是你偷偷给自己定的目标清单：她有的，我也要有，而且要更好。",
+    guard:"把「我也想要」伪装成「她凭什么」，这样就不用直面自己的无力感。",
+    trigger:"深夜刷手机、同学聚会、朋友晒幸福的时候，酸意最容易上头。",
+  },
+  control:{
+    name:"攥紧的线", tag:"控制型阴暗面 · 不是想管人，是怕失去",
+    verdict:"你攥得越紧，<span class='v'>越说明你怕它跑掉</span>。",
+    body:"查定位、翻记录、追问到底——你对在乎的人和事有种近乎偏执的掌控欲。不是你不信任对方，是「不确定」这三个字能把你逼疯。你宁可亲手确认最坏的结果，也不要悬在半空猜。你的阴暗面，本质上是安全感严重不足的求生本能。",
+    guard:"把焦虑变成行动：只要还在查、还在问，就觉得事情没失控。",
+    trigger:"对方回消息变慢、行程含糊、你被蒙在鼓里的时候。",
+  },
+  avoid:{
+    name:"雾里的人", tag:"逃避型阴暗面 · 不是没脾气，是先躲为敬",
+    verdict:"你不是想通了，<span class='v'>你只是躲开了</span>。",
+    body:"冲突、比较、被冷落——你的第一反应永远是撤退：不回消息、不去聚会、眼不见为净。表面云淡风轻，其实每一次逃避都在心里攒着没说出口的话。你不是不在乎，你是太在乎，又怕一开口就输得更惨。雾散之后，那些没解决的事还在原地等你。",
+    guard:"用「算了」换暂时的平静，不用面对可能被拒绝、被比下去的难堪。",
+    trigger:"要当面摊牌、被当众比较、关系出现裂缝的时候，你跑得最快。",
+  },
+  grudge:{
+    name:"记仇的账本", tag:"记仇型阴暗面 · 表面翻篇，心里没翻",
+    verdict:"你说没事的时候，<span class='v'>账本已经记上了</span>。",
+    body:"谁抢了你的功劳、谁没叫你吃饭、谁当众让你难堪——你全记得，精确到日期和原话。你不是小气，你是太重感情：正因为在乎，才对辜负零容忍。你的报复通常不声张，是慢慢疏远、关键时刻不伸手，让对方自己品。账本不清，你心里就永远有个结。",
+    guard:"把受伤存档，提醒自己别再对同一个人心软第二次。",
+    trigger:"被敷衍、被抢功、付出没被看见的时候，旧账会一起翻出来。",
+  },
+  vanity:{
+    name:"镜子前的人", tag:"虚荣型阴暗面 · 想被看见，想赢得漂亮",
+    verdict:"你拼命发光，<span class='v'>是怕没人看你</span>。",
+    body:"朋友圈的赞、聚会上的位置、谁比谁过得好——你对「被看见」有强烈的渴望。没人点赞会删帖，被比较会暗暗较劲，成功了想让全世界知道。这不丢人：你的虚荣里藏着野心，你是真的想往上走。只是有时候，你活得像在为观众表演，累了也不敢下台。",
+    guard:"用外界的掌声确认自己的价值，不用独自面对「我到底行不行」。",
+    trigger:"精心准备却没人捧场、被当众比下去、风头被别人抢走的时候。",
+  },
+  cold:{
+    name:"结冰的湖", tag:"冷漠型阴暗面 · 不是没感情，是封起来了",
+    verdict:"你不是冷血，<span class='v'>你是把心冻上了</span>。",
+    body:"你处理伤害的方式是降温：疏远、沉默、不再期待。表面谁都伤不到你，其实湖面下全是没化开的情绪。你早就学会了——只要不投入，就不会输；只要先冷下来，就不用等别人先走。你的阴暗面不是恶意，是一种过度自我保护后的麻木。",
+    guard:"用冷漠隔绝失望，宁可先放弃，也不要被放弃。",
+    trigger:"付出没回应、热情被泼冷水、关系让你失望透顶的时候，你直接封湖。",
+  },
+  hidden:{
+    name:"影子本身", tag:"隐藏款 · 六种阴暗面，你样样都有",
+    verdict:"别人藏一面，<span class='v'>你藏了整片夜</span>。",
+    body:"嫉妒、控制、逃避、记仇、虚荣、冷漠——你的分数均匀得吓人，说明你不是某一种阴暗面，你是全套。你太了解人性了，包括自己的：你知道自己会酸、会记仇、会想赢，也知道什么时候该把哪一面收起来。这种人最可怕也最清醒——你不是没有阴暗面，你是和它和平共处了。",
+    guard:"全套阴暗面轮流上岗，让你在任何关系里都不落下风。",
+    trigger:"没有固定触发点——你通常在失控之前，就先把自己按住了。",
+  },
+};
+
+let cur = 0;
+let answers = []; // index into opts
+
+const $ = id => document.getElementById(id);
+
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"), 2200);
+}
+
+function renderQ(){
+  const q = QUESTIONS[cur];
+  $("qNow").textContent = cur + 1;
+  $("barFill").style.width = (cur / QUESTIONS.length * 100) + "%";
+  $("qText").textContent = q.q;
+  $("backBtn").classList.toggle("hidden", cur === 0);
+  const box = $("opts"); box.innerHTML = "";
+  const keys = ["A","B","C","D"];
+  q.opts.forEach((o, i) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = "<span class='k'>" + keys[i] + "</span>" + o[0];
+    b.onclick = () => {
+      answers[cur] = i;
+      if (cur < QUESTIONS.length - 1){ cur++; renderQ(); window.scrollTo({top:0}); }
+      else showResult();
+    };
+    box.appendChild(b);
+  });
+}
+
+function compute(){
+  const score = {}; DIMS.forEach(d => score[d[0]] = 0);
+  let intensity = 0;
+  answers.forEach((ai, qi) => {
+    const o = QUESTIONS[qi].opts[ai];
+    score[o[1]] += 2;
+    intensity += o[2];
+  });
+  const sorted = DIMS.map(d => d[0]).sort((a,b) => score[b] - score[a]);
+  const top = sorted[0], bottom = sorted[sorted.length-1];
+  // hidden: all six dims present and fairly even
+  const isHidden = score[bottom] >= 4 && (score[top] - score[bottom]) <= 4;
+  const conc = Math.round(intensity / (QUESTIONS.length * 3) * 100);
+  return { score, top, isHidden, conc };
+}
+
+function levelText(c){
+  if (c < 40) return "浓度等级：<b>月光型</b> · 阴暗面藏得很浅，偶尔冒头";
+  if (c < 60) return "浓度等级：<b>薄雾型</b> · 平时看不出来，触发了才显形";
+  if (c < 78) return "浓度等级：<b>深夜型</b> · 它已经是你性格的一部分了";
+  return "浓度等级：<b>全黑型</b> · 别装了，你的阴暗面比你本人还清醒";
+}
+
+let lastResult = null;
+
+function showResult(){
+  const r = compute();
+  const key = r.isHidden ? "hidden" : r.top;
+  const res = RESULTS[key];
+  lastResult = { key, res, ...r };
+
+  $("quiz").classList.add("hidden");
+  $("result").classList.remove("hidden");
+  window.scrollTo({top:0});
+
+  $("rName").textContent = res.name;
+  $("rTag").textContent = res.tag;
+  $("rVerdict").innerHTML = res.verdict;
+  $("rBody").textContent = res.body;
+  $("rGuard").textContent = res.guard;
+  $("rTrigger").textContent = res.trigger;
+  $("rLevel").innerHTML = levelText(r.conc);
+
+  // count-up concentration
+  let n = 0; const target = r.conc;
+  const tick = () => { n += Math.max(1, Math.round(target/28)); if (n >= target) n = target;
+    $("rConc").textContent = n; if (n < target) requestAnimationFrame(tick); };
+  tick();
+
+  const max = Math.max(...DIMS.map(d => r.score[d[0]]), 1);
+  $("dimRows").innerHTML = DIMS.map(d => {
+    const v = r.score[d[0]];
+    const pct = Math.round(v / (QUESTIONS.length * 2) * 100);
+    const isTop = d[0] === r.top && !r.isHidden;
+    return "<div class='dim-row" + (isTop ? " top" : "") + "'><span class='dn'>" + d[1] +
+      "</span><span class='track'><i style='width:" + Math.round(v/max*100) + "%'></i></span>" +
+      "<span class='dv'>" + pct + "%</span></div>";
+  }).join("");
+}
+
+function plainVerdict(){
+  return lastResult.res.verdict.replace(/<[^>]+>/g, "");
+}
+
+$("startBtn").onclick = () => {
+  $("cover").classList.add("hidden");
+  $("quiz").classList.remove("hidden");
+  cur = 0; answers = [];
+  renderQ(); window.scrollTo({top:0});
+};
+$("backBtn").onclick = () => { if (cur > 0){ cur--; renderQ(); } };
+$("againBtn").onclick = () => {
+  $("result").classList.add("hidden");
+  $("cover").classList.remove("hidden");
+  window.scrollTo({top:0});
+};
+
+$("copyBtn").onclick = async () => {
+  const text = "我的阴暗面是「" + lastResult.res.name + "」，阴暗浓度 " + lastResult.conc + "%。\n" +
+    plainVerdict() + "\n——《你的阴暗面测试》";
+  try { await navigator.clipboard.writeText(text); toast("判词已复制，去发吧"); }
+  catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove(); toast("判词已复制，去发吧");
+  }
+};
+
+function wrapText(ctx, text, x, y, maxW, lh){
+  let line = "", yy = y;
+  for (const ch of text){
+    if (ctx.measureText(line + ch).width > maxW && line){
+      ctx.fillText(line, x, yy); line = ch; yy += lh;
+    } else line += ch;
+  }
+  if (line) ctx.fillText(line, x, yy);
+  return yy;
+}
+
+$("saveBtn").onclick = () => {
+  const c = $("cardCanvas"), ctx = c.getContext("2d");
+  const W = 900, H = 1200;
+  const g = ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,"#1b1538"); g.addColorStop(.55,"#100c22"); g.addColorStop(1,"#0a0817");
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  // moon
+  const mg = ctx.createRadialGradient(745,150,10,745,150,150);
+  mg.addColorStop(0,"rgba(220,210,255,.95)"); mg.addColorStop(.45,"rgba(160,145,240,.55)"); mg.addColorStop(1,"rgba(139,124,240,0)");
+  ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(745,150,150,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#e9e3ff"; ctx.beginPath(); ctx.arc(745,150,58,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#171233"; ctx.beginPath(); ctx.arc(782,138,52,0,Math.PI*2); ctx.fill();
+  // stars
+  ctx.fillStyle = "rgba(236,231,247,.7)";
+  let seed = 42;
+  for (let i=0;i<70;i++){ seed = (seed*1103515245+12345)%2147483648;
+    const x = seed%W, y = (seed>>8)%620, r = (seed>>16)%3+1;
+    ctx.globalAlpha = .25 + (seed%60)/100; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); }
+  ctx.globalAlpha = 1;
+
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#a79dc4"; ctx.font = "500 30px 'Noto Sans SC',sans-serif";
+  ctx.fillText("你 的 阴 暗 面 是", 80, 190);
+  ctx.fillStyle = "#ece7f7"; ctx.font = "900 92px 'Noto Serif SC',serif";
+  wrapText(ctx, lastResult.res.name, 80, 310, 740, 112);
+  ctx.fillStyle = "#c9bff2"; ctx.font = "500 31px 'Noto Sans SC',sans-serif";
+  wrapText(ctx, lastResult.res.tag, 80, 452, 740, 46);
+
+  ctx.fillStyle = "#8b7cf0"; ctx.font = "900 130px 'Noto Serif SC',serif";
+  ctx.fillText(lastResult.conc + "%", 80, 650);
+  ctx.fillStyle = "#a79dc4"; ctx.font = "500 28px 'Noto Sans SC',sans-serif";
+  ctx.fillText("阴 暗 浓 度", 84, 700);
+
+  ctx.strokeStyle = "rgba(236,231,247,.25)"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(80,762); ctx.lineTo(820,762); ctx.stroke();
+
+  ctx.fillStyle = "#ece7f7"; ctx.font = "900 44px 'Noto Serif SC',serif";
+  const yEnd = wrapText(ctx, plainVerdict(), 80, 845, 740, 66);
+  ctx.fillStyle = "#b8aede"; ctx.font = "400 29px 'Noto Sans SC',sans-serif";
+  wrapText(ctx, lastResult.res.body.slice(0, 72) + "……", 80, yEnd + 72, 740, 46);
+
+  ctx.fillStyle = "#6f6591"; ctx.font = "500 26px 'Noto Sans SC',sans-serif";
+  ctx.fillText("《你的阴暗面测试》 · 月亮背面藏着什么", 80, 1128);
+
+  const a = document.createElement("a");
+  a.download = "我的阴暗面-" + lastResult.res.name + ".png";
+  a.href = c.toDataURL("image/png");
+  a.click();
+  toast("结果卡已保存");
+};
+</script>
+</body>
+</html>
