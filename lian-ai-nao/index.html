@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>你的恋爱脑指数 · 15题测出你上头有多快</title>
+<meta name="description" content="15道情景题，测出你的恋爱脑指数和最上头的那一面，还有隐藏款「清醒的恋爱脑」。">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#1a0b12;--card:#2a1220;--rose:#ff7aa2;--rose2:#ffb3c6;--cream:#fff3ec;--muted:#c9a7b4;--gold:#f2c48d}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:radial-gradient(120% 90% at 85% 0%,#5c1f3a 0%,var(--bg) 55%) fixed,var(--bg);color:var(--cream);min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:28px 20px 56px}
+.eyebrow{letter-spacing:.35em;font-size:11px;color:var(--rose2);text-transform:uppercase}
+h1{font-family:"Songti SC","STSong",serif;font-size:52px;line-height:1.12;margin:14px 0 6px;font-weight:900}
+h1 .thin{display:block;font-size:24px;color:var(--rose);letter-spacing:.5em;font-weight:600;margin-top:8px}
+.sub{color:var(--muted);line-height:1.8;font-size:15px;margin:14px 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{border:1px solid rgba(255,122,162,.55);color:var(--rose2);border-radius:999px;padding:5px 13px;font-size:13px}
+.hidden-note{color:var(--gold);font-size:13px;margin:-14px 0 24px}
+.btn{display:block;width:100%;border:none;cursor:pointer;background:linear-gradient(135deg,#ff5c8a,#c93a63);color:#fff;font-size:17px;font-weight:700;letter-spacing:.15em;padding:17px;border-radius:16px;box-shadow:0 12px 30px rgba(255,92,138,.35)}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:transparent;border:1px solid rgba(255,179,198,.5);color:var(--rose2);box-shadow:none}
+.heart{font-size:64px;text-align:center;margin:26px 0 4px;filter:drop-shadow(0 0 24px rgba(255,92,138,.65));animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.12)}24%{transform:scale(1)}}
+.progress{height:6px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:10px 0 8px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:99px;transition:width .35s}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.qtext{font-family:"Songti SC","STSong",serif;font-size:25px;line-height:1.55;font-weight:700;margin:26px 0 24px;min-height:78px}
+.opt{display:block;width:100%;text-align:left;background:rgba(255,255,255,.055);border:1px solid rgba(255,179,198,.28);color:var(--cream);font-size:16px;line-height:1.6;padding:16px 18px;border-radius:14px;margin-bottom:12px;cursor:pointer}
+.opt:active,.opt.sel{background:rgba(255,92,138,.22);border-color:var(--rose)}
+.back{background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer;padding:8px 0}
+.card{background:linear-gradient(160deg,#3d1628,#200d18 70%);border:1px solid rgba(255,179,198,.35);border-radius:24px;padding:30px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.card .label{letter-spacing:.4em;font-size:11px;color:var(--rose2)}
+.pct{font-family:"Songti SC",serif;font-size:88px;font-weight:900;line-height:1.05;color:#fff}
+.pct small{font-size:34px;color:var(--rose)}
+.level{color:var(--gold);letter-spacing:.25em;font-size:14px;margin-bottom:8px}
+.rname{font-family:"Songti SC",serif;font-size:34px;font-weight:900;margin:10px 0 4px}
+.verdict{font-family:"Songti SC",serif;font-size:19px;line-height:1.75;color:var(--rose2);margin:14px 6px}
+.desc{text-align:left;color:#ecd7de;line-height:1.9;font-size:15px;margin:16px 2px}
+.bars{text-align:left;margin:20px 2px 6px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:11px;font-size:13px;color:var(--muted)}
+.bar-row span{width:64px;flex:none}
+.bar{flex:1;height:8px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff5c8a,var(--gold));border-radius:99px}
+.bar-row b{width:34px;text-align:right;color:var(--cream);font-weight:600}
+.actions{display:grid;gap:12px;margin-top:22px}
+.toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);background:#fff;color:#571f36;padding:11px 22px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:9}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.foot{text-align:center;color:#8a6774;font-size:12px;margin-top:26px;line-height:1.8}
+.hidden-badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:4px 14px;font-size:12px;letter-spacing:.3em;margin-top:6px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="home">
+    <div class="eyebrow">Love Brain Test</div>
+    <h1>你的恋爱脑<span class="thin">指 数 测 试</span></h1>
+    <div class="heart">🫀</div>
+    <p class="sub">他回你一个「嗯」，你能脑补出一部连续剧吗？<br>15 道情景题，测出你上头有多快、让步有多狠、滤镜有多厚——以及你到底是真恋爱脑，还是清醒着沉沦。</p>
+    <div class="chips"><span class="chip">上头速度</span><span class="chip">自我让渡</span><span class="chip">幻想滤镜</span><span class="chip">黏人程度</span><span class="chip">沉没成本</span></div>
+    <p class="hidden-note">＋ 隐藏款「清醒的恋爱脑」，明知是坑还往里跳的人才测得出</p>
+    <button class="btn" id="startBtn">开始测我的恋爱脑</button>
+    <p class="foot">凭第一反应选，别装清醒<br>结果仅供娱乐与自我调侃</p>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="qmeta"><span id="qCount"></span><span>凭第一反应</span></div>
+    <div class="progress"><i id="progBar"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="opts"></div>
+    <button class="back" id="backBtn">← 上一题</button>
+  </section>
+
+  <section id="result" hidden>
+    <div class="card" id="resultCard">
+      <div class="label">你的恋爱脑指数</div>
+      <div class="pct"><span id="pctNum">0</span><small>%</small></div>
+      <div class="level" id="levelText"></div>
+      <div id="hiddenBadge" class="hidden-badge" hidden>✦ 隐藏款 ✦</div>
+      <div class="rname" id="rName"></div>
+      <p class="verdict" id="rVerdict"></p>
+      <p class="desc" id="rDesc"></p>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="saveBtn">保存结果卡图片</button>
+      <button class="btn ghost" id="copyBtn">复制我的判词</button>
+      <button class="btn ghost" id="againBtn">再测一次</button>
+    </div>
+    <p class="foot">把结果卡发给那个让你上头的人看看<br>或者发给闺蜜，让她来笑你</p>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// t: shangtou上头 rangdu让渡 lvjing滤镜 nianren黏人 chengben沉没成本 qingxing清醒(隐藏触发用) ; s: 强度0-3
+const QUESTIONS=[
+{q:"刚认识三天，他随手给你点了杯奶茶，你的内心活动是？",o:[
+ ["已经想好以后孩子跟谁姓了","lvjing",3],
+ ["他对我这么好，我也要对他好一百倍","rangdu",2],
+ ["心跳直接漏拍，今晚怕是睡不着了","shangtou",3],
+ ["谢谢，然后继续忙自己的事","qingxing",0]]},
+{q:"他两个小时没回消息，你会？",o:[
+ ["把聊天记录翻三遍，逐字分析哪句说错了","nianren",3],
+ ["他一定在忙，或者在给我准备惊喜","lvjing",2],
+ ["忍不住又发一条「在干嘛呀」","nianren",2],
+ ["放下手机，该干嘛干嘛","qingxing",0]]},
+{q:"他说周末想去看球，你其实对球毫无兴趣，你会？",o:[
+ ["去！他喜欢的我都喜欢，顺便研究规则","rangdu",3],
+ ["陪他去，但提前说好下次陪我逛街","qingxing",1],
+ ["光是坐在他旁边就很开心了","nianren",2],
+ ["他认真看球的样子肯定帅炸了","lvjing",2]]},
+{q:"朋友说「他这人不太行」，你的第一反应？",o:[
+ ["你们不懂他，他对我不一样","lvjing",3],
+ ["有点生气，觉得朋友在嫉妒我","shangtou",2],
+ ["嘴上不认，心里开始偷偷观察","qingxing",1],
+ ["我都付出这么多了，他肯定会变好的","chengben",3]]},
+{q:"吵架后他冷处理，你先低头的概率？",o:[
+ ["99%，我受不了冷战，先哄了再说","rangdu",3],
+ ["看谁先忍不住——通常是我","nianren",2],
+ ["我没错，但为了他我可以有错","rangdu",3],
+ ["冷静复盘，该谁的锅谁背","qingxing",0]]},
+{q:"他随口说喜欢长发，你会？",o:[
+ ["当天就去接发／把剪刀藏起来","rangdu",3],
+ ["记在心里，默默留起来","rangdu",2],
+ ["他喜欢的样子，我都想变成","lvjing",2],
+ ["我喜欢什么样，就什么样","qingxing",0]]},
+{q:"暧昧期他发了条朋友圈，你会？",o:[
+ ["放大看背景、看定位、看有没有别的女生","nianren",3],
+ ["秒赞秒评，必须让他第一个看到我","shangtou",3],
+ ["反复揣摩这条是不是发给我看的","lvjing",3],
+ ["刷到了就点个赞，没刷到就算了","qingxing",0]]},
+{q:"他借钱／让你垫付，你的反应？",o:[
+ ["二话不说转过去，谈钱伤感情","rangdu",3],
+ ["有点犹豫，但怕他觉得我不爱他","rangdu",2],
+ ["我们都这种关系了，分什么你我","chengben",2],
+ ["小钱可以，大钱写借条","qingxing",0]]},
+{q:"在一起后，你的生活重心变成？",o:[
+ ["他的作息就是我的作息","nianren",3],
+ ["推掉朋友局，优先陪他","rangdu",3],
+ ["每天都在想怎么让他更爱我","shangtou",3],
+ ["恋爱是加餐，不是主食","qingxing",0]]},
+{q:"他做了件让你很失望的事，你会？",o:[
+ ["替他找一万个理由：他肯定有苦衷","lvjing",3],
+ ["哭完自己哄好自己，明天照常爱他","chengben",2],
+ ["失望攒着，表面风平浪静","chengben",2],
+ ["直接摊开说，谈不拢就散","qingxing",0]]},
+{q:"分手后他半夜发来一句「在吗」，你？",o:[
+ ["秒回，心跳快得像第一次见面","shangtou",3],
+ ["盯着屏幕半小时，还是回了","chengben",3],
+ ["他果然还是忘不了我","lvjing",3],
+ ["已读，明天清醒了再说","qingxing",0]]},
+{q:"你为这段感情放弃过什么？",o:[
+ ["工作机会／去外地的计划","rangdu",3],
+ ["自己的爱好和朋友圈子","nianren",3],
+ ["底线，一次又一次","chengben",3],
+ ["没放弃什么，放弃了就不是我了","qingxing",0]]},
+{q:"他说「我前任也这样」，你心里？",o:[
+ ["立刻较劲：我要做得比她好一百倍","shangtou",2],
+ ["酸一整晚，还要装大度","nianren",3],
+ ["他跟我提她，说明对我坦诚","lvjing",2],
+ ["哦，然后呢？","qingxing",0]]},
+{q:"明知这段关系没结果，你会？",o:[
+ ["能爱一天是一天，先上头再说","shangtou",3],
+ ["万一呢，万一他就改了呢","lvjing",3],
+ ["都走到这步了，退出太亏了","chengben",3],
+ ["止损要趁早，心疼也要走","qingxing",0]]},
+{q:"最后一题：你觉得自己恋爱脑吗？",o:[
+ ["是，而且我乐意，谁也别劝我","shangtou",3],
+ ["我知道我恋爱脑，但我控制不住","chengben",3],
+ ["我那不叫恋爱脑，叫深情","lvjing",2],
+ ["我清醒得很，恋爱脑的是别人","qingxing",0]]}
+];
+const TYPES={
+ shangtou:{name:"闪电上头型",dim:"上头速度",verdict:"「你不是坠入爱河，你是直接跳进去的。」",desc:"你的心动没有缓冲期：一个眼神、一杯奶茶、一句晚安，就足够你把未来十年都排满。你爱得快、热烈、毫无保留，快乐是真的，摔得疼也是真的。不是你傻，是你把每一次心动都当真——这份真诚很贵，别对不值得的人批发。"},
+ rangdu:{name:"自我让渡型",dim:"自我让渡",verdict:"「你把自己调成了他喜欢的频道。」",desc:"你爱人的方式是让步：口味、发型、计划、底线，一样样往后退，还觉得这是体贴。问题是，你退到最后，他爱上的那个「你」已经不在了。记住，让步换不来珍惜，只会换来习惯。先把自己找回来，再谈爱谁。"},
+ lvjing:{name:"滤镜大师型",dim:"幻想滤镜",verdict:"「你爱的不是他，是你脑补的他。」",desc:"你有一双自带柔光的眼睛：他的冷漠是「内敛」，他的敷衍是「太忙」，他的缺点全被你翻译成优点。你不是看不见红旗，你是给每面红旗都编了个故事。滤镜碎的那天最疼——所以下次心动时，先摘下滤镜看三天。"},
+ nianren:{name:"黏人小狗型",dim:"黏人程度",verdict:"「你的安全感，全押在他回消息的速度上。」",desc:"你需要高频的确认：回得快就晴天，回得慢就暴雨。你不是作，你是怕——怕被冷落，怕不被需要。但把情绪的遥控器交到别人手里，注定天天坐过山车。先学会自己陪自己，他才会想陪你。"},
+ chengben:{name:"沉没成本型",dim:"沉没成本",verdict:"「你舍不得的不是他，是你付出的那些年。」",desc:"你最难的不是爱上，而是放下。明明已经不快乐了，却总想着「都投入这么多了，退出太亏」。可感情不是股票，套牢了不会自动回本，只会越套越深。及时止损不是认输，是把剩下的日子赎回来。"},
+ qingxing:{name:"清醒的恋爱脑",dim:"清醒程度",verdict:"「你什么都懂，只是心不听话。」",desc:"隐藏款被你测出来了。你不是不知道他不合适，也不是没看清那些信号——你全都懂，分析得比谁都透彻，然后转头继续爱。你是理智和心动在同一具身体里打架的人。别自责，清醒着沉沦，至少沉得明白。等你想上岸的时候，你比谁都走得干脆。",hidden:true}
+};
+const DIMS=["shangtou","rangdu","lvjing","nianren","chengben"];
+let cur=0,answers=new Array(QUESTIONS.length).fill(null),result=null;
+const $=id=>document.getElementById(id);
+function show(id){["home","quiz","result"].forEach(s=>$(s).hidden=s!==id);window.scrollTo({top:0});}
+$("startBtn").onclick=()=>{cur=0;answers.fill(null);renderQ();show("quiz");};
+function renderQ(){
+ const q=QUESTIONS[cur];
+ $("qCount").textContent="第 "+(cur+1)+" / "+QUESTIONS.length+" 题";
+ $("progBar").style.width=((cur)/QUESTIONS.length*100)+"%";
+ $("qText").textContent=q.q;
+ $("backBtn").style.visibility=cur===0?"hidden":"visible";
+ const box=$("opts");box.innerHTML="";
+ q.o.forEach((o,i)=>{
+  const b=document.createElement("button");b.className="opt"+(answers[cur]===i?" sel":"");b.textContent=o[0];
+  b.onclick=()=>{answers[cur]=i;b.classList.add("sel");setTimeout(()=>{if(cur<QUESTIONS.length-1){cur++;renderQ();}else finish();},180);};
+  box.appendChild(b);
+ });
+}
+$("backBtn").onclick=()=>{if(cur>0){cur--;renderQ();}};
+function finish(){
+ const score={shangtou:0,rangdu:0,lvjing:0,nianren:0,chengben:0,qingxing:0};
+ const count={shangtou:0,rangdu:0,lvjing:0,nianren:0,chengben:0,qingxing:0};
+ let total=0;
+ answers.forEach((a,i)=>{const o=QUESTIONS[i].o[a];score[o[1]]+=o[2];count[o[1]]++;total+=o[2];});
+ const pct=Math.max(3,Math.min(99,Math.round(total/45*100)));
+ const topDim=DIMS.slice().sort((a,b)=>score[b]-score[a])[0];
+ // 隐藏款：清醒选项选得多（>=5）但某一维度依然爆表（>=6）——什么都懂，心不听话
+ const isHidden=count.qingxing>=5&&score[topDim]>=6;
+ const typeKey=isHidden?"qingxing":topDim;
+ const level=pct>=85?"重度上头 · 无药可救":pct>=65?"中度恋爱脑 · 劝不动型":pct>=45?"轻度恋爱脑 · 还能抢救":pct>=25?"微恋爱脑 · 心动克制型":"清醒本醒 · 恋爱绝缘体";
+ result={pct,level,typeKey,score};
+ const t=TYPES[typeKey];
+ $("pctNum").textContent=pct;
+ $("levelText").textContent=level;
+ $("hiddenBadge").hidden=!t.hidden;
+ $("rName").textContent=t.name;
+ $("rVerdict").textContent=t.verdict;
+ $("rDesc").textContent=t.desc;
+ $("bars").innerHTML=DIMS.map(d=>{
+   const v=Math.min(100,Math.round(score[d]/12*100));
+   return `<div class="bar-row"><span>${TYPES[d].dim}</span><div class="bar"><i style="width:${v}%"></i></div><b>${v}%</b></div>`;
+ }).join("");
+ show("result");
+}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200);}
+$("copyBtn").onclick=async()=>{
+ const t=TYPES[result.typeKey];
+ const text=`我的恋爱脑指数 ${result.pct}%｜${t.name}\n${t.verdict}\n——《你的恋爱脑指数测试》`;
+ try{await navigator.clipboard.writeText(text);toast("判词已复制，去发给她看");}
+ catch(e){toast("复制失败，长按判词手动复制吧");}
+};
+$("againBtn").onclick=()=>{cur=0;answers.fill(null);show("home");};
+function wrapText(ctx,text,x,y,maxW,lh){
+ let line="",yy=y;
+ for(const ch of text){if(ctx.measureText(line+ch).width>maxW){ctx.fillText(line,x,yy);line=ch;yy+=lh;}else line+=ch;}
+ if(line)ctx.fillText(line,x,yy);return yy+lh;
+}
+$("saveBtn").onclick=()=>{
+ const t=TYPES[result.typeKey];
+ const c=document.createElement("canvas");c.width=1080;c.height=1440;const x=c.getContext("2d");
+ const g=x.createLinearGradient(0,0,1080,1440);g.addColorStop(0,"#4a1830");g.addColorStop(.6,"#2a1220");g.addColorStop(1,"#170a10");
+ x.fillStyle=g;x.fillRect(0,0,1080,1440);
+ x.strokeStyle="rgba(255,179,198,.5)";x.lineWidth=3;x.strokeRect(44,44,992,1352);
+ x.textAlign="center";x.fillStyle="#ffb3c6";x.font="30px sans-serif";
+ x.fillText("L O V E   B R A I N   T E S T",540,150);
+ x.fillStyle="#fff3ec";x.font="bold 54px 'Songti SC',serif";
+ x.fillText("你的恋爱脑指数",540,240);
+ x.font="bold 230px 'Songti SC',serif";x.fillStyle="#ffffff";
+ x.fillText(result.pct+"%",540,500);
+ x.font="36px sans-serif";x.fillStyle="#f2c48d";
+ x.fillText(result.level,540,575);
+ if(t.hidden){x.font="30px sans-serif";x.fillText("✦ 隐藏款 ✦",540,635);}
+ x.font="bold 84px 'Songti SC',serif";x.fillStyle="#fff3ec";
+ x.fillText(t.name,540,t.hidden?745:720);
+ x.font="42px 'Songti SC',serif";x.fillStyle="#ffb3c6";
+ wrapText(x,t.verdict.replace(/[「」]/g,""),540,t.hidden?830:810,860,64);
+ let y=1010;x.textAlign="left";
+ DIMS.forEach(d=>{
+   const v=Math.min(100,Math.round(result.score[d]/12*100));
+   x.font="30px sans-serif";x.fillStyle="#c9a7b4";x.fillText(TYPES[d].dim,150,y+8);
+   x.fillStyle="rgba(255,255,255,.14)";x.beginPath();x.roundRect(330,y-16,460,20,10);x.fill();
+   const bg=x.createLinearGradient(330,0,790,0);bg.addColorStop(0,"#ff5c8a");bg.addColorStop(1,"#f2c48d");
+   x.fillStyle=bg;x.beginPath();x.roundRect(330,y-16,460*v/100,20,10);x.fill();
+   x.fillStyle="#fff3ec";x.fillText(v+"%",815,y+8);y+=58;
+ });
+ x.textAlign="center";x.font="28px sans-serif";x.fillStyle="#8a6774";
+ x.fillText("《你的恋爱脑指数测试》· 15题测出你上头有多快",540,1345);
+ const a=document.createElement("a");a.download="恋爱脑指数-"+result.pct+"%.jpg";
+ a.href=c.toDataURL("image/jpeg",0.92);a.click();
+ toast("结果卡已保存");
+};
+</script>
+</body>
+</html>
