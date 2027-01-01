@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>你的边界感测试 · 你会说「不」吗</title>
+<meta name="description" content="15道情景题，测出你的边界感类型：棉花、海绵、刺猬、玻璃房还是橡皮筋，还有隐藏款「温柔的墙」。">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0b1f22;--card:#123036;--teal:#4fd1c5;--mint:#a7e8df;--cream:#fdf6ec;--muted:#9fc0bb;--gold:#f2c48d}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:radial-gradient(120% 90% at 85% 0%,#17505a 0%,var(--bg) 55%) fixed,var(--bg);color:var(--cream);min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:28px 20px 56px}
+.eyebrow{letter-spacing:.35em;font-size:11px;color:var(--mint);text-transform:uppercase}
+h1{font-family:"Songti SC","STSong",serif;font-size:52px;line-height:1.12;margin:14px 0 6px;font-weight:900}
+h1 .thin{display:block;font-size:24px;color:var(--teal);letter-spacing:.5em;font-weight:600;margin-top:8px}
+.sub{color:var(--muted);line-height:1.8;font-size:15px;margin:14px 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1px solid rgba(79,209,197,.55);color:var(--mint);border-radius:999px;padding:5px 13px;font-size:13px}
+.hidden-note{color:var(--gold);font-size:13px;margin:0 0 24px}
+.btn{display:block;width:100%;border:none;cursor:pointer;background:linear-gradient(135deg,#2bb3a3,#177e8c);color:#fff;font-size:17px;font-weight:700;letter-spacing:.15em;padding:17px;border-radius:16px;box-shadow:0 12px 30px rgba(43,179,163,.35)}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:transparent;border:1px solid rgba(167,232,223,.5);color:var(--mint);box-shadow:none;margin-top:12px}
+.wall{font-size:64px;text-align:center;margin:26px 0 4px;filter:drop-shadow(0 0 24px rgba(79,209,197,.6))}
+.progress{height:6px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:10px 0 8px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:99px;transition:width .35s}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.qtext{font-family:"Songti SC","STSong",serif;font-size:25px;line-height:1.55;font-weight:700;margin:26px 0 24px;min-height:78px}
+.opt{display:block;width:100%;text-align:left;background:rgba(255,255,255,.055);border:1px solid rgba(167,232,223,.28);color:var(--cream);font-size:16px;line-height:1.6;padding:16px 18px;border-radius:14px;margin-bottom:12px;cursor:pointer}
+.opt:active,.opt.sel{background:rgba(79,209,197,.22);border-color:var(--teal)}
+.back{background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer;padding:8px 0}
+.card{background:linear-gradient(160deg,#16404a,#0e272d 70%);border:1px solid rgba(167,232,223,.35);border-radius:24px;padding:30px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.card .label{letter-spacing:.4em;font-size:11px;color:var(--mint)}
+.pct{font-family:"Songti SC",serif;font-size:88px;font-weight:900;line-height:1.05;color:#fff}
+.pct small{font-size:34px;color:var(--teal)}
+.level{color:var(--gold);letter-spacing:.25em;font-size:14px;margin-bottom:8px}
+.rname{font-family:"Songti SC",serif;font-size:34px;font-weight:900;margin:10px 0 4px}
+.verdict{font-family:"Songti SC",serif;font-size:19px;line-height:1.75;color:var(--mint);margin:14px 6px}
+.desc{text-align:left;color:#d8ece9;line-height:1.9;font-size:15px;margin:16px 2px}
+.bars{text-align:left;margin:20px 2px 6px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:11px;font-size:13px;color:var(--muted)}
+.bar-row span{width:64px;flex:none}
+.bar{flex:1;height:8px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:99px}
+.bar-row b{width:38px;text-align:right;color:var(--cream);font-weight:600}
+.tip{text-align:left;background:rgba(242,196,141,.1);border:1px solid rgba(242,196,141,.35);border-radius:14px;padding:14px 16px;line-height:1.8;font-size:14px;color:#f6e3c8;margin:18px 2px 4px}
+.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:22px;line-height:1.7}
+.toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:11px 20px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+const DIMS=["说不能力","情绪隔离","亲密距离","职场边界","自我优先"];
+// dim: 0说不 1情绪 2亲密 3职场 4自我 ; s:边界分0-3 ; t:类型 ; w:温柔拒绝标记
+const QS=[
+{q:"下班前十分钟，同事把一堆活甩给你：「帮个忙，就你最靠谱了。」",dim:3,opts:[
+ {x:"嘴上说好，心里骂了一路，回家加班到半夜",s:0,t:"cotton"},
+ {x:"看他急成那样，先帮了再说，自己的事先放放",s:1,t:"sponge"},
+ {x:"直接回：我今晚有事，你找别人吧",s:3,t:"hedgehog"},
+ {x:"「今晚真不行，明早我帮你看一小时。」",s:3,t:"glass",w:1}]},
+{q:"关系一般的朋友开口借钱，数目不小，说下月就还。",dim:0,opts:[
+ {x:"纠结半天还是转了，转完开始后悔",s:0,t:"cotton"},
+ {x:"先问他出什么事了，听完更不好意思拒绝",s:1,t:"sponge"},
+ {x:"不借。钱一出去，朋友就没了",s:3,t:"hedgehog"},
+ {x:"「我最近手头也紧，借不了，但可以帮你想想别的办法。」",s:3,t:"glass",w:1}]},
+{q:"妈妈一天三个电话查岗：吃了吗、在哪、跟谁在一起。",dim:2,opts:[
+ {x:"每个都接，汇报得比上班日报还细",s:0,t:"cotton"},
+ {x:"不接又怕她担心，最后还是乖乖回过去",s:1,t:"sponge"},
+ {x:"设置免打扰，爱咋咋地",s:3,t:"hedgehog"},
+ {x:"约好每天晚上聊一次，白天各忙各的",s:3,t:"glass",w:1}]},
+{q:"凌晨一点，朋友发来60秒语音一条接一条，哭着倾诉。",dim:1,opts:[
+ {x:"爬起来陪聊到天亮，第二天顶着黑眼圈上班",s:0,t:"sponge"},
+ {x:"听着听着自己也emo了，跟着一起难受",s:0,t:"sponge"},
+ {x:"静音睡觉，明天再说",s:3,t:"hedgehog"},
+ {x:"回一句「我陪你，但我先睡了，明早认真聊」",s:2,t:"glass",w:1}]},
+{q:"对象说：「手机给我看看，没事你怕什么？」",dim:2,opts:[
+ {x:"给了，还主动解释每一条聊天记录",s:0,t:"cotton"},
+ {x:"给了，但心里堵得慌，一晚上没睡好",s:1,t:"sponge"},
+ {x:"「不给。查手机这事本身就有问题。」",s:3,t:"hedgehog"},
+ {x:"「我不查你的，你也别查我的，不安我们可以聊。」",s:3,t:"glass",w:1}]},
+{q:"聚餐上大家起哄让你喝酒/表演，你其实一点都不想。",dim:4,opts:[
+ {x:"硬着头皮上，回家越想越委屈",s:0,t:"cotton"},
+ {x:"看气氛都到这了，扫兴好像更难受",s:1,t:"rubber"},
+ {x:"冷脸拒绝，场面一度很僵",s:3,t:"hedgehog"},
+ {x:"笑着举杯喝茶：「我以茶代酒，陪你们到底。」",s:3,t:"glass",w:1}]},
+{q:"周六早上，领导发消息问一个不紧急的问题。",dim:3,opts:[
+ {x:"秒回，还顺手把相关资料都整理好发过去",s:0,t:"cotton"},
+ {x:"看见了，不回心里发慌，纠结半小时还是回了",s:1,t:"sponge"},
+ {x:"周一上班再说，休息日不谈工作",s:3,t:"hedgehog"},
+ {x:"简短回一句要点，剩下的说明周一补",s:2,t:"rubber",w:1}]},
+{q:"朋友约饭永远迟到半小时，你已经等了好几次了。",dim:4,opts:[
+ {x:"继续等，还安慰自己「他就是这样的人」",s:0,t:"cotton"},
+ {x:"嘴上说没事，心里默默给这段关系扣分",s:1,t:"sponge"},
+ {x:"下次直接不等，迟到就不约了",s:3,t:"hedgehog"},
+ {x:"提前说清：「我等你15分钟，过了我就先吃。」",s:3,t:"glass",w:1}]},
+{q:"过年亲戚围攻：工资多少？对象呢？什么时候结婚？",dim:0,opts:[
+ {x:"如实汇报，汇报完还被教育一顿",s:0,t:"cotton"},
+ {x:"含糊带过，回家跟爸妈大吵一架",s:1,t:"sponge"},
+ {x:"「关你什么事。」转身走人",s:3,t:"hedgehog"},
+ {x:"笑嘻嘻打太极：「都挺好的，您多吃点菜。」",s:3,t:"glass",w:1}]},
+{q:"同事拉你吐槽另一个同事，还让你表态站队。",dim:1,opts:[
+ {x:"跟着一起骂，骂完又怕传出去",s:0,t:"rubber"},
+ {x:"听得心里乱糟糟，自己的活都干不下去",s:0,t:"sponge"},
+ {x:"「别跟我说这些，我不掺和。」",s:3,t:"hedgehog"},
+ {x:"听两句就转移话题，不接茬也不传话",s:3,t:"glass",w:1}]},
+{q:"室友/家人总用你的东西，用完不放回原处。",dim:4,opts:[
+ {x:"忍了，自己默默收拾，还怕说了伤感情",s:0,t:"cotton"},
+ {x:"暗示过几次，对方没听懂，你更憋屈了",s:1,t:"sponge"},
+ {x:"直接锁起来，谁都别碰",s:3,t:"hedgehog"},
+ {x:"平静说清：「用可以，用完放回来。」",s:3,t:"glass",w:1}]},
+{q:"吵架后对方冷战，明显在等你先低头哄。",dim:2,opts:[
+ {x:"先低头吧，和好比对错重要",s:0,t:"cotton"},
+ {x:"明明委屈，还是忍不住先发消息试探",s:1,t:"sponge"},
+ {x:"冷就冷，看谁先扛不住",s:2,t:"hedgehog"},
+ {x:"给彼此一晚冷静，明天坐下来把话说清",s:3,t:"glass",w:1}]},
+{q:"朋友临时放你鸽子，还发个可怜表情求原谅。",dim:4,opts:[
+ {x:"「没事没事」——其实妆都化好了",s:0,t:"cotton"},
+ {x:"原谅了，但接下来几天一直想这事",s:1,t:"sponge"},
+ {x:"一次就够了，以后不约他了",s:3,t:"hedgehog"},
+ {x:"「这次算了，下次提前一天跟我说。」",s:2,t:"rubber",w:1}]},
+{q:"工作群半夜@你，问的还是明天就能解决的小事。",dim:3,opts:[
+ {x:"爬起来回复，顺便把活也干了",s:0,t:"cotton"},
+ {x:"回了，但一晚上都在想工作的事",s:1,t:"sponge"},
+ {x:"装没看见，群消息一律免打扰",s:3,t:"hedgehog"},
+ {x:"第二天上班第一时间处理，并说明夜间不看群",s:3,t:"glass",w:1}]},
+{q:"你累瘫在沙发上，家人让你立刻去跑腿/帮忙。",dim:0,opts:[
+ {x:"拖着身体去，路上越想越想哭",s:0,t:"cotton"},
+ {x:"去了，回来发现没人注意到你很累",s:0,t:"sponge"},
+ {x:"「不去，我累了。」门一关谁也别烦我",s:3,t:"hedgehog"},
+ {x:"「我歇半小时，半小时后我去。」",s:3,t:"glass",w:1}]}
+];
+const RESULTS={
+cotton:{name:"棉花型",level:"边界感 · 几乎为零",verdict:"你不是没脾气，你是把脾气都留给了自己。",desc:"谁捏你一下，你都软软地陷下去。帮忙、借钱、加班、陪聊，你的「好」说得太快，快到自己都没反应过来。别人眼里你好相处，只有你知道，那些咽下去的委屈，半夜会一个个回来找你。",tip:"2027先练一句话：「我先想想，明天答复你。」把秒答应改成延迟答应，边界就回来一半。"},
+sponge:{name:"海绵型",level:"边界感 · 情绪漏水",verdict:"别人的情绪一漏，你就先湿透了。",desc:"朋友难过你跟着失眠，同事焦虑你跟着心慌，家里气氛不对你先自责。你不是不会拒绝，你是太能共情——共情到分不清哪些情绪是自己的，哪些是别人倒给你的。",tip:"下次陪聊前先问自己：这是他的课题，还是我的？陪伴可以，代偿不行。"},
+hedgehog:{name:"刺猬型",level:"边界感 · 防御拉满",verdict:"你不是不需要人，你是怕一靠近就受伤。",desc:"你的「不」说得干脆利落，谁也别想占你便宜。可刺竖得太久，靠近你的人也被扎走了。很多时候你拒绝的不是那件事，是怕答应之后失控、被辜负、又要一个人收拾。",tip:"试着把「不」换成「不，但可以……」。留一条小缝，关系才进得来。"},
+glass:{name:"玻璃房型",level:"边界感 · 清醒通透",verdict:"你看得见所有人，但没人能随便进来。",desc:"你清楚自己的底线，也说得出口。拒绝时不撕破脸，亲近时不丢自己。别人觉得你「有点距离感」，其实你只是把门开在自己手里——想进的人敲门，你想见的人才开。",tip:"你的边界已经很稳了。接下来要练的不是说不，是偶尔主动开门。"},
+rubber:{name:"橡皮筋型",level:"边界感 · 看人变形",verdict:"你的边界会变形，全看对方是谁。",desc:"对陌生人你原则分明，对在乎的人你一退再退。领导、朋友、对象、爸妈，每个人在你这里都有不同的规矩。问题不在你没边界，在于你的边界没有底线，只有对象。",tip:"给自己定一条对所有人都生效的底线，比如「半夜不处理非紧急的事」，先守住这一条。"},
+warmwall:{name:"温柔的墙型",level:"隐藏款 · 稀有边界",verdict:"你会说不，但从不让人难堪。",desc:"这是最难测出的隐藏款。你拒绝得体面，亲近得有分寸：既不讨好，也不刺人。你的边界不是墙，是带门的墙——门锁在你手里，钥匙也只给值得的人。很多人一辈子都在学这个，你已经会了。",tip:"保持住。温柔和坚定能同时存在，你就是证据。"}
+};
+let idx=0,answers=[];
+const app=document.getElementById('app');
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function home(){
+ app.innerHTML=`<div class="eyebrow">Boundary Test</div>
+ <h1>你的边界感<span class="thin">测 试</span></h1>
+ <p class="sub">同事甩活、朋友借钱、对象查手机、亲戚催婚……<br>15道日常情景题，测测你的边界到底有多硬，<br>还是软得像棉花。</p>
+ <div class="chips">${DIMS.map(d=>`<span class="chip">${d}</span>`).join('')}</div>
+ <p class="hidden-note">＋ 隐藏款「温柔的墙型」</p>
+ <div class="wall">🧱</div>
+ <button class="btn" onclick="start()">开始测试</button>
+ <p class="foot">凭第一反应选，别选「应该选的那个」<br>结果卡可保存，适合发给总让你帮忙的人看</p>`;
+}
+function start(){idx=0;answers=[];renderQ()}
+function renderQ(){
+ const q=QS[idx];
+ app.innerHTML=`<div class="qmeta"><span>第 ${idx+1} / ${QS.length} 题</span><span>${DIMS[q.dim]}</span></div>
+ <div class="progress"><i style="width:${idx/QS.length*100}%"></i></div>
+ <div class="qtext">${q.q}</div>
+ ${q.opts.map((o,i)=>`<button class="opt" onclick="pick(${i})">${o.x}</button>`).join('')}
+ ${idx>0?'<button class="back" onclick="back()">← 上一题</button>':''}`;
+ window.scrollTo(0,0);
+}
+function pick(i){answers[idx]=i;idx++;idx<QS.length?renderQ():renderResult()}
+function back(){idx--;renderQ()}
+let lastResult=null;
+function compute(){
+ const dimScore=[0,0,0,0,0],dimMax=[0,0,0,0,0],typeCount={};let warm=0,total=0;
+ QS.forEach((q,i)=>{const o=q.opts[answers[i]];dimScore[q.dim]+=o.s;dimMax[q.dim]+=3;total+=o.s;typeCount[o.t]=(typeCount[o.t]||0)+1;if(o.w)warm++});
+ const pct=Math.round(total/(QS.length*3)*100);
+ let type=Object.keys(typeCount).sort((a,b)=>typeCount[b]-typeCount[a])[0];
+ if(warm>=11&&pct>=70)type='warmwall';
+ const dims=DIMS.map((d,i)=>({name:d,pct:dimMax[i]?Math.round(dimScore[i]/dimMax[i]*100):0}));
+ return{pct,type,dims,warm};
+}
+function renderResult(){
+ const r=compute();lastResult=r;const R=RESULTS[r.type];
+ app.innerHTML=`<div class="card">
+  <div class="label">你 的 边 界 感</div>
+  <div class="pct">${r.pct}<small>%</small></div>
+  <div class="level">${R.level}</div>
+  <div class="rname">${R.name}</div>
+  <div class="verdict">「${R.verdict}」</div>
+  <p class="desc">${R.desc}</p>
+  <div class="bars">${r.dims.map(d=>`<div class="bar-row"><span>${d.name}</span><div class="bar"><i style="width:${d.pct}%"></i></div><b>${d.pct}%</b></div>`).join('')}</div>
+  <div class="tip">🌙 ${R.tip}</div>
+ </div>
+ <div style="height:16px"></div>
+ <button class="btn" onclick="saveCard()">保存结果卡</button>
+ <button class="btn ghost" onclick="copyVerdict()">复制判词</button>
+ <button class="btn ghost" onclick="home()">再测一次</button>
+ <p class="foot">测完发给那个总让你帮忙的人<br>有些话，判词替你说</p>`;
+ window.scrollTo(0,0);
+}
+function copyVerdict(){
+ const R=RESULTS[lastResult.type];
+ const text=`我的边界感${lastResult.pct}%，是「${R.name}」。判词：${R.verdict}`;
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>toast('判词已复制')).catch(()=>toast(text))}
+ else toast(text);
+}
+function wrapText(ctx,text,x,y,maxW,lh){let line='',yy=y;for(const ch of text){if(ctx.measureText(line+ch).width>maxW&&line){ctx.fillText(line,x,yy);line=ch;yy+=lh}else line+=ch}if(line)ctx.fillText(line,x,yy);return yy}
+function saveCard(){
+ const r=lastResult,R=RESULTS[r.type];
+ const c=document.createElement('canvas');c.width=1080;c.height=1440;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,1080,1440);g.addColorStop(0,'#17505a');g.addColorStop(.55,'#0b1f22');x.fillStyle=g;x.fillRect(0,0,1080,1440);
+ x.strokeStyle='rgba(167,232,223,.5)';x.lineWidth=2;x.strokeRect(48,48,984,1344);
+ x.textAlign='center';x.fillStyle='#a7e8df';x.font='28px sans-serif';x.fillText('B O U N D A R Y   T E S T',540,140);
+ x.fillStyle='#fdf6ec';x.font='bold 54px serif';x.fillText('你的边界感测试',540,220);
+ x.font='bold 230px serif';x.fillStyle='#ffffff';x.fillText(r.pct+'%',540,470);
+ x.fillStyle='#f2c48d';x.font='32px sans-serif';x.fillText(R.level,540,540);
+ x.fillStyle='#fdf6ec';x.font='bold 84px serif';x.fillText(R.name,540,650);
+ x.fillStyle='#a7e8df';x.font='44px serif';
+ wrapText(x,'「'+R.verdict+'」',540,760,860,64);
+ x.textAlign='left';let y=960;
+ r.dims.forEach(d=>{x.fillStyle='#9fc0bb';x.font='30px sans-serif';x.fillText(d.name,140,y);
+  x.fillStyle='rgba(255,255,255,.12)';x.fillRect(300,y-24,560,16);
+  x.fillStyle='#4fd1c5';x.fillRect(300,y-24,560*d.pct/100,16);
+  x.fillStyle='#fdf6ec';x.fillText(d.pct+'%',880,y);y+=64});
+ x.textAlign='center';x.fillStyle='#9fc0bb';x.font='28px sans-serif';
+ x.fillText('有些话，判词替你说',540,1340);
+ const a=document.createElement('a');a.download='边界感测试-'+R.name+'.jpg';a.href=c.toDataURL('image/jpeg',.92);a.click();
+ toast('结果卡已保存');
+}
+home();
+</script>
+</body>
+</html>
