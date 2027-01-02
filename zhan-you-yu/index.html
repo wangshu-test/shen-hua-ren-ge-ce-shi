@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>你的占有欲测试 · 你想把他锁起来吗</title>
+<meta name="description" content="15道情景题，测出你的占有欲类型：保险柜、影子、领地、风筝还是收藏家，还有隐藏款「月亮型」。">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#1a0b12;--card:#2a1220;--rose:#ff7a9e;--pink:#ffc2d4;--cream:#fff3ec;--muted:#c9a3b2;--gold:#f2c48d}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:radial-gradient(120% 90% at 85% 0%,#4a1830 0%,var(--bg) 55%) fixed,var(--bg);color:var(--cream);min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:28px 20px 56px}
+.eyebrow{letter-spacing:.35em;font-size:11px;color:var(--pink);text-transform:uppercase}
+h1{font-family:"Songti SC","STSong",serif;font-size:52px;line-height:1.12;margin:14px 0 6px;font-weight:900}
+h1 .thin{display:block;font-size:24px;color:var(--rose);letter-spacing:.5em;font-weight:600;margin-top:8px}
+.sub{color:var(--muted);line-height:1.8;font-size:15px;margin:14px 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1px solid rgba(255,122,158,.55);color:var(--pink);border-radius:999px;padding:5px 13px;font-size:13px}
+.hidden-note{color:var(--gold);font-size:13px;margin:0 0 24px}
+.btn{display:block;width:100%;border:none;cursor:pointer;background:linear-gradient(135deg,#e7547f,#a8325c);color:#fff;font-size:17px;font-weight:700;letter-spacing:.15em;padding:17px;border-radius:16px;box-shadow:0 12px 30px rgba(231,84,127,.35)}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:transparent;border:1px solid rgba(255,194,212,.5);color:var(--pink);box-shadow:none;margin-top:12px}
+.lock{font-size:64px;text-align:center;margin:26px 0 4px;filter:drop-shadow(0 0 24px rgba(255,122,158,.6))}
+.progress{height:6px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:10px 0 8px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:99px;transition:width .35s}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.qtext{font-family:"Songti SC","STSong",serif;font-size:25px;line-height:1.55;font-weight:700;margin:26px 0 24px;min-height:78px}
+.opt{display:block;width:100%;text-align:left;background:rgba(255,255,255,.055);border:1px solid rgba(255,194,212,.28);color:var(--cream);font-size:16px;line-height:1.6;padding:16px 18px;border-radius:14px;margin-bottom:12px;cursor:pointer}
+.opt:active,.opt.sel{background:rgba(255,122,158,.22);border-color:var(--rose)}
+.back{background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer;padding:8px 0}
+.card{background:linear-gradient(160deg,#3a1628,#200d18 70%);border:1px solid rgba(255,194,212,.35);border-radius:24px;padding:30px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.card .label{letter-spacing:.4em;font-size:11px;color:var(--pink)}
+.pct{font-family:"Songti SC",serif;font-size:88px;font-weight:900;line-height:1.05;color:#fff}
+.pct small{font-size:34px;color:var(--rose)}
+.level{color:var(--gold);letter-spacing:.25em;font-size:14px;margin-bottom:8px}
+.rname{font-family:"Songti SC",serif;font-size:34px;font-weight:900;margin:10px 0 4px}
+.verdict{font-family:"Songti SC",serif;font-size:19px;line-height:1.75;color:var(--pink);margin:14px 6px}
+.desc{text-align:left;color:#f3dbe4;line-height:1.9;font-size:15px;margin:16px 2px}
+.bars{text-align:left;margin:20px 2px 6px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:11px;font-size:13px;color:var(--muted)}
+.bar-row span{width:64px;flex:none}
+.bar{flex:1;height:8px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:99px}
+.bar-row b{width:38px;text-align:right;color:var(--cream);font-weight:600}
+.tip{text-align:left;background:rgba(242,196,141,.1);border:1px solid rgba(242,196,141,.35);border-radius:14px;padding:14px 16px;line-height:1.8;font-size:14px;color:#f6e3c8;margin:18px 2px 4px}
+.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:22px;line-height:1.7}
+.toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:11px 20px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+const DIMS=["查岗冲动","排他需求","黏人程度","控制欲","失去恐惧"];
+// dim:0查岗 1排他 2黏人 3控制 4失去 ; s:占有分0-3 ; t:类型 ; w:健康占有标记
+const QS=[
+{q:"他两小时没回消息，朋友圈却刚更新了一条。",dim:0,opts:[
+ {x:"截图存好，晚上当面问：有空发圈没空回我？",s:3,t:"vault"},
+ {x:"心里堵得慌，一遍遍点开他的头像看状态",s:2,t:"shadow"},
+ {x:"先忙自己的，忙完他自然会回",s:0,t:"kite"},
+ {x:"发一句「忙完了记得找我」，然后放下手机",s:1,t:"collector",w:1}]},
+{q:"聚会上有人明显对他有意思，还主动加了他微信。",dim:1,opts:[
+ {x:"当场挽住他的胳膊，宣示主权拉满",s:3,t:"territory"},
+ {x:"回家要求他删掉，理由都不用给",s:3,t:"vault"},
+ {x:"有点酸，但相信他会自己处理",s:1,t:"kite",w:1},
+ {x:"表面没事，晚上旁敲侧击问那人是谁",s:2,t:"collector"}]},
+{q:"他说周末想一个人待着，打打游戏放空。",dim:2,opts:[
+ {x:"「一个人」？是不是不想见我了，越想越慌",s:3,t:"shadow"},
+ {x:"行啊，那我也约朋友，正好各玩各的",s:0,t:"kite"},
+ {x:"嘴上答应，隔一小时发一条消息刷存在感",s:2,t:"shadow"},
+ {x:"给他空间，但约好晚上一起吃饭",s:1,t:"collector",w:1}]},
+{q:"他的手机密码，你知道吗？",dim:3,opts:[
+ {x:"知道，而且我会时不时「抽查」",s:3,t:"vault"},
+ {x:"他主动给的，我没查过，也不打算查",s:1,t:"collector",w:1},
+ {x:"不知道，也没兴趣知道",s:0,t:"kite"},
+ {x:"不知道，但他一藏手机我就浑身难受",s:2,t:"shadow"}]},
+{q:"他提起前任，说「我们早就没联系了」。",dim:4,opts:[
+ {x:"追问细节：分多久了、为什么分、还想她吗",s:3,t:"collector"},
+ {x:"表面点头，心里已经把前任的社交账号翻完了",s:3,t:"vault"},
+ {x:"过去的事，我更在意他现在对我怎么样",s:0,t:"kite",w:1},
+ {x:"有点不舒服，但说清了就翻篇",s:1,t:"territory",w:1}]},
+{q:"他要和异性同事单独出差三天。",dim:1,opts:[
+ {x:"不行，换个人去，或者我跟着去",s:3,t:"vault"},
+ {x:"让他每天视频报备，定位也开着",s:3,t:"territory"},
+ {x:"工作而已，嘱咐他注意休息就好",s:0,t:"kite"},
+ {x:"会吃醋，但提前说好每天聊一会儿就安心",s:1,t:"shadow",w:1}]},
+{q:"你们吵架了，他说「先冷静一下」就没了下文。",dim:4,opts:[
+ {x:"连环消息加电话，今天必须说清楚",s:3,t:"shadow"},
+ {x:"他冷我更冷，看谁先低头",s:1,t:"territory"},
+ {x:"给他一晚，明天坐下来好好谈",s:1,t:"collector",w:1},
+ {x:"整晚睡不着，脑补他是不是要分手了",s:3,t:"shadow"}]},
+{q:"他穿了件特别好看的衣服出门，还喷了香水。",dim:1,opts:[
+ {x:"「见谁啊打扮成这样？」先盘问再放行",s:3,t:"territory"},
+ {x:"夸他好看，顺手拍张照存我相册里",s:1,t:"collector",w:1},
+ {x:"没感觉，他爱穿啥穿啥",s:0,t:"kite"},
+ {x:"心里警铃大作，一整天都在想他去见谁",s:2,t:"vault"}]},
+{q:"他的朋友圈背景、头像、签名里都没有你。",dim:3,opts:[
+ {x:"必须换上合照，这是基本态度",s:3,t:"collector"},
+ {x:"暗示过几次，他没动静我更在意了",s:2,t:"collector"},
+ {x:"无所谓，感情好不好不在这些表面功夫",s:0,t:"kite"},
+ {x:"我也不发他，扯平，谁也别想占便宜",s:1,t:"territory"}]},
+{q:"他说今晚和兄弟聚会，可能会喝到很晚。",dim:0,opts:[
+ {x:"几点回来、都有谁、发定位给我",s:3,t:"vault"},
+ {x:"让他到家发消息，我等他消息才睡",s:2,t:"shadow"},
+ {x:"玩开心点，我先睡了",s:0,t:"kite",w:1},
+ {x:"有点想他，但不打扰，留一句晚安",s:1,t:"collector",w:1}]},
+{q:"他手机里有个聊得很勤的异性朋友，你没见过。",dim:0,opts:[
+ {x:"找机会看聊天记录，不看我睡不着",s:3,t:"vault"},
+ {x:"直接问他是谁，介绍给我认识一下",s:2,t:"territory",w:1},
+ {x:"朋友而已，我也有异性朋友",s:0,t:"kite"},
+ {x:"记在心里的小本本上，攒够了再算账",s:2,t:"collector"}]},
+{q:"纪念日他忘了，只发了个红包糊弄。",dim:4,opts:[
+ {x:"这是不在乎的证据，我能记一整年",s:3,t:"collector"},
+ {x:"当场哭出来：你是不是不爱我了",s:3,t:"shadow"},
+ {x:"提醒他补过，态度到了就行",s:1,t:"territory",w:1},
+ {x:"我也常忘，半斤八两",s:0,t:"kite"}]},
+{q:"他升职了，身边围着一圈夸他的人。",dim:1,opts:[
+ {x:"骄傲，但也怕他被别人抢走，危机感拉满",s:2,t:"shadow"},
+ {x:"站在他旁边，让所有人知道他有主了",s:3,t:"territory"},
+ {x:"真心替他高兴，回家做顿好的庆祝",s:0,t:"kite",w:1},
+ {x:"夸他可以，但不许他对别人笑那么开心",s:3,t:"vault"}]},
+{q:"异地一个月，只能靠视频联系。",dim:2,opts:[
+ {x:"每天视频两小时起，少一分钟都不行",s:3,t:"shadow"},
+ {x:"约好固定时间聊，其余时间各自忙",s:1,t:"collector",w:1},
+ {x:"消息不断就行，视频看心情",s:0,t:"kite"},
+ {x:"要求他报备行程，异地更要管严点",s:3,t:"vault"}]},
+{q:"他说：「你能不能给我一点自己的空间？」",dim:3,opts:[
+ {x:"空间？谈恋爱要什么空间，你心里有鬼",s:3,t:"vault"},
+ {x:"慌了，觉得他下一句就是分手",s:3,t:"shadow"},
+ {x:"好，我们都留点自己的时间，反而更想见",s:0,t:"kite",w:1},
+ {x:"可以，但你要让我知道你还在乎我",s:2,t:"collector",w:1}]}
+];
+const RESULTS={
+vault:{name:"保险柜型",level:"占有欲 · 锁死模式",verdict:"你爱一个人，就想把他锁进只有你能开的地方。",desc:"查岗、报备、定位、删好友，你的安全感来自「一切尽在掌握」。可你越锁，他越想逃；你查到的从来不是真相，是把信任一点点查没。很多时候你怕的不是他出轨，是那种失控感本身。",tip:"下次想查手机前，先等十分钟。十分钟后还想查，再问自己：我到底想确认什么？"},
+shadow:{name:"影子型",level:"占有欲 · 黏到发慌",verdict:"你不是黏人，你是怕一松手，人就没了。",desc:"他回慢一点你就脑补分手，他要独处你就觉得被抛弃。你的占有欲底下藏着的不是强势，是不安。你把全部安全感押在一个人身上，他一晃，你整个世界都晃。",tip:"给自己留一件不靠他也能开心的事。你的世界先稳住，黏才不会变成捆。"},
+territory:{name:"领地型",level:"占有欲 · 圈地警告",verdict:"别人多看他一眼，你心里已经开始圈地了。",desc:"你对「我的」这两个字极其敏感：挽胳膊、秀合照、挡桃花，宣示主权是你的本能。好处是你爱得坦荡，坏处是他身边的人都会被你自动划成威胁，久了他会累。",tip:"吃醋可以直接说「我吃醋了」，比圈地有效一百倍，还显得可爱。"},
+kite:{name:"风筝型",level:"占有欲 · 几乎为零",verdict:"你给的自由太多，对方反而慌了。",desc:"不查岗、不报备、不吃醋，你的爱像放风筝，线松得对方怀疑你到底在不在乎。清醒是好事，但完全不占有，有时会被读成完全不珍惜。",tip:"偶尔主动黏一下、吃个小醋，不是幼稚，是告诉他：你对我很重要。"},
+collector:{name:"收藏家型",level:"占有欲 · 证据收集",verdict:"你要的不是陪伴，是「只属于我」的证据。",desc:"合照、备注、纪念日、专属称呼，你靠这些「证据」确认自己是特别的那个。一旦证据缺席，你就开始翻旧账。你的占有欲很安静，但记性极好。",tip:"证据可以要，但别拿它当爱的全部。有些在乎，藏在日常里，不在相册里。"},
+moon:{name:"月亮型",level:"隐藏款 · 稀有占有",verdict:"你想独占他的心，却不想没收他的人生。",desc:"这是最难测出的隐藏款。你会吃醋、会黏人、想要专属感，但你分得清「在乎」和「控制」：不安就说出来，空间也给得起。你的占有欲像月光，照着他，但不绑着他。这种人，谈恋爱最让人上头。",tip:"保持住。能独占又能放手，是占有欲的最高段位。"}
+};
+let idx=0,answers=[];
+const app=document.getElementById('app');
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function home(){
+ app.innerHTML=`<div class="eyebrow">Possessiveness Test</div>
+ <h1>你的占有欲<span class="thin">测 试</span></h1>
+ <p class="sub">他两小时没回消息、和异性出差、手机不给看……<br>15道日常情景题，测测你想把他锁多紧，<br>还是松得像放风筝。</p>
+ <div class="chips">${DIMS.map(d=>`<span class="chip">${d}</span>`).join('')}</div>
+ <p class="hidden-note">＋ 隐藏款「月亮型」</p>
+ <div class="lock">🔐</div>
+ <button class="btn" onclick="start()">开始测试</button>
+ <p class="foot">凭第一反应选，别选「应该选的那个」<br>结果卡可保存，适合发给对象对答案</p>`;
+}
+function start(){idx=0;answers=[];renderQ()}
+function renderQ(){
+ const q=QS[idx];
+ app.innerHTML=`<div class="qmeta"><span>第 ${idx+1} / ${QS.length} 题</span><span>${DIMS[q.dim]}</span></div>
+ <div class="progress"><i style="width:${idx/QS.length*100}%"></i></div>
+ <div class="qtext">${q.q}</div>
+ ${q.opts.map((o,i)=>`<button class="opt" onclick="pick(${i})">${o.x}</button>`).join('')}
+ ${idx>0?'<button class="back" onclick="back()">← 上一题</button>':''}`;
+ window.scrollTo(0,0);
+}
+function pick(i){answers[idx]=i;idx++;idx<QS.length?renderQ():renderResult()}
+function back(){idx--;renderQ()}
+let lastResult=null;
+function compute(){
+ const dimScore=[0,0,0,0,0],dimMax=[0,0,0,0,0],typeCount={};let warm=0,total=0;
+ QS.forEach((q,i)=>{const o=q.opts[answers[i]];dimScore[q.dim]+=o.s;dimMax[q.dim]+=3;total+=o.s;typeCount[o.t]=(typeCount[o.t]||0)+1;if(o.w)warm++});
+ const pct=Math.round(total/(QS.length*3)*100);
+ let type=Object.keys(typeCount).sort((a,b)=>typeCount[b]-typeCount[a])[0];
+ if(warm>=9&&pct>=25&&pct<=70)type='moon';
+ const dims=DIMS.map((d,i)=>({name:d,pct:dimMax[i]?Math.round(dimScore[i]/dimMax[i]*100):0}));
+ return{pct,type,dims,warm};
+}
+function renderResult(){
+ const r=compute();lastResult=r;const R=RESULTS[r.type];
+ app.innerHTML=`<div class="card">
+  <div class="label">你 的 占 有 欲</div>
+  <div class="pct">${r.pct}<small>%</small></div>
+  <div class="level">${R.level}</div>
+  <div class="rname">${R.name}</div>
+  <div class="verdict">「${R.verdict}」</div>
+  <p class="desc">${R.desc}</p>
+  <div class="bars">${r.dims.map(d=>`<div class="bar-row"><span>${d.name}</span><div class="bar"><i style="width:${d.pct}%"></i></div><b>${d.pct}%</b></div>`).join('')}</div>
+  <div class="tip">🌙 ${R.tip}</div>
+ </div>
+ <div style="height:16px"></div>
+ <button class="btn" onclick="saveCard()">保存结果卡</button>
+ <button class="btn ghost" onclick="copyVerdict()">复制判词</button>
+ <button class="btn ghost" onclick="home()">再测一次</button>
+ <p class="foot">测完发给对象对答案<br>看看他怕不怕你</p>`;
+ window.scrollTo(0,0);
+}
+function copyVerdict(){
+ const R=RESULTS[lastResult.type];
+ const text=`我的占有欲${lastResult.pct}%，是「${R.name}」。判词：${R.verdict}`;
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>toast('判词已复制')).catch(()=>toast(text))}
+ else toast(text);
+}
+function wrapText(ctx,text,x,y,maxW,lh){let line='',yy=y;for(const ch of text){if(ctx.measureText(line+ch).width>maxW&&line){ctx.fillText(line,x,yy);line=ch;yy+=lh}else line+=ch}if(line)ctx.fillText(line,x,yy);return yy}
+function saveCard(){
+ const r=lastResult,R=RESULTS[r.type];
+ const c=document.createElement('canvas');c.width=1080;c.height=1440;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,1080,1440);g.addColorStop(0,'#4a1830');g.addColorStop(.55,'#1a0b12');x.fillStyle=g;x.fillRect(0,0,1080,1440);
+ x.strokeStyle='rgba(255,194,212,.5)';x.lineWidth=2;x.strokeRect(48,48,984,1344);
+ x.textAlign='center';x.fillStyle='#ffc2d4';x.font='28px sans-serif';x.fillText('P O S S E S S I V E N E S S',540,140);
+ x.fillStyle='#fff3ec';x.font='bold 54px serif';x.fillText('你的占有欲测试',540,220);
+ x.font='bold 230px serif';x.fillStyle='#ffffff';x.fillText(r.pct+'%',540,470);
+ x.fillStyle='#f2c48d';x.font='32px sans-serif';x.fillText(R.level,540,540);
+ x.fillStyle='#fff3ec';x.font='bold 84px serif';x.fillText(R.name,540,650);
+ x.fillStyle='#ffc2d4';x.font='44px serif';
+ wrapText(x,'「'+R.verdict+'」',540,760,860,64);
+ x.textAlign='left';let y=960;
+ r.dims.forEach(d=>{x.fillStyle='#c9a3b2';x.font='30px sans-serif';x.fillText(d.name,140,y);
+  x.fillStyle='rgba(255,255,255,.12)';x.fillRect(300,y-24,560,16);
+  x.fillStyle='#ff7a9e';x.fillRect(300,y-24,560*d.pct/100,16);
+  x.fillStyle='#fff3ec';x.fillText(d.pct+'%',880,y);y+=64});
+ x.textAlign='center';x.fillStyle='#c9a3b2';x.font='28px sans-serif';
+ x.fillText('测完发给对象对答案',540,1340);
+ const a=document.createElement('a');a.download='占有欲测试-'+R.name+'.jpg';a.href=c.toDataURL('image/jpeg',.92);a.click();
+ toast('结果卡已保存');
+}
+home();
+</script>
+</body>
+</html>
